@@ -466,8 +466,8 @@ def _mp4_info(b, base=0):
         return out
     top = boxes(0, len(b)); moov = next((x for x in top if x[0] == "moov"), None)
     if not moov:
-        md = next((x for x in top if x[0] == "mdat"), None)
-        return {"next": base + md[1] + int(md[2])} if md and md[2] != float("inf") else None
+        la = top[-1] if top else None  # v3.63.1 마지막 상자 끝으로(빈 mdat 8B 뒤 실제 mdat — 428-NPC-43612 실측)
+        return {"next": base + la[1] + int(la[2])} if la and la[2] != float("inf") and la[1] + la[2] > len(b) else None
     end = int(min(len(b), moov[1] + moov[2])); dur = w = h = 0
     for t, i, sz, _ in boxes(moov[1] + 8, end):
         if t == "mvhd" and i + 40 <= len(b):
@@ -489,12 +489,13 @@ def _av_info(url):
     def get(f):
         try: return _r.urlopen(_r.Request(url, headers={"Range": f"bytes={f}-{f + 262143}", "User-Agent": "KoreaArchiveMCP/1.0 (IIIF bridge)"}), timeout=8).read(262144)
         except Exception: return None
-    b = get(0)
-    if not b: return None
-    x = _mp4_info(b)
-    if not x or "next" not in x: return x
-    b2 = get(x["next"])
-    return _mp4_info(b2, x["next"]) if b2 else None
+    x = {"next": 0}
+    for _ in range(3):
+        if not x or "next" not in x: break
+        at = x["next"]; b = get(at)
+        if not b: return None
+        x = _mp4_info(b, at)
+    return x if x and x.get("duration") else None
 
 
 def _img_size(url):
