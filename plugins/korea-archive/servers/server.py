@@ -2683,8 +2683,11 @@ def _count_zero(out, ok, name):
 def _zero_or(out, body, rx, name, raw=False):
     """v3.36 확정 0 판별(Node zeroOr 패리티) — 결과가 비었으면 기관 0건 표지(실측 정규식)가 있을 때만 0건, 없으면 조회 실패."""
     if not out and not re.search(rx, str(body) if raw else re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(body)))):
-        head = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<script.*?</script>", " ", str(body)))).strip()[:70]  # v3.45 본문 앞부분 동봉(Node 패리티)
-        raise RuntimeError(f"{name} 결과 판독 불가(0건 표지 없음 — 차단·개편 가능{' · 본문: ' + head if head else ''})")
+        plain = re.sub(r"\s+", " ", re.sub(r"&[a-z]+;", " ", re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<style.*?</style>", " ", re.sub(r"(?is)<script.*?</script>", " ", str(body)))))).strip()
+        head = plain[:70]  # v3.45 본문 앞부분 동봉(Node 패리티)
+        cues = list(dict.fromkeys(x.strip() for x in re.findall(r"[가-힣A-Za-z()]{0,8}\s*[\d,]+\s*건", plain) + [m.group(0) for m in re.finditer(r"[^.。!?]{0,24}(?:없습니다|없음|없어요|존재하지 않|No results|not found)[^.。!?]{0,8}", plain, re.I)]))
+        cue = " | ".join(cues[:4])[:160]  # v3.60 건수·'없음' 문구 후보 동봉(Node 패리티)
+        raise RuntimeError(f"{name} 결과 판독 불가(0건 표지 없음 — 차단·개편 가능{' · 본문: ' + head if head else ''}{' · 표지 후보: ' + cue if cue else ''})")
     return out
 
 def _c_un(q, n):
