@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.63.1 — mp4 판독: 빈 mdat 뒤 moov 추적 (2026-12-01)
+
+- 운영 재판독에서 NARA 영상 33건 중 1건(NAID 87540, 428-NPC-43612)이 기록 카드로 남음 → 파일 구조 실측: ftyp · 빈 mdat(8B) · 실제 mdat(189MB) · moov. 판독기가 첫 mdat 끝에서 멈추던 결함.
+- 마지막 상자 끝으로 건너뛰며 최대 3회 추적(Node·Python) — 673.27s·720×480 판독. IIIF_V nara 5. 골든 `nara-iiif-video-double-mdat`.
+- 참고: NAID 102043858은 첫 캔버스가 촬영 목록 이미지·둘째가 영상 — 썸네일은 이미지(정상).
+
 ## v3.63 — NARA 영상 IIIF AV 캔버스 · 카드 브리지 분류 정정 (2026-12-01)
 
 - 브리지: NARA mp4를 IIIF Presentation 3 AV 캔버스(Video·duration·width·height)로 구축 — 길이·화면은 mp4 moov/mvhd·tkhd를 범위 요청으로 판독(moov 뒤배치 대응). 판독 실패는 rendering에만. Node·Python 패리티.
