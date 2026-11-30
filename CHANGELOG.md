@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.63 — NARA 영상 IIIF AV 캔버스 · 카드 브리지 분류 정정 (2026-12-01)
+
+- 브리지: NARA mp4를 IIIF Presentation 3 AV 캔버스(Video·duration·width·height)로 구축 — 길이·화면은 mp4 moov/mvhd·tkhd를 범위 요청으로 판독(moov 뒤배치 대응). 판독 실패는 rendering에만. Node·Python 패리티.
+- 실측: NAID 22344(111-ADC-8579) 758.17s·720×480(ffprobe 758.12s) · moov 뒤배치 합성 파일 3.5s·320×240.
+- 원장 정정: 기록 카드만 담은 브리지 165건을 '실물 이미지 구축'으로 세던 결함 → 기록 봉투(사유 '매체'). 실물 이미지 비율 57.2→42.1%(정정 — 지운 기록 없음). 영상 파일을 썸네일로 쓰지 않음. 지표 'IIIF(원 기관 영상·음성으로 구축)' 신설, IIIF_V nara 4로 재판독.
+- 골든 `nara-iiif-video-canvas`(must Video·duration, must_not 옛 카드 출력). 도구 스키마·description 변경 없음.
+
 ## v3.62.1 — 서울기록원 상위 단위 계층 승격 (2026-12-01)
 
 - 기관 메타 '계층(상위 시리즈)'만 있고 partOf가 비던 기록건 3건 → `서울기록원 › {시리즈|기록철} 이름`(수준은 식별번호 SR/FI 부호 — 판독기 표지 '상위 시리즈'가 FI 기록철도 가리킴).

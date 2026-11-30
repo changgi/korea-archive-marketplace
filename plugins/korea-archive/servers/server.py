@@ -450,6 +450,53 @@ def _nara_urls(naid):
             "catalog": f"https://catalog.archives.gov/id/{naid}"}
 
 
+def _mp4_info(b, base=0):
+    """v3.63 mp4 머리 판독 — moov/mvhd(길이)·tkhd(화면 크기). moov가 없고 mdat이 앞에 있으면 {'next': mdat 끝}. Node mp4Info 패리티."""
+    u32 = lambda i: int.from_bytes(b[i:i + 4], "big"); u64 = lambda i: int.from_bytes(b[i:i + 8], "big")
+    def boxes(s, e):
+        out, i = [], s
+        while i + 8 <= e:
+            sz, t, h = u32(i), b[i + 4:i + 8].decode("latin-1"), 8
+            if sz == 1:
+                if i + 16 > len(b): out.append((t, i, float("inf"), 16)); break
+                sz, h = u64(i + 8), 16
+            elif sz == 0: sz = float("inf")
+            if sz < h: break
+            out.append((t, i, sz, h)); i += sz
+        return out
+    top = boxes(0, len(b)); moov = next((x for x in top if x[0] == "moov"), None)
+    if not moov:
+        md = next((x for x in top if x[0] == "mdat"), None)
+        return {"next": base + md[1] + int(md[2])} if md and md[2] != float("inf") else None
+    end = int(min(len(b), moov[1] + moov[2])); dur = w = h = 0
+    for t, i, sz, _ in boxes(moov[1] + 8, end):
+        if t == "mvhd" and i + 40 <= len(b):
+            v = b[i + 8]; ts = u32(i + 28) if v == 1 else u32(i + 20); d = u64(i + 32) if v == 1 else u32(i + 24)
+            if ts: dur = d / ts
+        if t == "trak" and not w:
+            for k, ki, _, _ in boxes(i + 8, int(min(end, i + sz))):
+                if k == "tkhd":
+                    o = ki + 8 + (88 if b[ki + 8] == 1 else 76)
+                    if o + 8 <= len(b):
+                        ww, hh = u32(o) / 65536, u32(o + 4) / 65536
+                        if ww and hh: w, h = round(ww), round(hh)
+    return {"duration": round(dur * 100) / 100, "w": w, "h": h} if dur > 0 else None
+
+
+def _av_info(url):
+    """v3.63 영상 길이·화면 크기 — 범위 요청 256KB(필요하면 mdat 뒤 한 번 더). 실패=None(길이를 지어내지 않는다). Node avInfo 패리티."""
+    import urllib.request as _r
+    def get(f):
+        try: return _r.urlopen(_r.Request(url, headers={"Range": f"bytes={f}-{f + 262143}", "User-Agent": "KoreaArchiveMCP/1.0 (IIIF bridge)"}), timeout=8).read(262144)
+        except Exception: return None
+    b = get(0)
+    if not b: return None
+    x = _mp4_info(b)
+    if not x or "next" not in x: return x
+    b2 = get(x["next"])
+    return _mp4_info(b2, x["next"]) if b2 else None
+
+
 def _img_size(url):
     """이미지 앞 128KB만 받아 JPEG SOF·PNG IHDR·GIF 헤더로 크기 판독(IIIF 캔버스 필수값). Node imageSize 패리티."""
     import urllib.request as _r
@@ -552,6 +599,17 @@ def _nara_iiif_manifest(naid, key, max_canvas=40):
                       "metadata": [x for x in [MV("파일", o.get("objectFilename") or ""), o.get("objectFileSize") and MV("크기", f"{int(o['objectFileSize']) / 1048576:.1f} MB"), MV("객체 URL", o.get("objectUrl"))] if x],
                       "items": [{"id": cid + "/p", "type": "AnnotationPage", "items": [{"id": cid + "/p/a", "type": "Annotation", "motivation": "painting", "target": cid,
                                                                                         "body": {"id": o.get("objectUrl"), "type": "Image", "format": sz[2], "width": sz[0], "height": sz[1]}}]}]})
+    vids = [o for o in dob if kind(o) == "video" and re.search(r"\.(mp4|m4v|mov)\b", str(o.get("objectUrl") or ""), re.I)][:10]  # v3.63 영상 → IIIF AV 캔버스(Node 패리티)
+    with _cf.ThreadPoolExecutor(max_workers=6) as ex:
+        avs = list(ex.map(lambda o: _av_info(o.get("objectUrl")), vids))
+    for o, a in zip(vids, avs):
+        if not a or not a["w"] or not a["h"]: continue
+        cid = f"{U['manifest']}/canvas/{len(items) + 1}"
+        items.append({"id": cid, "type": "Canvas", "label": L(o.get("objectFilename") or f"Video {len(items) + 1}"), "width": a["w"], "height": a["h"], "duration": a["duration"],
+                      "metadata": [x for x in [MV("파일", o.get("objectFilename") or ""), o.get("objectFileSize") and MV("크기", f"{int(o['objectFileSize']) / 1048576:.1f} MB"), MV("객체 URL", o.get("objectUrl")),
+                                               MV("길이·화면(판독)", f"{a['duration']}s · {a['w']}×{a['h']} — mp4 moov/mvhd·tkhd 판독")] if x],
+                      "items": [{"id": cid + "/p", "type": "AnnotationPage", "items": [{"id": cid + "/p/a", "type": "Annotation", "motivation": "painting", "target": cid,
+                                                                                        "body": {"id": o.get("objectUrl"), "type": "Video", "format": "video/mp4", "width": a["w"], "height": a["h"], "duration": a["duration"]}}]}]})
     rend = [{"id": o.get("objectUrl"), "type": {"video": "Video", "audio": "Sound", "pdf": "Text"}.get(kind(o), "Image"),
              "label": L(f"{o.get('objectFilename') or o.get('objectUrl')}" + (f" ({int(o['objectFileSize']) / 1048576:.1f} MB)" if o.get("objectFileSize") else "")),
              "format": FMT.get(kind(o), "application/octet-stream")} for o in ([o for o in dob if kind(o) != "img"] + skipped)[:80]]
