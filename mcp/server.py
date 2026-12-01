@@ -3204,7 +3204,15 @@ def _c_awm(q, n):
             ids.append(m.group(1))
         if len(ids) >= min(n, 10):  # v1.96.3: 5→10
             break
-    if not ids:
+    if not ids:  # v3.77 소장품(C) 없이 다른 그룹(도서관·인물·부대 등)만 있는 질의 — 그룹 이름과 함께(Node 패리티)
+        grp, gname = [], ""
+        for m in re.finditer(r'<span>\s*([A-Za-z &]+?)\s*\((\d+)\)</span>|class="document-title" href="/?(collection/[A-Z]+\d+|people/[^"]+|[a-z-]+/[^"]+)"\s*title="([^"]+)"', b):
+            if m.group(1):
+                gname = m.group(1).strip(); continue
+            if len(grp) < min(n, 10):
+                grp.append({"title": _clean(m.group(4))[:140] + (f" [{gname}]" if gname else ""), "date": "", "id": m.group(3).split("/")[-1], **({"series": gname} if gname else {}), "url": "https://www.awm.gov.au/" + m.group(3)})
+        if grp:
+            return grp
         return _zero_or([], b, r"Sorry no results found", "AWM")  # v3.37 0건 명시일 때만(Node 패리티)
     out = []
     for cid in ids:
@@ -3258,6 +3266,15 @@ def _c_jsg(q, n):
                     "url": "https://jsg.aks.ac.kr/dir/view?dataId=" + _up.quote(did)})
         if len(out) >= n:
             break
+    if len(out) < n:  # v3.77 원문텍스트 그룹(data-rec-id·JS 열람) — 상세 = goOrgDataView 둘째 인자(Node 패리티)
+        for m in re.finditer(r'<tr data-solr-id="[^"]*"[^>]*data-sec-id="TXT"[\s\S]*?<a data-rec-type="([^"]+)"[^>]*>([\s\S]*?)</a>([\s\S]*?)goOrgDataView\(\'[^\']*\',\'([^\']+)\'\)', b):
+            did = m.group(4)
+            if did in seen: continue
+            seen.add(did)
+            tail = " / ".join([x.strip() for x in _clean(re.sub(r"<[^>]+>", " ", m.group(3).split("<span")[0])).split("/") if x.strip()][:2])
+            out.append({"title": (f"{_clean(m.group(2))}" + (f" / {tail}" if tail else ""))[:110] + " [원문텍스트]", "date": "", "id": did, "series": "원문텍스트",
+                        "url": "https://jsg.aks.ac.kr/dir/view?dataId=" + _up.quote(did)})
+            if len(out) >= n: break
     return _zero_or(out, b, r"총\s*0\s*건", "장서각")  # v3.36
 
 
