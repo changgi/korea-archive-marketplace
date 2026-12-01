@@ -3269,7 +3269,7 @@ def _c_dnz(q, n):
     except Exception as e:
         if "403" in str(e):
             raise RuntimeError("HTTP 403 — 서버 IP 익명 호출 차단" + ("(키 거부 — DNZ_API_KEY 확인)" if dk else "(DNZ_API_KEY 미설정 — 등록 시 복구)")
-                               + f" · 대체: digitalnz.org/records?text={_up.quote(en)} 웹 검색")
+                               + f" · 대체: https://digitalnz.org/records?text={_up.quote(en)} 웹 검색")
         raise
     out = []
     for r in ((d.get("search") or {}).get("results") or []):
