@@ -4,7 +4,7 @@
 
 **전 세계 문서고에 흩어진 한국 기록을 찾고, 읽고, 결과물까지 만들어 주는 Claude 플러그인**
 
-[![40개 문서고](https://img.shields.io/badge/문서고-40곳_·_10개국-1f6feb?style=for-the-badge)](#-어디서-찾아-주나요)
+[![41개 문서고](https://img.shields.io/badge/문서고-41곳_·_10개국-1f6feb?style=for-the-badge)](#-어디서-찾아-주나요)
 [![스킬 11종](https://img.shields.io/badge/전문_스킬-11종-8250df?style=for-the-badge)](#-플러그인에-들어-있는-전문-스킬-11종)
 [![무료](https://img.shields.io/badge/이용-무료-d4a72c?style=for-the-badge)](#-설치하기)
 
@@ -58,7 +58,7 @@ https://korea-archive-mcp.vercel.app/api/mcp
 - **기록은 그 시대의 말로 적혀 있습니다.** 1910~45년 기록에서 서울은 **Keijo**, 부산은 **Fusan**, 한국은 **Chosen·Corea** 입니다. 오늘의 단어로 검색하면 대부분을 놓칩니다.
 - **나라마다 언어와 검색법이 다릅니다.** "장진호"는 미국에선 `Chosin Reservoir`, 일본에선 `長津湖`로 검색해야 합니다.
 
-이 플러그인은 한국어 질문을 각 문서고의 언어와 그 시대 표기로 바꿔 40곳을 동시에 찾습니다.
+이 플러그인은 한국어 질문을 각 문서고의 언어와 그 시대 표기로 바꿔 41곳을 동시에 찾습니다.
 바탕이 된 방법론은 검증을 거쳤습니다(송창기 2026 — 재현율 93.0%, 정밀도 93.3%).
 
 ---
