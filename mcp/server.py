@@ -5793,8 +5793,14 @@ def foia_search(query: str, source: str = "open_go") -> str:
                 lines = [f"- {t}\n  https://opengov.seoul.go.kr{h}" for h, t in uniq[:15]]
                 return f"서울정보소통광장 '{query}' — 결재문서 {len(uniq)}건:\n" + "\n".join(lines)
             return _agent_browse("서울정보소통광장", query, url, "결재문서 미검출")
-        except Exception as e:
-            return _agent_browse("서울정보소통광장", query, url, f"자동조회 실패({e})")
+        except Exception as e:  # v3.69 결재문서 사이트 시간 초과 — 서울기록원 이관 기록을 '부분 대체(결재문서 아님)'로(Node 패리티)
+            try:
+                r = _c_seoul(query, 5)
+                alt = ("\n· 부분 대체(같은 서울시 · 서울기록원 이관 기록 — 결재문서 아님, 생산 후 이관된 기록물):\n" + "\n".join(f"  - {x.get('title')} {x.get('url')}" for x in r)) if r else \
+                      "\n· 부분 대체(서울기록원): 0건 — 결재문서 검색이 아니므로 '서울시 결재문서 0건'으로 보지 마십시오."
+            except Exception as e2:
+                alt = f"\n· 부분 대체(서울기록원)도 조회 실패({str(e2)[:40]})"
+            return _agent_browse("서울정보소통광장", query, url, f"자동조회 실패({e})") + alt
     if src == "sen":
         url = "https://open.sen.go.kr/"
         return _agent_browse("서울시교육청 정보공개(열린 서울교육)", query, url)
