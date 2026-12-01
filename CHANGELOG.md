@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.85 — IIIF 컬렉션에 원장 맥락 seeAlso (2026-12-01)
+
+- cross_search(format='iiif') 매니페스트 참조에 원장 기록 JSON을 seeAlso(Dataset)로 — 같은 기록 N곳·관련 N건·날짜 교차 레이블. IIIF 뷰어·수확기가 원장 맥락으로 건너갈 수 있게. Node·Python.
+
 ## v3.84 — KARDA 그래프에 원장 같은 기록 간선 (2026-12-01)
 
 - cross_search(format='karda'): 원장의 같은 기록(다른 소장처) 관계를 SAME_RECORD 간선(근거 basis 포함)·ledger_record 노드로 — 지식그래프에 소장처 간 동일 기록 맥락. Node·Python.
