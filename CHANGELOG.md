@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.76 — 도움말에 이번 라운드 기능 안내 (2026-12-01)
+
+- report_template(kind=help): query_bank(record:키)·judge_rights(record) 예시, 기관 점검·장애 중 발굴 유지(부분 대체·원장 축적본·이전에 찾은 기록) 문답. Node·Python. 골든 help-guide 강화.
+
 ## v3.75.1 — 공공누리 표기 인식 보강 (2026-12-01)
 
 - v3.75 운영 실측에서 발견: 국가유산 지식이음 권리 '(제 4유형 : "출처표시+…")'가 D(지위 불명)로 판정 — '공공누리' 낱말이 없어 인식 실패. '제N유형'+조건 문구 '출처표시'도 공공누리로(Node rights.js·Python kla/ledger.py). 벼루(영국박물관) → B.
