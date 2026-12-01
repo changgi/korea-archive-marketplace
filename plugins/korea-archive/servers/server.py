@@ -858,7 +858,7 @@ JB_STRAT = {
 
 @mcp.tool()
 def query_bank(topic: str = "list") -> str:
-    """검증된 한국 기록 발굴 쿼리 세트 조회. topic: 'verify'(검증 대기열 — 소장처 간 날짜 불일치), 'record:key'(원장 기록 맥락 — 계층·같은 기록·날짜 교차·IIIF·인용), 'dict'(기준 사전 — 지명·인물·사건·기관 전거), 'coverage:질의'(조회 범위 — 확정 0·조회 실패), 'list'(그룹 목록) 또는 그룹ID
+    """검증된 한국 기록 발굴 쿼리 세트 조회. topic: 'verify'(검증 대기열 — 소장처 간 날짜 불일치·원문 변경 의심), 'record:key'(원장 기록 맥락 — 계층·같은 기록·날짜 교차·IIIF·인용), 'dict'(기준 사전 — 지명·인물·사건·기관 전거), 'coverage:질의'(조회 범위 — 확정 0·조회 실패), 'list'(그룹 목록) 또는 그룹ID
     (예 'G-07' 구한말, 'G-08' 일제강점기, 'G-17' 간접키워드, 'N-05' NARA 시리즈, 'RG' 교차매핑, 'TNA' 레이어)
     전략 지식: 'walls'(열한 겹의 벽), 'identifiers'(식별자 해독), 'persons'(인명 열쇠), 'crosscheck'(국내외 대조), 'world'(6개국 서고 지도), 'cities'(도시명 계보), 'allies'(한국전 참전·지원 22개국 발굴 지도)."""
     if re.match(r"^(verify|검증)$", topic.strip(), re.I):  # v3.87 검증 대기열(Node 패리티)
@@ -868,10 +868,13 @@ def query_bank(topic: str = "list") -> str:
             return f"검증 대기열 조회 실패({str(e)[:60]}) — https://changgi.github.io/korea-archive-mcp/data/verify.json"
         its = V.get("items") or []
         if not its:
-            return f"검증 대기열 0건 — 원장에서 같은 기록(다른 소장처)의 날짜가 서로 다른 경우가 없습니다(갱신 {str(V.get('updated') or '')[:16]})."
-        out = [f"검증 대기열 {len(its)}건 — 같은 기록(다른 소장처)인데 기관 날짜가 서로 다릅니다. 어느 쪽이 맞는지 원 기관 원문·필름 슬레이트로 확인할 단서입니다(오류 단정 아님). 갱신 {str(V.get('updated') or '')[:16]}"]
+            return f"검증 대기열 0건 — 원장에서 소장처 간 날짜 불일치·원문 변경 의심이 없습니다(갱신 {str(V.get('updated') or '')[:16]})."
+        out = [f"검증 대기열 {len(its)}건 — 원 기관 원문으로 확인할 단서입니다(오류·개정 단정 아님). 갱신 {str(V.get('updated') or '')[:16]}"]
         for v in its[:20]:
-            out.append(f"- [{v.get('key')}] {str(v.get('title') or '')[:90]}\n  이 기록 {v.get('mine')} ({str(v.get('mine_basis') or '')[:60]})\n"
+            if v.get("kind") == "원문 변경 의심":  # v3.89 Node 패리티
+                out.append(f"- [원문 변경 의심] [{v.get('key')}] {str(v.get('title') or '')[:90]}\n  {v.get('at')} 지문 변경 — 이력: " + " · ".join(f"{f.get('at')} {f.get('h')} {f.get('kind')}" for f in v.get("fixity") or []) + f"\n  원문: {v.get('url') or '—'} · 원장: {v.get('page')}")
+                continue
+            out.append(f"- [날짜 불일치] [{v.get('key')}] {str(v.get('title') or '')[:90]}\n  이 기록 {v.get('mine')} ({str(v.get('mine_basis') or '')[:60]})\n"
                        + "\n".join(f"  {'✓' if o.get('agree') else '✗'} {o.get('inst')} {o.get('date')} — {o.get('key')} ({str(o.get('basis') or '')[:60]})" for o in v.get("others") or [])
                        + f"\n  원장: {v.get('page')}")
         return "\n".join(out) + "\n※ 각 기록 맥락: query_bank(topic='record:키') · 영상 슬레이트 판독은 archival-discovery-pipeline(로컬) 또는 원 기관 뷰어."
@@ -4838,9 +4841,9 @@ def _pipeline_freshness():
             out.append(f"🔴 {label}: 확인 실패({str(e)[:30]})")
     try:  # v3.88 검증 대기열(Node 패리티)
         vq = len(json.loads(_http_text(PB + "verify.json?t=" + str(int(_t.time() // 3600)), 20)).get("items") or [])
-        out.append(f"{'🟡' if vq else '🟢'} 검증 대기열(소장처 간 날짜 불일치): {vq}건" + (" — query_bank(topic='verify')" if vq else ""))
+        out.append(f"{'🟡' if vq else '🟢'} 검증 대기열(날짜 불일치·원문 변경 의심): {vq}건" + (" — query_bank(topic='verify')" if vq else ""))
     except Exception:
-        out.append("⚪ 검증 대기열(소장처 간 날짜 불일치): 확인 실패")
+        out.append("⚪ 검증 대기열(날짜 불일치·원문 변경 의심): 확인 실패")
     return ("\n\n자동 파이프라인 신선도:\n" + "\n".join(out)
             + "\n\n접근 제한(정직 UA 거부 — 우회하지 않음):\n" + ("\n".join(f"⛔ {k} {r['name']}: {r['how']} (실측 {r['since']}) · 브라우저 {r['browse']}" for k, r in _UA_REFUSED.items()) or "없음 — 전 기관 정직 UA로 수집 중"))
 
