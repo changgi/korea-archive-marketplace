@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.69 — 서울정보소통광장 시간 초과 중 서울기록원 부분 대체 (2026-12-01)
+
+- foia_search(seoul_opengov)가 시간 초과로 브라우저 안내만 내던 것 → 같은 서울시 서울기록원 이관 기록을 '부분 대체(결재문서 아님)'로 첨부. Node·Python. 골든 `foia-seoul-or-alt`.
+
 ## v3.68 — 국가기록원 API GW 전환 대응 · 점검 중 부분 대체 (2026-12-01)
 
 - 조사: data.go.kr 데이터셋 15000153 → 404(폐지), 후속 '국가기록원_나라기록물정보 서비스_GW'(15158780, 2026-05-28 수정). 내장 명세의 searcharc 인자는 serviceKey·query·pageNo·display·rc_type.
