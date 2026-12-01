@@ -1061,6 +1061,12 @@ def judge_rights(rg_series: str = "", title: str = "", archive: str = "", naid: 
     cls, note = auto_rights({"rg_series": rg_series, "title_orig": title, "archive": archive})
     head = (f"[원장 {lrec.get('key')}] {str(lrec.get('title') or '')[:90]}\n· 축적된 권리 원문: {str(lrec.get('rights') or lrec.get('rights_view') or '미표기')[:200]}"
             + (f" (근거: {lrec['rights_basis']})" if lrec.get("rights_basis") else "") + f"\n· 원문: {lrec.get('url') or '—'} · 최근 확인 {str(lrec.get('last_seen') or '')[:10]}\n") if lrec else ""
+    if lrec:  # v3.82 같은 기록(다른 소장처)의 권리 표기 — 참고(Node 패리티)
+        ls = []
+        for r in [r for r in (lrec.get("related") or []) if r.get("type") == "같은 기록(다른 소장처)"][:3]:
+            d2, _, _ = _ledger_record(r.get("key"))
+            if d2: ls.append(f"  - {r.get('key')}: {str(d2.get('rights') or d2.get('rights_view') or '미표기')[:120]}")
+        if ls: head += "· 같은 기록(다른 소장처)의 권리 표기 — 참고(이 판정 등급은 이 기록 자체 표기 기준):\n" + "\n".join(ls) + "\n"
     return head + f"등급: {cls}\n근거: {note}\n※ 자동 초기판정 — 공개 전 수동 확정 필수, D등급 공개 금지" + ("\n※ 원장 축적본 기준 — 기관이 권리 표기를 바꿨을 수 있으니 게재 전 원문 페이지에서 재확인." if lrec else "")
 
 
