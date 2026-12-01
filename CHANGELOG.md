@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.93 — LoC 기록 IIIF 브리지 (2026-12-01)
+
+- `/iiif/loc/{LCCN}/manifest.json`: 기관이 IIIF 이미지 서비스(tile.loc.gov)는 내지만 P&P 기록 매니페스트는 없음(신형 매니페스트는 Cloudflare 403 — 우회 안 함). 카탈로그 항목 JSON → 기관 IIIF 이미지 id(info.json 실측만), 'restricted' 표시면 공개 1024px본만. 권리 원문·청구번호·매체·주제·장소·주기·소속 컬렉션 partOf, 'No known restrictions'는 rightsstatements NKC.
+- cross_search manifest/iiif 형식·원장 IIIF 구축에 연결(Node·Python·ledger_merge), 원장 미디지털화 사유('매체'), LoC 확정 0 시행 시각. 골든 `loc-iiif-bridge`.
+
 ## v3.92 — 미국 의회도서관(LoC) 사진·판화 채널 (2026-12-01)
 
 - cross_search에 `loc` 채널: LoC Prints & Photographs 카탈로그 JSON(무키·정직 UA, 0.6s 실측 — 신형 /search JSON은 11~57s라 제외). 표제·날짜·LC 식별자·청구번호(계열·소속 경로 'LoC P&P › …')·이미지. 0건은 기관 `search.hits` 0일 때만(무의미 질의 실측). health 골드 'Korea War'. Node·Python 패리티, 골든 2건.
