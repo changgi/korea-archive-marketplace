@@ -2880,6 +2880,13 @@ def _ledger_record(raw):
     return None, "", cands
 
 
+def _ledger_tail(key):
+    """v3.72 기관 상세 조회 실패 꼬리 — 원장 축적본(Node ledgerTail 패리티)."""
+    if not key: return ""
+    d, k, _ = _ledger_record(key)
+    return (f"\n\n▼ 원장 축적본(최근 확인 {str(d.get('last_seen') or '')[:10]} · 기관 원문 아님 — 지금 기관 조회 실패로 이전 판독을 보여 줌, 인용 전 기관 원문 재확인):\n" + _ledger_rec_text(d, k)) if d else f"\n(원장에 {key} 축적본 없음)"
+
+
 def _ledger_rec_text(d, key):
     """v3.71 원장 기록 맥락 텍스트(Node ledgerRecText 패리티)."""
     import hashlib
@@ -4697,9 +4704,7 @@ def _nrich_mode(q, max_results):
     except Exception as e:
         om_ = re.search(r"mseq=(\d+)", q) or re.match(r"^ov\s*[:#]\s*(\d+)$", q.strip()); rm_ = re.search(r"info_idx=(\d+)", q) or re.match(r"^rep\s*[:#]\s*(\d+)$", q.strip())
         lk = f"nrich:ov:{om_.group(1)}" if om_ else (f"nrich:rep:{rm_.group(1)}" if rm_ else "")  # v3.71 상세 조회 실패 — 원장 축적본(Node 패리티)
-        ld, lkey, _ = _ledger_record(lk) if lk else (None, "", [])
-        return (f"국립문화유산연구원 조회 실패({str(e)[:60]}) — 브라우저 대체 경로: {_NR_B}/kor/index.do"
-                + (f"\n\n▼ 원장 축적본(최근 확인 {str(ld.get('last_seen') or '')[:10]} · 기관 원문 아님 — 지금 기관 조회 실패로 이전 판독을 보여 줌, 인용 전 기관 원문 재확인):\n" + _ledger_rec_text(ld, lkey) if ld else (f"\n(원장에 {lk} 축적본 없음)" if lk else "")))
+        return f"국립문화유산연구원 조회 실패({str(e)[:60]}) — 브라우저 대체 경로: {_NR_B}/kor/index.do" + _ledger_tail(lk)
 
 
 _OV_ALIAS = {"대영박물관": "영국박물관", "british museum": "영국박물관", "메트로폴리탄박물관": "메트로폴리탄미술관"}
@@ -5810,7 +5815,7 @@ def koreanwar_item(ref_code: str, radius: int = 0) -> str:
         return out + (f"\n{url}\n※ '열람 및 이용조건' 행을 judge_rights에 투입해 권리 초판 판정. "
                       "협약기관 — 출처 표기 필수.")
     except Exception as e:
-        return _agent_browse("6·25전쟁 아카이브센터", ref0, url, f"자동조회 실패({e})")
+        return _agent_browse("6·25전쟁 아카이브센터", ref0, url, f"자동조회 실패({e})") + _ledger_tail(f"koreanwar:{ref0}")  # v3.72 원장 축적본
 
 
 @mcp.tool()
