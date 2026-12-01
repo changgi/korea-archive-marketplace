@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.0 — 국편 전자사료관 원문 IIIF (2026-12-01, 사용자 승인)
+
+- 사용자 승인(수집·발굴 최우선)에 따라 전자사료관 원문 뷰어의 PDF 경로(공개 API 아님·robots 전체 Disallow)를 정직 UA로 읽는다. 실측: 흥남 철수 사진(AUS005_06_02V0000_696) = 사진+미 육군 통신대 캡션 카드(SC-354878·FEC-50-23010·21 DEC 50) 2쪽, 제주도정중요시책(DCB050_12_00C1156) 61쪽.
+- 원장 `ea_preview_pass`: 앞 6쪽 → 긴 변 1600px JPEG 화면용 파생본(docs/data/eaprev, 근거 index.json). IIIF 브리지 `/iiif/ea/{사료ID}`: 파생본 캔버스 + 원본 PDF rendering + 기관 접근/복제 조건 코드. cross_search manifest/iiif·원장 IIIF 구축 연결(Node·Python·ledger). 원장 봉투 사유 갱신, 골든 `ea-iiif-bridge`, 오프라인 CI는 curl 하위 프로세스까지 차단.
+
 ## v3.99.4 — query_bank 'ledger' 회귀 복원 (2026-12-01)
 
 - 골든 `query-bank-ledger` 실패로 발견: v3.90이 topic 'ledger'·'원장'을 원장 현황으로 가로채 v3.8 '원장 실측 질의'(기록을 발굴한 질의 성과순) 출력이 사라짐. 'ledger'·'원장'·'used'·'실측'은 실측 질의로 되돌리고, 원장 현황은 '현황'·'status'·'원장 현황'으로. 도구 설명 갱신(PlayMCP 정보 불러오기 필요), 골든 두 건 조정(회귀 검출 must_not).

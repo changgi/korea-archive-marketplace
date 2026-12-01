@@ -425,6 +425,8 @@ def _iiif_for(u, id_=None):
         mm = re.search(rx, u)
         if mm:
             return _bridge_url(sname, mm.group(1))
+    if "archive.history.go.kr/" in u and re.match(r"^[A-Z]{2,4}\d{3}_[0-9A-Za-z_]+$", str(id_ or "")):  # v4.0 국편 전자사료관 원문 브리지(Node 패리티)
+        return _bridge_url("ea", str(id_))
     _se = re.search(r"archives\.seoul\.go\.kr/item/(\d{1,9})(?:[?#]|$)", u)
     if _se:  # v3.10 서울기록원 브리지(Node 패리티)
         return _bridge_url("seoul", _se.group(1))
