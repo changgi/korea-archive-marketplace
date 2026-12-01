@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.75.1 — 공공누리 표기 인식 보강 (2026-12-01)
+
+- v3.75 운영 실측에서 발견: 국가유산 지식이음 권리 '(제 4유형 : "출처표시+…")'가 D(지위 불명)로 판정 — '공공누리' 낱말이 없어 인식 실패. '제N유형'+조건 문구 '출처표시'도 공공누리로(Node rights.js·Python kla/ledger.py). 벼루(영국박물관) → B.
+
 ## v3.75 — judge_rights 원장 key 판정 (2026-12-01)
 
 - judge_rights(record='원장 key'): 원장에 축적된 기관 권리 원문·기관명·제목으로 초판정(근거·최근 확인 날짜 표기), NARA key는 NAID 실확인 경로. Node·Python. 골든 `judge-rights-record`.
