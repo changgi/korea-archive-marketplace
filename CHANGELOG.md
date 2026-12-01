@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.83 — CSV에 원장 맥락 열 (2026-12-01)
+
+- cross_search(format='csv')에 ledger_same(같은 기록 다른 소장처 수)·ledger_related(관련 기록 수)·ledger_date_cross(일치/불일치) 열 — 스프레드시트·KARDA·통계에 원장 맥락을 바로. 기존 열 뒤에 덧붙여 호환. Node·Python.
+
 ## v3.82.1 — 기관 정책과 기록 권리 표기 구분 (2026-12-01)
 
 - v3.82 운영 실측에서 발견: IA 기록은 기록별 권리 표기가 없어 기관 정책 문구가 '축적된 권리 원문'으로 표시 — '기관 단위 이용 정책(이 기록 자체 권리 표기 없음)'으로 구분. Node·Python.
