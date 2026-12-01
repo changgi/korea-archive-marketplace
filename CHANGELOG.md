@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.64.1 — NARA 파일 크기 정직 표기 (2026-12-01)
+
+- 운영 실측: TIFF 파생본 캔버스·rendering에 원본 99.8MB가 '0.0 MB'로 표시 — 기관 objectFileSize가 바이트로 볼 수 없는 작은 값(영상은 바이트로 일치).
+- 52,429 미만 값은 '기관 표기 N(단위 미표기)'로 원래 값 보존, TIFF 파생본 캔버스는 원본 HEAD 실측 크기 병기. Node·Python 패리티.
+- 골든 `nara-iiif-tiff-derivative` error 승격(운영 게시 확인) + must_not '(0.0 MB)'.
+- 원장 첫 실행: 파생본 6건(2000px, 원본 45~100MB) — 실행당 6건씩 42건까지.
+
 ## v3.64 — NARA TIFF 화면용 파생본 IIIF 캔버스 (2026-12-01)
 
 - 대상: NARA 표시 이미지가 TIFF뿐이라 기록 카드로만 보이던 42건(한 장 50~100MB, 전부 NoC-US 퍼블릭 도메인). NARA는 JPEG 사본을 두지 않음(실측).
