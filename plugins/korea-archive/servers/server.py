@@ -4836,6 +4836,11 @@ def _pipeline_freshness():
             out.append(f"{'🟢' if d <= mx else '🔴'} {label}: {j[field][:16]} ({d:.1f}일 전, 기준 {mx}일)" + (f" ⚠ 품질 경고 {len(j['warnings'])}" if j.get("warnings") else ""))
         except Exception as e:
             out.append(f"🔴 {label}: 확인 실패({str(e)[:30]})")
+    try:  # v3.88 검증 대기열(Node 패리티)
+        vq = len(json.loads(_http_text(PB + "verify.json?t=" + str(int(_t.time() // 3600)), 20)).get("items") or [])
+        out.append(f"{'🟡' if vq else '🟢'} 검증 대기열(소장처 간 날짜 불일치): {vq}건" + (" — query_bank(topic='verify')" if vq else ""))
+    except Exception:
+        out.append("⚪ 검증 대기열(소장처 간 날짜 불일치): 확인 실패")
     return ("\n\n자동 파이프라인 신선도:\n" + "\n".join(out)
             + "\n\n접근 제한(정직 UA 거부 — 우회하지 않음):\n" + ("\n".join(f"⛔ {k} {r['name']}: {r['how']} (실측 {r['since']}) · 브라우저 {r['browse']}" for k, r in _UA_REFUSED.items()) or "없음 — 전 기관 정직 UA로 수집 중"))
 
