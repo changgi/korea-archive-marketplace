@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.98 — JACAR↔국립공문서관 같은 기록 연결 (2026-12-01)
+
+- 원장: JACAR A참조코드 기록의 IIIF 브리지 메타 '기관 식별자'(国立公文書館 번호 · JACAR 참조코드)와 naj 기록 key의 'NAJ 번호'가 같으면 '같은 기록(다른 소장처)'으로 양방향 연결(근거: JACAR 목록의 국립공문서관 /img/번호 링크). 다른 번호에는 걸리지 않음 — 오프라인 CI 시험 추가.
+
 ## v3.97.2 — 새 채널 간이 프로파일 (2026-12-01)
 
 - source_profile: loc·naj 간이 프로파일 추가(검색 경로·IIIF 브리지·권리), jacar(A참조코드→naj 브리지)·dnz(터너불→dnz 브리지) 갱신. Node·Python 동일. 골든 `profile-naj-loc`.
