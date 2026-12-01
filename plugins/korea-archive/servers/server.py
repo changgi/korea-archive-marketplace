@@ -553,8 +553,10 @@ def _prewar_hint(q):
 
 
 def _nara_yr(d):
-    d = d or {}; y = d.get("year") or str(d.get("logicalDate") or "")[:4]
-    return f"{d['dateQualifier'] + ' ' if d.get('dateQualifier') else ''}{y}" if y else ""
+    d = d or {}; y = d.get("year") or str(d.get("logicalDate") or "")[:4]  # v3.66 월·일 필드가 명시되면 YYYY-MM(-DD) — Node yrOf 패리티(logicalDate 01-01 기본값 미사용)
+    if not y: return ""
+    v = f"{y}-{int(d['month']):02d}" + (f"-{int(d['day']):02d}" if d.get("day") else "") if d.get("month") else str(y)
+    return f"{d['dateQualifier'] + ' ' if d.get('dateQualifier') else ''}{v}"
 
 
 def _nara_span(r):
