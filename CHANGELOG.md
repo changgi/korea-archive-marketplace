@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.99.2 — 실패 사유의 대체 주소 보존 (2026-12-01)
+
+- cross_search 조회 실패 사유를 110자에서 자르며 대체 주소가 'digitalnz.org/records?text=16th%20Field%20Regiment%…'처럼 깨지던 결함(운영 실측). URL 한가운데서는 자르지 않고 그 URL 끝까지 남긴다(Node 전용 표시 — Python은 사유 줄 없음). 골든 `fail-note-url-intact`.
+- 운영 실측: DigitalNZ가 서버 망 익명 호출을 간헐 403(DNZ_API_KEY 미설정) — 채널과 v3.95 dnz IIIF 브리지 모두 영향. 무료 키 등록 시 해소.
+
 ## v3.99.1 — 원장: 웰컴 기록 기관 IIIF 연결 (2026-12-01)
 
 - 원장 IIIF 구축: wellcome 기록은 공식 API(works/{id}?include=items)의 iiif-presentation 위치를 1회 확인해 기관 매니페스트(Presentation 3)로, 없으면 봉투 사유 '매체 — 디지털 사본 없음'. 기관 이름표 추가.
