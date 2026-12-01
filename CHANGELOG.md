@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.3.1 — 한국 미술 용어 색인 변환 (2026-12-01)
+
+- 운영 실측: artmus '고려청자'가 'Korea'로만 바뀌어 1880년대 담배 카드가 섞임. TOPICS(공유 상수, Node·Python 동일)에 청자·달항아리·백자·분청·불화·민화 → 영·불 색인어 추가 — 해외 채널 전체 적용. 골든 `artmus-ko-art-term`.
+
 ## v4.3 — 미국 미술관 3곳 채널 `artmus` (2026-12-01)
 
 - cross_search `artmus`: 메트로폴리탄·시카고미술관(AIC)·클리블랜드미술관 공개 API(무키) 동시 조회. 한국 관련 작품만(기관 메타 한국 표지 — 시험 중 'dynasty'로 이집트 유물이 섞이던 것 차단). 실측 'Korea moon jar' → Met·AIC 달항아리, Cleveland 조선 항아리. AIC는 기관 IIIF 매니페스트를 iiif로 직접(원장 iiif_for도). 권리 원문(Public Domain·CC0·확인 필요). 0건 = 3곳 모두 0. 안내 40개 기관·README·health 골드·간이 프로파일, 골든 2건, Node·Python 패리티.

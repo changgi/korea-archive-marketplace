@@ -74,6 +74,12 @@ _TOPICS = [
     ("독립\\s?협회", "Independence Club Korea", None),
     ("독립\\s?신문", "The Independent newspaper Seoul 1896", None),
     ("만민\\s?공동회", "Independence Club mass meeting Seoul 1898", None),
+    ("고려\\s?청자|청자|靑瓷|青瓷", "Korean celadon Goryeo", "céladon coréen Goryeo"),  # v4.3.1 미술 용어
+    ("달\\s?항아리", "Korean moon jar", "jarre lune coréenne"),  # v4.3.1 미술 용어
+    ("백자|白磁", "Korean white porcelain Joseon", "porcelaine blanche coréenne"),  # v4.3.1 미술 용어
+    ("분청\\s?사기|분청|粉靑", "buncheong ware Korea", "céramique buncheong Corée"),  # v4.3.1 미술 용어
+    ("고려\\s?불화|불화|佛畫", "Korean Buddhist painting", "peinture bouddhique coréenne"),  # v4.3.1 미술 용어
+    ("민화|民畫", "Korean folk painting minhwa", "peinture populaire coréenne minhwa"),  # v4.3.1 미술 용어
     ("경술\\s?국치|한일\\s?병합|한일\\s?합병|韓國倂合|韓国併合", "Japan annexation of Korea 1910", "annexion de la Corée 1910"),
     ("토지\\s?조사\\s?사업", "land survey Chosen 1910s", None),
     ("제주\\s?4[·.]3|4[·.]3\\s?사건", "Cheju-do 1948", None),  # v2.96 일반 제주보다 먼저(Node 패리티)
