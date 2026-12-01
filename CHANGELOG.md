@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.74 — PDF 첫 쪽 화면용 파생본 (2026-12-01)
+
+- NARA 표시 이미지가 PDF뿐인 기록 중 NoC-US 8건(촬영 목록 카드·대통령기록물 등)의 첫 쪽을 poppler pdftoppm으로 2000px JPEG 파생본 → IIIF 캔버스. 권리 미확정(UND) 19건은 만들지 않음.
+- 실측: 41-BPR-CEA PDF(21쪽·9.6MB, 612×797pt) → 1538×2000. 111-ADC-8583 촬영 목록 카드(UND — 파생본 대상 아님) 렌더 확인.
+- Node·Python 브리지 패리티, ledger.yml poppler-utils.
+
 ## v3.73 — 교차검색 실패 채널에 '이전에 찾은 기록' (2026-12-01)
 
 - cross_search에서 채널이 조회 실패하면, 같은 질의로 그 기관에서 이전에 찾은 기록(provenance.json)을 원장 축적본 제목·기록 페이지와 함께 최대 3건 — 축적된 질의·회신이 장애 때 발굴을 잇는다. 기관 원문 아님 표기. Node·Python.
