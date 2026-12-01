@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.86 — 발굴 매니페스트의 원장 대조 (2026-12-01)
+
+- cross_search(format='manifest'): 기록마다 원장 재확인(이전 발견)/신규 상태·원장 기록 링크·같은 기록 수·날짜 교차, provenance에 재확인·신규 건수 — 발굴 수집기록이 원장과의 관계를 스스로 기록. Node·Python.
+
 ## v3.85 — IIIF 컬렉션에 원장 맥락 seeAlso (2026-12-01)
 
 - cross_search(format='iiif') 매니페스트 참조에 원장 기록 JSON을 seeAlso(Dataset)로 — 같은 기록 N곳·관련 N건·날짜 교차 레이블. IIIF 뷰어·수확기가 원장 맥락으로 건너갈 수 있게. Node·Python.
