@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.64 — NARA TIFF 화면용 파생본 IIIF 캔버스 (2026-12-01)
+
+- 대상: NARA 표시 이미지가 TIFF뿐이라 기록 카드로만 보이던 42건(한 장 50~100MB, 전부 NoC-US 퍼블릭 도메인). NARA는 JPEG 사본을 두지 않음(실측).
+- 원장: 첫 TIFF → 긴 변 2000px JPEG 파생본을 docs/data/tiffprev/에 축적(실행당 6건), 근거(원본 URL·sha256·바이트·화소·변환 방법)는 tiffprev/index.json. 지우지 않는다.
+- 브리지(Node·Python 패리티): 파일명 규칙 NAID-원본URL지문으로 파생본을 찾아 캔버스로 — '화면용 파생본(원본 아님)' 표기, 원본 TIFF는 rendering(최선 원본).
+- 실측: 111-SCA-6425-001_001.tif 99.8MB·6956×4780 → 2000×1374 JPEG 498KB.
+- 골든 `nara-iiif-tiff-derivative`(warn — Pages 게시 후 error로 승격). 도구 스키마 변경 없음.
+
 ## v3.63.1 — mp4 판독: 빈 mdat 뒤 moov 추적 (2026-12-01)
 
 - 운영 재판독에서 NARA 영상 33건 중 1건(NAID 87540, 428-NPC-43612)이 기록 카드로 남음 → 파일 구조 실측: ftyp · 빈 mdat(8B) · 실제 mdat(189MB) · moov. 판독기가 첫 mdat 끝에서 멈추던 결함.
