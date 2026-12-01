@@ -4432,7 +4432,7 @@ def _c_naj(q, n):
                     "date": f"{fr}~{to}" if fr and to and to != fr else fr, "id": f"{rc} (NAJ {i})" if rc else f"NAJ {i}",
                     **({"series": _clean(cr)[:80]} if cr else {}),
                     "url": f"https://www.digital.archives.go.jp/{'item' if dig else 'toDetail'}/{i}",
-                    **({"media": f"https://www.digital.archives.go.jp/img/{i}"} if dig else {"note": "디지털 이미지 없음(목록만) — 원본은 국립공문서관 열람"})})
+                    "note": f"디지털 사본 있음 — 이미지는 IIIF(manifest·iiif 형식) 또는 기관 뷰어 /img/{i}" if dig else "디지털 이미지 없음(목록만) — 원본은 국립공문서관 열람"})  # v4.0.7 /img/는 HTML — media 아님
     return _count_zero(out, d.get("hitnum") == 0, "NAJ")
 
 
