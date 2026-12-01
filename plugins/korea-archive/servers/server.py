@@ -454,7 +454,7 @@ def _size_txt(v):
     """v3.64.1 NARA objectFileSize — 바이트로 볼 수 없는 작은 값은 단위를 추측하지 않고 원래 값 그대로(Node sizeTxt 패리티)."""
     try: n = float(v)
     except Exception: n = 0
-    return f"{n / 1048576:.1f} MB" if n >= 52429 else f"기관 표기 {v}(단위 미표기 — 실제 크기는 원본 HEAD 확인)"
+    return f"{n / 1048576:.1f} MB" if n >= 52429 else f"기관 표기 {v}·단위 미표기"
 
 
 def _head_len(url):
@@ -678,7 +678,7 @@ def nara_search(query: str, record_group: int | None = None,
             man = _nara_iiif_manifest(int(naid), key)
             if not man:
                 return f"[NAID {naid}] 카탈로그에 없음 — NAID를 확인하십시오."
-            U = _nara_urls(naid); lite = dict(man, items=man["items"][:12])
+            U = _nara_urls(naid); lite = dict(man, items=man["items"][:12], **({"rendering": man["rendering"][:10]} if man.get("rendering") else {}))  # v3.64.1 rendering 수백 건이 응답을 채워 캔버스가 잘리던 결함(Node 패리티)
             js = json.dumps(lite, ensure_ascii=False, separators=(",", ":"))
             if len(js) > 15000:
                 lite = dict(lite, items=lite["items"][:4]); lite.pop("summary", None); js = json.dumps(lite, ensure_ascii=False, separators=(",", ":"))
