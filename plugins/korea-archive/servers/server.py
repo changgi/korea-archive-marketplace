@@ -968,11 +968,21 @@ def query_bank(topic: str = "list") -> str:
     return "해당 그룹 없음 — topic='list'(해외 G/N/RG/TNA) 또는 'domestic'"
 
 @mcp.tool()
-def judge_rights(rg_series: str = "", title: str = "", archive: str = "", naid: int | None = None) -> str:
+def judge_rights(rg_series: str = "", title: str = "", archive: str = "", naid: int | None = None, record: str = "") -> str:
     """권리 등급 자동 초기판정 (보고서 §30 플로 1~3단계). A/B=공개가능, C=허가필요, D=지위불명.
     공공누리(KOGL) 제1~4유형 자동 인식 — 어느 필드든 'KOGL 2'·'공공누리 제1유형' 표기 투입 시 조건 판정.
     naid 지정 시 NARA 카탈로그 Use Restriction 필드를 실제 조회해 자동판정(Unrestricted 실확인 → A 확정,
-    Restricted → C). 발굴 우선, 권리는 표시. ※ 최종 확정은 사람이 §30 5단계로 서면 판정할 것."""
+    Restricted → C). record(원장 key)를 주면 원장에 축적된 기관 권리 원문으로 판정(NARA key는 NAID 실확인으로). 발굴 우선, 권리는 표시. ※ 최종 확정은 사람이 §30 5단계로 서면 판정할 것."""
+    lrec = None  # v3.75 원장 key(Node 패리티)
+    if record and not naid:
+        lrec, _, _ = _ledger_record(record)
+        if not lrec:
+            return f"원장에 '{record}' 기록이 없습니다 — key 예: tna:DO 35/2839 · koreanwar:1990-US-01-PF-A-00046 · nara:NAID 22344 (원장 목록 {_LEDGER_B}index.html)"
+        nm = re.match(r"^nara:NAID (\d+)$", str(lrec.get("key")))
+        if nm: naid = int(nm.group(1))
+        else:
+            title = title or lrec.get("title") or ""
+            archive = " · ".join(x for x in [archive, " ".join((ARCHIVE_META.get(x) or {}).get("n", x) for x in lrec.get("sources") or []), lrec.get("rights") or "", lrec.get("rights_view") or ""] if x)
     if naid:  # NAID 실확인 자동판정 — "Unrestricted 확인 시 A 상향" 규칙의 자동화
         import re as _re
         key = os.environ.get("NARA_API_KEY")
@@ -1041,7 +1051,9 @@ def judge_rights(rg_series: str = "", title: str = "", archive: str = "", naid: 
         except Exception as e:
             return f"[NAID {naid}] 카탈로그 조회 실패({str(e)[:60]}) — rg_series 초판정으로 폴백하십시오."
     cls, note = auto_rights({"rg_series": rg_series, "title_orig": title, "archive": archive})
-    return f"등급: {cls}\n근거: {note}\n※ 자동 초기판정 — 공개 전 수동 확정 필수, D등급 공개 금지"
+    head = (f"[원장 {lrec.get('key')}] {str(lrec.get('title') or '')[:90]}\n· 축적된 권리 원문: {str(lrec.get('rights') or lrec.get('rights_view') or '미표기')[:200]}"
+            + (f" (근거: {lrec['rights_basis']})" if lrec.get("rights_basis") else "") + f"\n· 원문: {lrec.get('url') or '—'} · 최근 확인 {str(lrec.get('last_seen') or '')[:10]}\n") if lrec else ""
+    return head + f"등급: {cls}\n근거: {note}\n※ 자동 초기판정 — 공개 전 수동 확정 필수, D등급 공개 금지" + ("\n※ 원장 축적본 기준 — 기관이 권리 표기를 바꿨을 수 있으니 게재 전 원문 페이지에서 재확인." if lrec else "")
 
 
 def _gallica_ko_fr(q):
