@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.99 — 영국 웰컴 컬렉션 채널 + 수집기 제공 기관 IIIF (2026-12-01)
+
+- cross_search `wellcome`: 공식 카탈로그 API(무키, 0.7s) — 한국 관련 온라인 자료 88건(대구 나환자 요양원 사진 1900/1920, 26th Field Ambulance 한국전쟁 사진 c.1952 등). 권리 라벨(PDM·CC BY-NC·In copyright), 디지털 사본 없는 기록 표시. 0건 = totalResults 0. 웹사이트는 AI 크롤러 robots 거부라 페이지는 가져오지 않음(API·IIIF 호스트만).
+- 수집기가 기관 IIIF 매니페스트를 `iiif` 필드로 직접 넘기는 경로(병합·manifest·iiif 형식에서 우선) — 웰컴은 Presentation 3. health 골드·간이 프로파일·설명 소스 목록. 골든 2건.
+
 ## v3.98.1 — 헬스체크 채널 수 실측 표시 (2026-12-01)
 
 - health 제목이 '30채널'로 고정(실제 35채널) — 점검한 채널 수로. source_profile 설명의 '30채널'→'전 채널'(도구 설명 변경 — PlayMCP 정보 불러오기 필요).
