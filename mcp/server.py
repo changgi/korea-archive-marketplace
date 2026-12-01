@@ -2542,7 +2542,7 @@ def _nedb_live(q, per=3):
                 seen.add(m.group(1)); rows.append({"id": m.group(1), "title": t})
             if len(rows) >= per:
                 break
-        return {"site": site, "iid": iid, "name": name, "era": era, "total": int(tm.group(1).replace(",", "")) if tm else -1, "rows": rows}  # v2.47 표기 없음 = 확인 불가
+        return {"site": site, "iid": iid, "name": name, "era": era, "total": int(tm.group(1).replace(",", "")) if tm else (0 if re.search(r"검색결과\s*0\s*건|에\s*해당하는\s*자료를\s*찾을\s*수\s*없습니다", _clean(re.sub(r"<script.*?</script>", " ", b, flags=re.S))) else -1), "rows": rows}  # v2.47 표기 없음 = 확인 불가 · v3.78 0건 표지(Node NEDB_ZERO 패리티)
     with _cf.ThreadPoolExecutor(max_workers=8) as ex:
         return list(ex.map(one, _NEDB_DBS))
 
