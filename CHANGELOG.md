@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.99.1 — 원장: 웰컴 기록 기관 IIIF 연결 (2026-12-01)
+
+- 원장 IIIF 구축: wellcome 기록은 공식 API(works/{id}?include=items)의 iiif-presentation 위치를 1회 확인해 기관 매니페스트(Presentation 3)로, 없으면 봉투 사유 '매체 — 디지털 사본 없음'. 기관 이름표 추가.
+
 ## v3.99 — 영국 웰컴 컬렉션 채널 + 수집기 제공 기관 IIIF (2026-12-01)
 
 - cross_search `wellcome`: 공식 카탈로그 API(무키, 0.7s) — 한국 관련 온라인 자료 88건(대구 나환자 요양원 사진 1900/1920, 26th Field Ambulance 한국전쟁 사진 c.1952 등). 권리 라벨(PDM·CC BY-NC·In copyright), 디지털 사본 없는 기록 표시. 0건 = totalResults 0. 웹사이트는 AI 크롤러 robots 거부라 페이지는 가져오지 않음(API·IIIF 호스트만).
