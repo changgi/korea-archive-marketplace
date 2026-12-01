@@ -858,9 +858,31 @@ JB_STRAT = {
 
 @mcp.tool()
 def query_bank(topic: str = "list") -> str:
-    """검증된 한국 기록 발굴 쿼리 세트 조회. topic: 'verify'(검증 대기열 — 소장처 간 날짜 불일치·원문 변경 의심), 'record:key'(원장 기록 맥락 — 계층·같은 기록·날짜 교차·IIIF·인용), 'dict'(기준 사전 — 지명·인물·사건·기관 전거), 'coverage:질의'(조회 범위 — 확정 0·조회 실패), 'list'(그룹 목록) 또는 그룹ID
+    """검증된 한국 기록 발굴 쿼리 세트 조회. topic: 'ledger'(원장 현황 — 품질 지표·기관별), 'verify'(검증 대기열 — 소장처 간 날짜 불일치·원문 변경 의심), 'record:key'(원장 기록 맥락 — 계층·같은 기록·날짜 교차·IIIF·인용), 'dict'(기준 사전 — 지명·인물·사건·기관 전거), 'coverage:질의'(조회 범위 — 확정 0·조회 실패), 'list'(그룹 목록) 또는 그룹ID
     (예 'G-07' 구한말, 'G-08' 일제강점기, 'G-17' 간접키워드, 'N-05' NARA 시리즈, 'RG' 교차매핑, 'TNA' 레이어)
     전략 지식: 'walls'(열한 겹의 벽), 'identifiers'(식별자 해독), 'persons'(인명 열쇠), 'crosscheck'(국내외 대조), 'world'(6개국 서고 지도), 'cities'(도시명 계보), 'allies'(한국전 참전·지원 22개국 발굴 지도)."""
+    if re.match(r"^(ledger|원장|현황|status)$", topic.strip(), re.I):  # v3.90 원장 현황(Node 패리티)
+        try:
+            J = lambda f, m: json.loads(_cached_text("qb:" + f, 3600, lambda: _http_text(_LEDGER_B + f, 25), m))
+            ST, QJ = J("stats.json", '"records"'), J("quality.json", '"daily"')
+            try: VQ = J("verify.json", '"items"')
+            except Exception: VQ = None
+        except Exception as e:
+            return f"원장 현황 조회 실패({str(e)[:60]}) — {_LEDGER_B}index.html"
+        days = sorted((QJ.get("daily") or {}).keys()); cur = QJ["daily"][days[-1]] if days else {}; prev = QJ["daily"][days[-2]] if len(days) > 1 else None
+        KS = ["기관 계층", "계층(파생 포함)", "연대", "요약(메타 합성 포함)", "권리 표시", "IIIF(실물 이미지 — 제공+구축)", "IIIF(원 기관 영상·음성으로 구축)", "썸네일", "같은 기록(다른 소장처) 연결", "날짜 교차 확인(일치)", "기록 봉투 사유 확정", "발견 경로", "원문 지문"]
+        def fm(k):
+            v = cur.get(k)
+            if not isinstance(v, (int, float)): return ""
+            p0 = prev.get(k) if prev and isinstance(prev.get(k), (int, float)) else None
+            d = "" if p0 is None else (f" ({'+' if v - p0 > 0 else ''}{v - p0:.1f})" if v != p0 else " (=)")
+            return f"  · {k}: {v}%{d}"
+        bs = sorted(((k, v if isinstance(v, (int, float)) else 0) for k, v in (ST.get("by_source") or {}).items()), key=lambda x: -x[1])[:12]
+        return (f"KOREA ARCHIVE 발견 누적 원장 현황 — 기록 {ST.get('records')}건(축적 시작 {str(ST.get('first') or '')[:10]} · 갱신 {str(ST.get('updated') or '')[:16]}) · 지우지 않는다(중복만 묶음)\n"
+                + "■ 기관별(상위): " + " · ".join(f"{ARCHIVE_META.get(k, {}).get('n', k)} {n}" for k, n in bs) + "\n"
+                + f"■ 품질 지표 {days[-1] if days else ''}" + (f" — 괄호는 {days[-2]} 대비" if prev else "") + ":\n" + "\n".join(x for x in map(fm, KS) if x)
+                + f"\n■ 검증 대기열: " + (f"{len(VQ.get('items') or [])}건 — query_bank(topic='verify')" if VQ else "확인 실패")
+                + f"\n■ 기록 하나의 맥락: query_bank(topic='record:키') · 원장 목록·내려받기(CSV·JSON-LD·RIS·BibTeX·OAI-DC·IIIF): {_LEDGER_B}index.html")
     if re.match(r"^(verify|검증)$", topic.strip(), re.I):  # v3.87 검증 대기열(Node 패리티)
         try:
             V = json.loads(_cached_text("qb:verify", 3600, lambda: _http_text("https://changgi.github.io/korea-archive-mcp/data/verify.json", 20), '"items"'))
