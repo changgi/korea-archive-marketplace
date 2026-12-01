@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.87 — 검증 대기열 (2026-12-01)
+
+- 원장이 같은 기록(다른 소장처)인데 기관 날짜가 서로 다른 기록을 verify.json으로 산출(양쪽 날짜·근거·원장 페이지) — query_bank(topic='verify'). 연구자 확인 단서(오류 단정 아님). 첫 산출 2건: 111-ADC-8417 NARA·6·25센터 1950-10-08 ↔ IA 1950-10-21. Node·Python.
+
 ## v3.86.1 — 도움말에 원장 맥락 안내 (2026-12-01)
 
 - report_template(kind=help)에 결과의 '↳ 원장' 줄과 CSV·KARDA·IIIF·manifest 원장 연결 설명. Node·Python.
