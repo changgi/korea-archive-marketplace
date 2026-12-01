@@ -3108,6 +3108,23 @@ def _c_commons(q, n):
     return _count_zero(out, bool(d.get("query")) or "batchcomplete" in d, "Commons")
 
 
+def _c_loc(q, n):
+    """v3.92 미국 의회도서관 Prints & Photographs Online Catalog JSON(무키·정직 UA, 2026-12-01 실측 0.6s).
+    신형 /search JSON은 35~57s라 채널 상한 초과. 0건 = search.hits 0(무의미 질의 실측)."""
+    en = _ko_en(q) or q
+    d = json.loads(_http_text(f"https://www.loc.gov/pictures/search/?q={_up.quote(en)}&fo=json&c={min(n, 20)}", 20))
+    out = []
+    for r in (d.get("results") or [])[:n]:
+        cn = _clean(re.sub(r"\s*\[(item|P&P)\]\s*", " ", str(r.get("call_number") or "")))[:100]
+        img = (r.get("image") or {}).get("full")
+        out.append({"title": _clean(str(r.get("title") or ""))[:160],
+                    "date": str(r.get("created_published_date") or "").rstrip(".").strip(),
+                    "id": f"LC {r['pk']}" if r.get("pk") else "",
+                    **({"series": cn} if cn else {}),
+                    "url": (r.get("links") or {}).get("item") or "", **({"media": img} if img else {})})
+    return _count_zero(out, (d.get("search") or {}).get("hits") == 0, "LoC P&P")
+
+
 def _c_nlna(q, n):
     """네덜란드 국립문서보관소 — 공개 JSON API 실측(2026-11-20, Playwright 역추적). 주한 대사관·파견부대 문서군."""
     # commons는 한국어 네이티브 검색 가능 — TOPICS 미등재어(인명 등)가 'Korea' 단독으로 뭉개지면 원질의 유지(v1.62)
@@ -4925,7 +4942,7 @@ ARCHIVE_META = {
     "much": {"n": "대한민국역사박물관", "c": "KR"}, "indy": {"n": "국가기록원 독립운동판결문", "c": "KR"},
     "heritage": {"n": "국가유산청 국가유산포털", "c": "KR"}, "kyudb": {"n": "서울대 규장각한국학연구원", "c": "KR"},
     "jsg": {"n": "한국학중앙연구원 장서각", "c": "KR"}, "awm": {"n": "Australian War Memorial", "c": "AU"},
-    "nlna": {"n": "Nationaal Archief (네덜란드)", "c": "NL"}, "dnz": {"n": "DigitalNZ (뉴질랜드 집계)", "c": "NZ"},
+    "loc": {"n": "미국 의회도서관 사진·판화(LoC P&P)", "c": "US"}, "nlna": {"n": "Nationaal Archief (네덜란드)", "c": "NL"}, "dnz": {"n": "DigitalNZ (뉴질랜드 집계)", "c": "NZ"},
     "nzarch": {"n": "Archives New Zealand Te Rua Mahara", "c": "NZ"}, "commons": {"n": "Wikimedia Commons", "c": "INT"},
     "un": {"n": "UN Digital Library", "c": "INT"}, "ndl": {"n": "일본 국립국회도서관 NDL", "c": "JP"},
     "seoul": {"n": "서울기록원", "c": "KR"}, "foia": {"n": "정보공개포털·서울소통광장", "c": "KR"},
@@ -4957,6 +4974,8 @@ DEEP_READ = {
 }
 # 데이터화×맥락 강화(v1.72): 레코드의 상위 계층(partOf) 추출
 def _part_of(ch, it):
+    if ch == "loc" and it.get("series"):  # v3.92 기관 청구번호를 계열로
+        return f"LoC P&P › {it['series']}"
     if ch == "nara" and it.get("series"):
         return f"NARA › {it['series']}"
     if ch == "ndl" and it.get("series"):
@@ -5034,7 +5053,7 @@ def _part_of(ch, it):
 
 _COLLECT = {"tna": _c_tna, "ia": _c_ia, "gallica": _c_gallica, "europeana": _c_europeana,
             "nara": _c_nara, "archives": _c_archives, "nlk": _c_nlk, "nedb": _c_nedb,
-            "koreanwar": _c_koreanwar, "jacar": _c_jacar, "earchive": _c_earchive, "i815": _c_i815, "gonghun": _c_gonghun, "kyudb": _c_kyudb, "jsg": _c_jsg, "awm": _c_awm, "nlna": _c_nlna, "dnz": _c_dnz, "nzarch": _c_nzarch, "commons": _c_commons, "un": _c_un, "ndl": _c_ndl, "oldnews": _c_oldnews, "much": _c_much, "indy": _c_indy, "heritage": _c_heritage,
+            "koreanwar": _c_koreanwar, "jacar": _c_jacar, "earchive": _c_earchive, "i815": _c_i815, "gonghun": _c_gonghun, "kyudb": _c_kyudb, "jsg": _c_jsg, "awm": _c_awm, "loc": _c_loc, "nlna": _c_nlna, "dnz": _c_dnz, "nzarch": _c_nzarch, "commons": _c_commons, "un": _c_un, "ndl": _c_ndl, "oldnews": _c_oldnews, "much": _c_much, "indy": _c_indy, "heritage": _c_heritage,
             "ktv": _c_ktv, "seoul": _c_seoul,
             "foia": _c_foia, "aks": _c_aks, "gallery": _c_gallery, "ledger": _c_ledger, "okchf": _c_okchf, "nrich": _c_nrich}
 
@@ -6354,7 +6373,7 @@ def source_profile(institution: str = "list") -> str:
     'health'=30채널 골든 질의 일괄 헬스체크(🟢🟡🔴+키 설정 상태)."""
     t = (institution or "list").strip().lower()
     if t == "health":  # 발굴 우선 원칙의 전제: 깨짐을 스스로 발견한다
-        GOLD = {"tna": "Korea", "ia": "Korea", "gallica": "Corée", "europeana": "Korea", "nara": "Korea",
+        GOLD = {"loc": "Korea War", "tna": "Korea", "ia": "Korea", "gallica": "Corée", "europeana": "Korea", "nara": "Korea",
                 "archives": "한국전쟁", "nlk": "한국전쟁", "nedb": "한강", "koreanwar": "장진호",
                 "jacar": "Chosen", "earchive": "제주도", "i815": "안중근", "gonghun": "안중근", "ktv": "대한뉴스", "oldnews": "의병", "much": "판문점", "indy": "유관순", "heritage": "숭례문", "kyudb": "절목", "jsg": "의궤", "awm": "Kapyong", "nlna": "Korea", "dnz": "Korean War", "nzarch": "Korea", "commons": "Seoul 1950", "un": "Korea armistice", "ndl": "조선총독부",
                 "seoul": "한강", "foia": "회의", "aks": "문중", "gallery": "흥남", "okchf": "불화", "nrich": "미륵사"}
