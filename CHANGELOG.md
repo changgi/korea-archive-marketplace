@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.96 — 일본 국립공문서관 기록 IIIF 브리지 (2026-12-01)
+
+- `/iiif/naj/{JACAR A참조코드|NAJ 번호}/manifest.json`: 원장 JACAR 봉투('IIIF 미제공') 15건 중 A 참조코드(国立公文書館 소장, 11건)에 기관 IIIF를 잇는다. jp2 자료는 기관 공식 매니페스트(Presentation 2) 캔버스·이미지 서비스(예: 4960px 6장)를 Presentation 3로, PDF 자료는 표지 이미지+원본 PDF. 청구번호·件名番号·簿冊 계층·이용 제한 구분·二次利用の可否·인용례 원문, 화력 연호 날짜(明治39年12月28日→1906-12-28).
+- cross_search manifest/iiif·원장 IIIF 구축 연결(Node·Python·ledger_merge, das/meta·meta-en 모두), JACAR 봉투 사유를 B·C 참조코드 한정으로. 골든 `naj-iiif-bridge`.
+
 ## v3.95.2 — 전자사료관 원문 미구축 사유 재실측 (2026-12-01)
 
 - 국편 전자사료관: 원문 뷰어(/image/viewer.do)는 공개 GET 열람 가능하나 PDF는 뷰어 내부 경로(/proxy/pdf/…)로만 — 공개 API가 아니고 robots 전체 Disallow라 자동 수집하지 않음(이용 승인 대기). 원장 봉투 사유를 실측 내용으로 갱신.

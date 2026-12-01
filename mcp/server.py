@@ -421,7 +421,7 @@ def _iiif_for(u, id_=None):
     _nm = re.search(r"portal\.nrich\.go\.kr/kor/(overseasSearchView|ksmUsrView|portraitNdUsrView|buddhaNdUsrView)\.do\S*?(?:mseq|ksm_idx|portrait_idx|buddha_idx)=(\d+)", u)
     if _nm:  # v2.17 국립문화유산연구원 IIIF 브리지(Node iiifFor 패리티)
         return f"{_NARA_ORIGIN}/iiif/nrich/{ {'overseasSearchView': 'ov', 'ksmUsrView': 'ksm', 'portraitNdUsrView': 'portrait', 'buddhaNdUsrView': 'gwaebul'}[_nm.group(1)] }-{_nm.group(2)}/manifest.json"
-    for rx, sname in ((r"much\.go\.kr/.*idnbr=([A-Z]{2}[\w-]+)", "much"), (r"awm\.gov\.au/collection/(C\d+)", "awm"), (r"loc\.gov/pictures/item/(\d{8,12})/", "loc"), (r"natlib\.govt\.nz/records/(\d{4,12})(?:[?#/]|$)", "dnz")):
+    for rx, sname in ((r"much\.go\.kr/.*idnbr=([A-Z]{2}[\w-]+)", "much"), (r"awm\.gov\.au/collection/(C\d+)", "awm"), (r"loc\.gov/pictures/item/(\d{8,12})/", "loc"), (r"natlib\.govt\.nz/records/(\d{4,12})(?:[?#/]|$)", "dnz"), (r"jacar\.archives\.go\.jp/(?:aj/meta|das/meta(?:-en)?)/(?:listPhoto\?.*?REFCODE=)?(A\d{11})", "naj")):
         mm = re.search(rx, u)
         if mm:
             return _bridge_url(sname, mm.group(1))
