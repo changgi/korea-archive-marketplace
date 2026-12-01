@@ -2775,11 +2775,13 @@ def _c_ndl(q, n):
                 return r.read().decode("utf-8", "replace")
         return _cached_text(f"ndl:{f}:{ja}:{min(n, 10)}", 6 * 3600, _get, "totalResults")  # v3.79 6h 캐시(정상 응답만) — Node 패리티
     # v1.96: 수천 건 일치 시 표제 가나순 — 당대 자료(until=1945) 병행, 검색어(신·구자체) 포함 표제 우선
-    try:  # v1.96.5: 타임박스 대응 — 당대 질의 단축(5s), 충분하면 일반 질의 생략
-        req = _ur.Request(f"https://ndlsearch.ndl.go.jp/api/opensearch?title={_up.quote(ja)}&until=1945&cnt={min(n * 2, 20)}",
-                          headers={"User-Agent": "KoreaArchiveMCP/1.0 (https://github.com/changgi/korea-archive-mcp)"})
-        with _ur.urlopen(req, timeout=6) as r:
-            bc = r.read().decode("utf-8", "replace")
+    try:  # v1.96.5: 타임박스 대응 — 당대 질의 단축(5s), 충분하면 일반 질의 생략 · v3.79.1 6h 캐시(Node 패리티)
+        def _gc():
+            req = _ur.Request(f"https://ndlsearch.ndl.go.jp/api/opensearch?title={_up.quote(ja)}&until=1945&cnt={min(n * 2, 20)}",
+                              headers={"User-Agent": "KoreaArchiveMCP/1.0 (https://github.com/changgi/korea-archive-mcp)"})
+            with _ur.urlopen(req, timeout=6) as r:
+                return r.read().decode("utf-8", "replace")
+        bc = _cached_text(f"ndl:c1945:{ja}:{min(n * 2, 20)}", 6 * 3600, _gc, "totalResults")
     except Exception:
         bc = ""
     try:
