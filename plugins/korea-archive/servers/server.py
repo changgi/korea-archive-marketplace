@@ -6203,11 +6203,23 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
         dl = f"{_NARA_ORIGIN}/export/csv/" + _b.urlsafe_b64encode(c.compress(json.dumps(env, ensure_ascii=False, separators=(",", ":")).encode()) + c.flush()).decode().rstrip("=") + ".csv"
         fits = len(dl) <= 12000 and len((head + csv_body + tail + dl).encode("utf-8")) + 300 <= 24000
         return head + csv_body + tail + (f"\n📥 CSV 파일 내려받기(엑셀 한글 BOM 포함): {dl}" if fits else "\n📥 파일 링크 생략(크기 상한) — 위 본문을 .csv로 저장하거나 max_per_source를 줄여 다시 실행")
+    try:  # v3.80 원장 맥락 — ctx.json(1h 캐시) — Node ctxNote 패리티
+        _CTX = json.loads(_cached_text("qb:ctx", 3600, lambda: _http_text(_LEDGER_B + "ctx.json", 3), '"r"')).get("r") or {}
+    except Exception:
+        _CTX = {}
+    _ctxn = [0]
+    def _ctx_note(it):
+        if not _CTX or not it.get("id") or _ctxn[0] >= 8: return ""
+        k = f"{it['sources'][0].split('·')[0]}:{it['id']}"; c = _CTX.get(k)
+        if not c or (not c[0] and c[2] < 0): return ""
+        _ctxn[0] += 1
+        return ("\n  ↳ 원장: " + (f"같은 기록 {c[0]}곳(다른 소장처)" if c[0] else "") + (" · " if c[0] and c[2] >= 0 else "")
+                + ("날짜 교차 일치" if c[2] == 1 else "날짜 교차 불일치(소장처 표기 다름)" if c[2] == 0 else "") + f" · 관련 {c[1]}건 — query_bank(topic='record:{k}')")
     lines = [f"- [{'+'.join(it['sources'])}] {_title_cut(it['title'])}"
              + (f" ({it['date']})" if it['date'] else "") + (f" {it['url']}" if it['url'] else "")
              + (f"\n  ↔ 동일 기록: {it['altTitle'][:80]} ({it['sameAs']})" if it.get("altTitle")
                 else (f"\n  ↔ {'함께 묶인 기록' if len(it['sources']) > 1 else '원본'}: {it['sameAs']}" if it.get("sameAs") else ""))
-             + (f"\n  ※ {it['note']}" if it.get("note") else "")
+             + (f"\n  ※ {it['note']}" if it.get("note") else "") + _ctx_note(it)
              for it in items[:45]]
     return (f"교차수집 '{query}' — 채널별 [{' · '.join(stats)}] → 병합 {len(items)}건 (복수출처 우선 정렬):\n"
             + ("\n".join(lines) or "(0)")
