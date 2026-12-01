@@ -3121,7 +3121,8 @@ def _c_loc(q, n):
                     "date": str(r.get("created_published_date") or "").rstrip(".").strip(),
                     "id": f"LC {r['pk']}" if r.get("pk") else "",
                     **({"series": cn} if cn else {}),
-                    "url": (r.get("links") or {}).get("item") or "", **({"media": img} if img else {})})
+                    "url": (r.get("links") or {}).get("item") or "",
+                    **({"media": img} if img and "notdigitized" not in img else {"note": "미디지털화(기관 표시) — 원본은 LoC 열람실"})})  # 자리표시 이미지는 매체 아님
     return _count_zero(out, (d.get("search") or {}).get("hits") == 0, "LoC P&P")
 
 
