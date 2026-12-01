@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.93.1 — LoC 차단 안내 주소 잘림 정정 (2026-12-01)
+
+- 운영 실측: 차단 안내의 브라우저 주소가 채널 오류 표시 길이 제한에 잘려 '&c=…'로 끝남(누르면 깨진 주소). 검색어만 담은 짧은 주소로.
+
 ## v3.93 — LoC 기록 IIIF 브리지 (2026-12-01)
 
 - `/iiif/loc/{LCCN}/manifest.json`: 기관이 IIIF 이미지 서비스(tile.loc.gov)는 내지만 P&P 기록 매니페스트는 없음(신형 매니페스트는 Cloudflare 403 — 우회 안 함). 카탈로그 항목 JSON → 기관 IIIF 이미지 id(info.json 실측만), 'restricted' 표시면 공개 1024px본만. 권리 원문·청구번호·매체·주제·장소·주기·소속 컬렉션 partOf, 'No known restrictions'는 rightsstatements NKC.
