@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.5 — 스미스소니언·DPLA 채널 (2026-12-01, 사용자 키 발급)
+
+- cross_search `smithsonian`(api.si.edu Open Access, 서버 SI_API_KEY)·`dpla`(api.dp.la, 서버 DPLA_API_KEY). 키는 저장소에 넣지 않고 환경변수로만 — 미설정이면 '미설정'과 대체 검색 주소 표시. 실측(키 있음): 'Korean War Chosin' → 스미스소니언 도서관 구술사, DPLA 해병 만화가·위생병 인터뷰. DPLA의 NARA 기록은 sameAs(NAID)로 nara 결과와 병합, IIIF 매니페스트가 있으면 iiif로. health 키 상태에 두 키, 안내 43개·README·프로파일·원장 설정, 골든 2건, Node·Python 패리티.
+
 ## v4.4 — 네덜란드 왕립도서관 Delpher 채널 (2026-12-01)
 
 - cross_search `delpher`: KB 공식 SRU(무키) — 신문 기사(1950~53 'Korea' 162,973건)·ANP 라디오 뉴스(9,733건) 동시. CQL 단어 and 결합·영어 일반어→네덜란드어(실측: 구절 처리로 0건이던 것 → 'Korea Van Heutsz' 701건). 신문명·발행지·면·OCR 원문 링크·권리 원문. 실측: 반 회츠 연대 군기(1955), 한국전쟁 프랑스 대대 인도차이나 이동(1953). 도구 설명 키 안내 문장 축약(1024자). 안내 41개 기관·README·health·프로파일·원장 설정, 골든 2건, Node·Python 패리티.
