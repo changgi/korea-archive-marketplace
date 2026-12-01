@@ -6395,7 +6395,7 @@ def source_profile(institution: str = "list") -> str:
     """기관 자료·이용·활용구조 프로파일 — 발굴 전략 수립용. 자료구조(계층·분류·식별자·메타),
     이용구조(API·인증·쿼리문법·robots·권리), 활용구조(3대 부정합·키워드셋·교차매핑·인접확장·교차검증 조합).
     institution: 'list' 또는 키 (tna·nara·ia·gallica·europeana·nedb·archives·nlk·seoul·warmemo·foia);
-    'health'=30채널 골든 질의 일괄 헬스체크(🟢🟡🔴+키 설정 상태)."""
+    'health'=전 채널 골든 질의 일괄 헬스체크(🟢🟡🔴+키 설정 상태)."""
     t = (institution or "list").strip().lower()
     if t == "health":  # 발굴 우선 원칙의 전제: 깨짐을 스스로 발견한다
         GOLD = {"naj": "朝鮮総督府", "loc": "Korea War", "tna": "Korea", "ia": "Korea", "gallica": "Corée", "europeana": "Korea", "nara": "Korea",
@@ -6424,7 +6424,7 @@ def source_profile(institution: str = "list") -> str:
                             + ("" if cnt else " — 연결 정상·결과/파싱 0"))
             else:
                 rows.append(f"⛔ {k}: {err[1:]} · {ms}ms" if err.startswith("⛔") else f"🔴 {k}: {err} · {ms}ms")
-        return ("30채널 헬스체크 (골든 질의 실측):\n" + "\n".join(rows)
+        return (f"{len(rows)}채널 헬스체크 (골든 질의 실측):\n" + "\n".join(rows)
                 + "\n\n서버 키·설정: " + " · ".join(f"{k}={'✓' if v else '✗'}" for k, v in keys.items())
                 + _pipeline_freshness([k for k, q, ok, cnt, err, ms in probed if not ok and err.startswith("⛔")])
                 + "\n※ 🟡=연결 정상이나 0건(질의 특성 또는 파서 점검 필요) · ⛔=기관 측 접근 거부(403 등 — 우회하지 않음, 고장 아님) · 🔴=채널 실패(타임아웃·점검·파싱) · ms=채널 응답시간. "
