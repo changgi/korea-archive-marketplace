@@ -611,6 +611,17 @@ def _nara_iiif_manifest(naid, key, max_canvas=40):
                                                MV("길이·화면(판독)", f"{a['duration']}s · {a['w']}×{a['h']} — mp4 moov/mvhd·tkhd 판독")] if x],
                       "items": [{"id": cid + "/p", "type": "AnnotationPage", "items": [{"id": cid + "/p/a", "type": "Annotation", "motivation": "painting", "target": cid,
                                                                                         "body": {"id": o.get("objectUrl"), "type": "Video", "format": "video/mp4", "width": a["w"], "height": a["h"], "duration": a["duration"]}}]}]})
+    tif = next((o for o in dob if kind(o) == "tiff" and o.get("objectUrl")), None) if not items else None  # v3.64 TIFF 화면용 파생본(Node 패리티)
+    if tif:
+        pu = f"https://changgi.github.io/korea-archive-mcp/data/tiffprev/{naid}-{_h.sha256(str(tif['objectUrl']).encode()).hexdigest()[:10]}.jpg"
+        sz = _img_size(pu)
+        if sz and sz[0] and sz[1] and sz[2] == "image/jpeg":
+            cid = f"{U['manifest']}/canvas/1"
+            items.append({"id": cid, "type": "Canvas", "label": L(f"{tif.get('objectFilename') or 'TIFF'} — 화면용 파생본"), "width": sz[0], "height": sz[1],
+                          "metadata": [x for x in [MV("파생본", "원본 TIFF 첫 장 → 긴 변 2000px JPEG(KOREA ARCHIVE 변환 — 원본 아님, 변환 근거: data/tiffprev/index.json)"), MV("원본(최선 원본)", tif["objectUrl"]),
+                                                   tif.get("objectFileSize") and MV("원본 크기", f"{int(tif['objectFileSize']) / 1048576:.1f} MB"), MV("나머지 면", f"TIFF {sum(1 for o in dob if kind(o) == 'tiff')}점 전부 rendering(내려받기)")] if x],
+                          "items": [{"id": cid + "/p", "type": "AnnotationPage", "items": [{"id": cid + "/p/a", "type": "Annotation", "motivation": "painting", "target": cid,
+                                                                                            "body": {"id": pu, "type": "Image", "format": "image/jpeg", "width": sz[0], "height": sz[1]}}]}]})
     rend = [{"id": o.get("objectUrl"), "type": {"video": "Video", "audio": "Sound", "pdf": "Text"}.get(kind(o), "Image"),
              "label": L(f"{o.get('objectFilename') or o.get('objectUrl')}" + (f" ({int(o['objectFileSize']) / 1048576:.1f} MB)" if o.get("objectFileSize") else "")),
              "format": FMT.get(kind(o), "application/octet-stream")} for o in ([o for o in dob if kind(o) != "img"] + skipped)[:80]]
