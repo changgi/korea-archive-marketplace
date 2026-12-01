@@ -6184,6 +6184,16 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
             if it.get("altTitle"):
                 nd["altTitle"] = it["altTitle"]
             nodes.append(nd)
+        _LS = {}
+        try:  # v3.84 원장 맥락(ctx.json → 같은 기록 있는 결과 최대 8건 축적본)
+            _CT = json.loads(_cached_text("qb:ctx", 3600, lambda: _http_text(_LEDGER_B + "ctx.json", 3), '"r"')).get("r") or {}
+            for it in recs:
+                k = f"{it['sources'][0].split('·')[0]}:{it['id']}" if it.get("id") else ""
+                if not k or not (_CT.get(k) or [0])[0] or len(_LS) >= 8: continue
+                d, _, _ = _ledger_record(k)
+                if d: _LS["rec:" + k] = [{"key": r.get("key"), "basis": str(r.get("basis") or "")[:120]} for r in (d.get("related") or []) if r.get("type") == "같은 기록(다른 소장처)"][:4]
+        except Exception:
+            pass
         edges = []
         ser_seen = set()
         for i, it in enumerate(recs):
@@ -6197,6 +6207,11 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
                 edges.append({"from": rid(it, i), "to": sid, "rel": "PART_OF"})
             for s in sorted({x.split("·")[0] for x in it["sources"]}):
                 edges.append({"from": rid(it, i), "to": "archive:" + s, "rel": "HELD_BY"})
+            for r in _LS.get(rid(it, i), []):  # v3.84 원장 같은 기록 → SAME_RECORD(근거 포함) — Node 패리티
+                t = "rec:" + r["key"]
+                if t not in ser_seen and t not in {rid(x, j) for j, x in enumerate(recs)}:
+                    ser_seen.add(t); nodes.append({"id": t, "type": "ledger_record", "label": r["key"], "source": "KOREA ARCHIVE 원장"})
+                edges.append({"from": rid(it, i), "to": t, "rel": "SAME_RECORD", "basis": r["basis"]})
             if it.get("sameAs"):  # v1.86 기관 간 동일 기록
                 sa = "ext:" + it["sameAs"]
                 if sa not in ser_seen:

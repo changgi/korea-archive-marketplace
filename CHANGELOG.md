@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.84 — KARDA 그래프에 원장 같은 기록 간선 (2026-12-01)
+
+- cross_search(format='karda'): 원장의 같은 기록(다른 소장처) 관계를 SAME_RECORD 간선(근거 basis 포함)·ledger_record 노드로 — 지식그래프에 소장처 간 동일 기록 맥락. Node·Python.
+
 ## v3.83 — CSV에 원장 맥락 열 (2026-12-01)
 
 - cross_search(format='csv')에 ledger_same(같은 기록 다른 소장처 수)·ledger_related(관련 기록 수)·ledger_date_cross(일치/불일치) 열 — 스프레드시트·KARDA·통계에 원장 맥락을 바로. 기존 열 뒤에 덧붙여 호환. Node·Python.
