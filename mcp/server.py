@@ -866,9 +866,41 @@ JB_STRAT = {
 
 @mcp.tool()
 def query_bank(topic: str = "list") -> str:
-    """검증된 한국 기록 발굴 쿼리 세트 조회. topic: 'dict'(기준 사전 — 지명·인물·사건·기관 전거), 'coverage:질의'(조회 범위 — 확정 0·조회 실패), 'list'(그룹 목록) 또는 그룹ID
+    """검증된 한국 기록 발굴 쿼리 세트 조회. topic: 'record:key'(원장 기록 맥락 — 계층·같은 기록·날짜 교차·IIIF·인용), 'dict'(기준 사전 — 지명·인물·사건·기관 전거), 'coverage:질의'(조회 범위 — 확정 0·조회 실패), 'list'(그룹 목록) 또는 그룹ID
     (예 'G-07' 구한말, 'G-08' 일제강점기, 'G-17' 간접키워드, 'N-05' NARA 시리즈, 'RG' 교차매핑, 'TNA' 레이어)
     전략 지식: 'walls'(열한 겹의 벽), 'identifiers'(식별자 해독), 'persons'(인명 열쇠), 'crosscheck'(국내외 대조), 'world'(6개국 서고 지도), 'cities'(도시명 계보), 'allies'(한국전 참전·지원 22개국 발굴 지도)."""
+    rk = re.match(r"^(?:record|기록)\s*:\s*(.+)$", topic.strip(), re.I)
+    if rk:  # v3.70 원장 기록 맥락(Node 패리티) — Pages r/<sha1(key)[:12]>.json
+        import hashlib as _hl
+        raw = rk.group(1).strip(); B = "https://changgi.github.io/korea-archive-mcp/data/"
+        cands = [raw, f"nara:NAID {raw}" if raw.isdigit() else "", ("nara:" + re.sub(r"^naid\s*", "NAID ", raw, flags=re.I)) if re.match(r"^NAID\s*\d+$", raw, re.I) else ""]
+        if ":" not in raw: cands += [p + raw for p in ("ia:", "tna:", "koreanwar:", "nlk:", "seoul:")]
+        cands = list(dict.fromkeys(c for c in cands if c)); d = None; key = ""
+        for c in cands:
+            try:
+                d = json.loads(_cached_text("qbr:" + c, 3600, lambda c=c: _http_text(B + "r/" + _hl.sha1(c.encode()).hexdigest()[:12] + ".json", 20), '"key"')); key = c; break
+            except Exception:
+                d = None
+        if not d:
+            return f"원장에 '{raw}' 기록이 없습니다(시도한 key: {' · '.join(cands)}). key 형식 예: nara:NAID 22344 · ia:111-adc-8579 · tna:DO 35/2839 · koreanwar:1990-US-01-PF-A-00046 — 원장 목록: {B}index.html"
+        L = [f"원장 기록 [{d.get('key')}] {str(d.get('title') or '')[:140]}", f"· 기관: {'·'.join(d.get('sources') or [])} · 원문: {d.get('url') or '—'}",
+             "· 날짜: " + (d.get("date") or (f"{d['date_derived']} [파생 — {d.get('date_basis') or ''}]" if d.get("date_derived") else "미상")),
+             "· 계층: " + ((d["partOf"] + (f" (근거: {d['partOf_src']})" if d.get("partOf_src") else "")) if d.get("partOf") else (d.get("partOf_derived") or "(계열 미상)"))]
+        oh = d.get("origin_holder")
+        if oh: L.append(f"· 원 소장처(사본): {oh.get('institution')} — {oh.get('partOf') or ''} (근거: {str(oh.get('basis') or '')[:120]})")
+        eb = d.get("envelope_basis")
+        L.append(f"· IIIF: {d.get('iiif_kind') or '—'}" + (f" · {d['iiif']}" if d.get("iiif") else "") + (f" · 이미지 없음 사유 [{eb.get('type')}] {str(eb.get('why') or '')[:140]}" if eb else ""))
+        L.append(f"· 권리: {str(d.get('rights') or d.get('rights_view') or '미표기')[:160]}" + (f" (근거: {d['rights_basis']})" if d.get("rights_basis") else ""))
+        rel = d.get("related") or []
+        if rel: L.append(f"· 관련 기록 {len(rel)}건:\n" + "\n".join(f"  - [{r.get('type')}] {r.get('key')} — {str(r.get('basis') or '')[:90]}" for r in rel[:12]))
+        dc = d.get("date_cross")
+        if dc: L.append(f"· 날짜 교차 확인: {dc.get('verdict')} — 이 기록 {dc.get('mine')}({dc.get('mine_basis')}) · " + " · ".join(f"{o.get('inst')} {o.get('date')}{'✓' if o.get('agree') else '✗'}" for o in dc.get("others") or []))
+        L.append(f"· 발견: {d.get('found_via') or d.get('found_by_derived') or ', '.join(d.get('tools') or []) or '—'} · 최초 {str(d.get('first_seen') or '')[:10]} · 최근 {str(d.get('last_seen') or '')[:10]}")
+        fx = d.get("fixity") or []
+        if fx: L.append(f"· 원문 고정성(지문 이력 {len(fx)}회): " + " · ".join(f"{f.get('at')} {f.get('h')} {f.get('kind')}" for f in fx[-3:]))
+        if (d.get("cite") or {}).get("ko"): L.append(f"· 인용: {str(d['cite']['ko'])[:400]}")
+        L.append(f"· 기록 페이지: {d.get('page') or B + 'r/' + _hl.sha1(key.encode()).hexdigest()[:12] + '.html'}")
+        return "\n".join(L)
     if re.match(r"^(dict|사전|기준)$", topic.strip(), re.I):  # v3.26 기준 사전(지명·인물·사건·기관 전거) — Node 패리티
         B = "https://changgi.github.io/korea-archive-mcp/data/"
         try:
