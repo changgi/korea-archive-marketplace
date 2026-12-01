@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.75 — judge_rights 원장 key 판정 (2026-12-01)
+
+- judge_rights(record='원장 key'): 원장에 축적된 기관 권리 원문·기관명·제목으로 초판정(근거·최근 확인 날짜 표기), NARA key는 NAID 실확인 경로. Node·Python. 골든 `judge-rights-record`.
+- 도구 스키마(인자 추가) 변경 → PlayMCP '정보 불러오기' 재실행 필요.
+
 ## v3.74 — PDF 첫 쪽 화면용 파생본 (2026-12-01)
 
 - NARA 표시 이미지가 PDF뿐인 기록 중 NoC-US 8건(촬영 목록 카드·대통령기록물 등)의 첫 쪽을 poppler pdftoppm으로 2000px JPEG 파생본 → IIIF 캔버스. 권리 미확정(UND) 19건은 만들지 않음.
