@@ -2397,7 +2397,7 @@ def _c_archives(q, n):
         raise RuntimeError("ARCHIVES_API_KEY 미설정 — 0건이 아니라 조회 불가")
     sk = key if ("%" in key) else _up.quote(key)
     xml = _http_text("https://apis.data.go.kr/1741050/openapi/searcharc?serviceKey=" + sk +
-                     "&query=" + _up.quote(q) + f"&start=1&limit={n}", 20)
+                     "&query=" + _up.quote(q) + f"&pageNo=1&display={n}", 20)  # v3.68 GW 명세(15158780 searcharc) 인자만 — Node 패리티
     if "<item>" not in xml:  # v3.32 부재는 '확정 0'일 때만(Node 패리티) — 오류·장애 응답을 0건으로 보고하던 결함
         if "searchError" not in xml and re.search(r"<total>\s*0\s*</total>", xml):
             return []
@@ -2844,6 +2844,16 @@ def _c_heritage(q, n):
         if len(out) >= n:
             break
     return _zero_or(out, b, r"<totalCnt>\s*0\s*</totalCnt>", "국가유산포털", raw=True)  # v3.45 Node 패리티
+
+
+def _archives_alt(query):
+    """v3.68 국가기록포털 점검 중 부분 대체 — 같은 기관 독립운동판결문 테마관 결과를 '부분 대체'로 명시(통합검색 아님). Node archivesAlt 패리티."""
+    try:
+        r = _c_indy(query, 5)
+        return ("\n· 부분 대체(같은 기관 · 독립운동판결문 테마관 — 통합검색 아님, 판결문만):\n" + "\n".join(f"  - {x.get('title')} ({x.get('date') or '연대 미상'}) {x.get('url')}" for x in r)) if r else \
+               "\n· 부분 대체(독립운동판결문 테마관): 0건 — 통합검색 결과가 아니므로 '국가기록원 0건'으로 보지 마십시오."
+    except Exception as e:
+        return f"\n· 부분 대체(독립운동판결문 테마관)도 조회 실패({str(e)[:40]})"
 
 
 def _c_indy(q, n):
@@ -5291,8 +5301,8 @@ def nedb_search(query: str, db: str = "", max_results: int = 15, mode: str = "to
 @mcp.tool()
 def archives_search(query: str, max_results: int = 10,
                     year_from: int | None = None, year_to: int | None = None) -> str:
-    """국가기록원 국가기록포털(archives.go.kr). 정식 OpenAPI(RSS) — data.go.kr '나라기록물정보 서비스'
-    (15000153) 무료 키를 환경변수 ARCHIVES_API_KEY로 설정하면 서버가 자동 검색해 결과를 반환한다.
+    """국가기록원 국가기록포털(archives.go.kr). 정식 OpenAPI(RSS) — data.go.kr '국가기록원_나라기록물정보 서비스_GW'
+    (15158780) 무료 키를 환경변수 ARCHIVES_API_KEY로 설정하면 서버가 자동 검색해 결과를 반환한다.
     키가 없으면 포털 열람 URL을 반환. 노획문서·정부기록. 공공누리(KOGL) 유형 확인 후 이용."""
     key = os.environ.get("ARCHIVES_API_KEY")
     portal = "https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?query=" + _up.quote(query)
@@ -5300,7 +5310,7 @@ def archives_search(query: str, max_results: int = 10,
         sk = key if ('%' in key) else _up.quote(key)  # data.go.kr Encoding키는 그대로, Decoding키는 인코딩
         yfilt = bool(year_from or year_to); yf, yt2 = (year_from or 0), (year_to or 9999)
         api = ("https://apis.data.go.kr/1741050/openapi/searcharc?serviceKey=" + sk
-               + "&query=" + _up.quote(query) + f"&start=1&limit={50 if yfilt else min(max_results, 50)}")
+               + "&query=" + _up.quote(query) + f"&pageNo=1&display={50 if yfilt else min(max_results, 50)}")  # v3.68 GW 명세 인자만
         try:
             xml = _http_text(api, 20)
             if "searchError" not in xml and "<item>" in xml:
@@ -5327,11 +5337,11 @@ def archives_search(query: str, max_results: int = 10,
             gw = m or re.search(r"<(?:returnAuthMsg|errMsg|resultMsg)>(.*?)</", xml, re.S)  # v2.99.5 data.go.kr 게이트웨이 사유(Node 패리티)
             cd = re.search(r"<(?:returnReasonCode|resultCode)>(.*?)</", xml, re.S)
             why = (gw.group(1).strip() + (f" (코드 {cd.group(1).strip()})" if cd else "")) if gw else "해석 불가 응답 — 앞부분 '" + re.sub(r"\s+", " ", xml.replace(key, "***").replace(sk, "***"))[:120] + "'"
-            return _agent_browse("국가기록원", query, portal, f"API 오류: {why}")
+            return _agent_browse("국가기록원", query, portal, f"API 오류: {why}") + _archives_alt(query)
         except Exception as e:
-            return _agent_browse("국가기록원", query, portal, f"API 오류({e})")
+            return _agent_browse("국가기록원", query, portal, f"API 오류({e})") + _archives_alt(query)
     return _agent_browse("국가기록원", query, portal,
-                         "OpenAPI 키(ARCHIVES_API_KEY, data.go.kr 15000153) 미설정")
+                         "OpenAPI 키(ARCHIVES_API_KEY, data.go.kr 15158780 나라기록물정보 서비스_GW) 미설정")
 
 
 @mcp.tool()
