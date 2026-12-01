@@ -1059,7 +1059,7 @@ def judge_rights(rg_series: str = "", title: str = "", archive: str = "", naid: 
         except Exception as e:
             return f"[NAID {naid}] 카탈로그 조회 실패({str(e)[:60]}) — rg_series 초판정으로 폴백하십시오."
     cls, note = auto_rights({"rg_series": rg_series, "title_orig": title, "archive": archive})
-    head = (f"[원장 {lrec.get('key')}] {str(lrec.get('title') or '')[:90]}\n· 축적된 권리 원문: {str(lrec.get('rights') or lrec.get('rights_view') or '미표기')[:200]}"
+    head = (f"[원장 {lrec.get('key')}] {str(lrec.get('title') or '')[:90]}\n· {'축적된 권리 원문' if lrec.get('rights') else '기관 단위 이용 정책(이 기록 자체 권리 표기 없음)'}: {str(lrec.get('rights') or lrec.get('rights_view') or '미표기')[:200]}"
             + (f" (근거: {lrec['rights_basis']})" if lrec.get("rights_basis") else "") + f"\n· 원문: {lrec.get('url') or '—'} · 최근 확인 {str(lrec.get('last_seen') or '')[:10]}\n") if lrec else ""
     if lrec:  # v3.82 같은 기록(다른 소장처)의 권리 표기 — 참고(Node 패리티)
         ls = []
