@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.70 — query_bank 원장 기록 맥락 조회 (2026-12-01)
+
+- query_bank(topic='record:키'): 원장이 쌓은 맥락(계층·같은 기록과 근거·날짜 교차·IIIF 종류/이미지 없음 사유·권리·발견 경로·고정성 이력·인용)을 기록 단위로 — 스킬·Pages에만 있던 지식을 웹·모바일 도구 응답으로(제1원칙).
+- 'record:22344'처럼 NAID 숫자만, 'record:111-adc-8579'처럼 식별자만 줘도 key 후보 해석. Node·Python. 골든 `qb-record-context`.
+- query_bank description 변경 → PlayMCP '정보 불러오기' 재실행 필요.
+
 ## v3.69 — 서울정보소통광장 시간 초과 중 서울기록원 부분 대체 (2026-12-01)
 
 - foia_search(seoul_opengov)가 시간 초과로 브라우저 안내만 내던 것 → 같은 서울시 서울기록원 이관 기록을 '부분 대체(결재문서 아님)'로 첨부. Node·Python. 골든 `foia-seoul-or-alt`.
