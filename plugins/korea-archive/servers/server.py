@@ -450,6 +450,23 @@ def _nara_urls(naid):
             "catalog": f"https://catalog.archives.gov/id/{naid}"}
 
 
+def _size_txt(v):
+    """v3.64.1 NARA objectFileSize — 바이트로 볼 수 없는 작은 값은 단위를 추측하지 않고 원래 값 그대로(Node sizeTxt 패리티)."""
+    try: n = float(v)
+    except Exception: n = 0
+    return f"{n / 1048576:.1f} MB" if n >= 52429 else f"기관 표기 {v}(단위 미표기 — 실제 크기는 원본 HEAD 확인)"
+
+
+def _head_len(url):
+    """v3.64.1 원본 실제 크기 — HEAD content-length(Node headLen 패리티). 실패=0."""
+    import urllib.request as _r
+    try:
+        r = _r.urlopen(_r.Request(url, method="HEAD", headers={"User-Agent": "KoreaArchiveMCP/1.0 (IIIF bridge)"}), timeout=6)
+        return int(r.headers.get("Content-Length") or 0)
+    except Exception:
+        return 0
+
+
 def _mp4_info(b, base=0):
     """v3.63 mp4 머리 판독 — moov/mvhd(길이)·tkhd(화면 크기). moov가 없고 mdat이 앞에 있으면 {'next': mdat 끝}. Node mp4Info 패리티."""
     u32 = lambda i: int.from_bytes(b[i:i + 4], "big"); u64 = lambda i: int.from_bytes(b[i:i + 8], "big")
@@ -597,7 +614,7 @@ def _nara_iiif_manifest(naid, key, max_canvas=40):
             skipped.append(o); continue
         cid = f"{U['manifest']}/canvas/{len(items) + 1}"
         items.append({"id": cid, "type": "Canvas", "label": L(o.get("objectFilename") or f"Image {len(items) + 1}"), "width": sz[0], "height": sz[1],
-                      "metadata": [x for x in [MV("파일", o.get("objectFilename") or ""), o.get("objectFileSize") and MV("크기", f"{int(o['objectFileSize']) / 1048576:.1f} MB"), MV("객체 URL", o.get("objectUrl"))] if x],
+                      "metadata": [x for x in [MV("파일", o.get("objectFilename") or ""), o.get("objectFileSize") and MV("크기", _size_txt(o['objectFileSize'])), MV("객체 URL", o.get("objectUrl"))] if x],
                       "items": [{"id": cid + "/p", "type": "AnnotationPage", "items": [{"id": cid + "/p/a", "type": "Annotation", "motivation": "painting", "target": cid,
                                                                                         "body": {"id": o.get("objectUrl"), "type": "Image", "format": sz[2], "width": sz[0], "height": sz[1]}}]}]})
     vids = [o for o in dob if kind(o) == "video" and re.search(r"\.(mp4|m4v|mov)\b", str(o.get("objectUrl") or ""), re.I)][:10]  # v3.63 영상 → IIIF AV 캔버스(Node 패리티)
@@ -607,23 +624,23 @@ def _nara_iiif_manifest(naid, key, max_canvas=40):
         if not a or not a["w"] or not a["h"]: continue
         cid = f"{U['manifest']}/canvas/{len(items) + 1}"
         items.append({"id": cid, "type": "Canvas", "label": L(o.get("objectFilename") or f"Video {len(items) + 1}"), "width": a["w"], "height": a["h"], "duration": a["duration"],
-                      "metadata": [x for x in [MV("파일", o.get("objectFilename") or ""), o.get("objectFileSize") and MV("크기", f"{int(o['objectFileSize']) / 1048576:.1f} MB"), MV("객체 URL", o.get("objectUrl")),
+                      "metadata": [x for x in [MV("파일", o.get("objectFilename") or ""), o.get("objectFileSize") and MV("크기", _size_txt(o['objectFileSize'])), MV("객체 URL", o.get("objectUrl")),
                                                MV("길이·화면(판독)", f"{a['duration']}s · {a['w']}×{a['h']} — mp4 moov/mvhd·tkhd 판독")] if x],
                       "items": [{"id": cid + "/p", "type": "AnnotationPage", "items": [{"id": cid + "/p/a", "type": "Annotation", "motivation": "painting", "target": cid,
                                                                                         "body": {"id": o.get("objectUrl"), "type": "Video", "format": "video/mp4", "width": a["w"], "height": a["h"], "duration": a["duration"]}}]}]})
     tif = next((o for o in dob if kind(o) == "tiff" and o.get("objectUrl")), None) if not items else None  # v3.64 TIFF 화면용 파생본(Node 패리티)
     if tif:
         pu = f"https://changgi.github.io/korea-archive-mcp/data/tiffprev/{naid}-{_h.sha256(str(tif['objectUrl']).encode()).hexdigest()[:10]}.jpg"
-        sz = _img_size(pu)
+        sz = _img_size(pu); tlen = _head_len(tif["objectUrl"])
         if sz and sz[0] and sz[1] and sz[2] == "image/jpeg":
             cid = f"{U['manifest']}/canvas/1"
             items.append({"id": cid, "type": "Canvas", "label": L(f"{tif.get('objectFilename') or 'TIFF'} — 화면용 파생본"), "width": sz[0], "height": sz[1],
                           "metadata": [x for x in [MV("파생본", "원본 TIFF 첫 장 → 긴 변 2000px JPEG(KOREA ARCHIVE 변환 — 원본 아님, 변환 근거: data/tiffprev/index.json)"), MV("원본(최선 원본)", tif["objectUrl"]),
-                                                   tif.get("objectFileSize") and MV("원본 크기", f"{int(tif['objectFileSize']) / 1048576:.1f} MB"), MV("나머지 면", f"TIFF {sum(1 for o in dob if kind(o) == 'tiff')}점 전부 rendering(내려받기)")] if x],
+                                                   MV("원본 크기(HEAD 실측)", f"{tlen / 1048576:.1f} MB ({tlen} bytes)" if tlen else "확인 실패"), tif.get("objectFileSize") and MV("원본 크기(기관 표기)", _size_txt(tif["objectFileSize"])), MV("나머지 면", f"TIFF {sum(1 for o in dob if kind(o) == 'tiff')}점 전부 rendering(내려받기)")] if x],
                           "items": [{"id": cid + "/p", "type": "AnnotationPage", "items": [{"id": cid + "/p/a", "type": "Annotation", "motivation": "painting", "target": cid,
                                                                                             "body": {"id": pu, "type": "Image", "format": "image/jpeg", "width": sz[0], "height": sz[1]}}]}]})
     rend = [{"id": o.get("objectUrl"), "type": {"video": "Video", "audio": "Sound", "pdf": "Text"}.get(kind(o), "Image"),
-             "label": L(f"{o.get('objectFilename') or o.get('objectUrl')}" + (f" ({int(o['objectFileSize']) / 1048576:.1f} MB)" if o.get("objectFileSize") else "")),
+             "label": L(f"{o.get('objectFilename') or o.get('objectUrl')}" + (f" ({_size_txt(o['objectFileSize'])})" if o.get("objectFileSize") else "")),
              "format": FMT.get(kind(o), "application/octet-stream")} for o in ([o for o in dob if kind(o) != "img"] + skipped)[:80]]
     par = ch[-1] if ch else None
     man = {"@context": "http://iiif.io/api/presentation/3/context.json", "id": U["manifest"], "type": "Manifest", "label": L(rec.get("title") or f"NAID {naid}"),
