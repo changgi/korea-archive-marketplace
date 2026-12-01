@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.95 — NZ 국립도서관 기록 IIIF 브리지 (2026-12-01)
+
+- `/iiif/dnz/{id}/manifest.json`: 원장 '기술 — 집계 서비스' 봉투 13건 중 터너불 도서관 사진(한국전쟁 공식 앨범 등)에 IIIF가 없던 공백. natlib 기록 페이지는 Incapsula 차단(우회 안 함) — natlib 기록 번호 = DigitalNZ id라 DigitalNZ 기록 API로 기관 이미지(크기 실측)·권리 원문·청구기호(PA1-f-115-2427 등)·소속·주제·매체·날짜('6 October 1953'→1953-10-06)를 담는다. 이미지 없는 기사 범주는 '원 기관 공개 이미지 없음'.
+- cross_search manifest/iiif·원장 IIIF 구축(Node·Python·ledger_merge). 골든 `dnz-iiif-bridge`.
+
 ## v3.94.1 — 헬스체크 고장 행 잘림 정정 (2026-12-01)
 
 - 운영 실측: foia 행이 60자에서 잘려 '제한 기간 2026.11.12'에서 끊김(대체 경로 안내 유실). 🔴 행 오류문 160자까지.
