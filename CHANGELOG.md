@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.1 — 미 국무부 외교문서 FRUS 채널 (2026-12-01, 사용자 지시)
+
+- cross_search `frus`: history.state.gov 검색(무키 HTML, 1.1s — 'Korea' 11,812건). 한미 외교문서 원문(1866~): 문서 제목(발신→수신)·수록 권(연도·권·주제)을 계열로, 권 목차는 [권 목차] 표시. 날짜는 수록 권 연도(문서 날짜는 원문 dateline). 0건 = 'No results were found.' 미 정부 저작물(퍼블릭 도메인).
+- robots `/search` Disallow·Crawl-delay 20 — 사용자 지시(수집·발굴 우선)와 발굴 우선 원칙에 따라 정직 UA·질의당 1회·6시간 캐시, 결과 note·프로파일에 표시. health 골드·간이 프로파일·설명·안내(36개)·README·원장 이름표/봉투 사유/확정 0 시행 시각. 골든 2건, Node·Python 패리티.
+
 ## v4.0.7 — naj media 정정 (2026-12-01)
 
 - v3.97 naj 채널이 디지털화 기록의 media에 /img/{번호}(HTML 뷰어 페이지)를 넣던 결함 — media는 원본 매체 직링크(게재 소싱)라 제외하고 '디지털 사본 있음 — IIIF 또는 기관 뷰어' 안내로. 골든 `naj-media-not-html`.
