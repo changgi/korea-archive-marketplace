@@ -4867,7 +4867,7 @@ def _link_overseas(items):
     return out
 
 
-def _pipeline_freshness():
+def _pipeline_freshness(blocked=()):
     """v2.22 자동 파이프라인 신선도(Node 패리티) — 정적 색인·원장이 오래되면 🔴."""
     import time as _t
     PB = "https://changgi.github.io/korea-archive-mcp/data/"
@@ -4885,7 +4885,8 @@ def _pipeline_freshness():
     except Exception:
         out.append("⚪ 검증 대기열(날짜 불일치·원문 변경 의심): 확인 실패")
     return ("\n\n자동 파이프라인 신선도:\n" + "\n".join(out)
-            + "\n\n접근 제한(정직 UA 거부 — 우회하지 않음):\n" + ("\n".join(f"⛔ {k} {r['name']}: {r['how']} (실측 {r['since']}) · 브라우저 {r['browse']}" for k, r in _UA_REFUSED.items()) or "없음 — 전 기관 정직 UA로 수집 중"))
+            + "\n\n접근 제한(정직 UA 거부·기관 망 차단 — 우회하지 않음):\n" + ("\n".join([f"⛔ {k} {r['name']}: {r['how']} (실측 {r['since']}) · 브라우저 {r['browse']}" for k, r in _UA_REFUSED.items()]
+                + [f"⛔ {k} {ARCHIVE_META.get(k, {}).get('n', k)}: 이번 점검에서 기관이 이 서버 망의 요청을 거부(위 행의 브라우저 주소로 열람)" for k in blocked]) or "없음 — 전 기관 정직 UA로 수집 중"))
 
 
 def _c_ledger(q, n):
@@ -6389,7 +6390,8 @@ def source_profile(institution: str = "list") -> str:
                 r = _COLLECT[k](q, 3)
                 return (k, q, True, len(r), None, int((_t.monotonic() - s) * 1000))
             except Exception as e:
-                return (k, q, False, 0, str(e)[:60], int((_t.monotonic() - s) * 1000))
+                m = str(e); blk = bool(re.search(r"접근 차단|HTTP 40[13]\b|Forbidden", m))  # v3.94 기관 측 거부는 ⛔(고장과 구분)
+                return (k, q, False, 0, ("⛔" if blk else "") + m[:220 if blk else 60], int((_t.monotonic() - s) * 1000))
         with _cf.ThreadPoolExecutor(max_workers=8) as ex:
             probed = list(ex.map(_probe, GOLD.items()))
         rows = []
@@ -6398,11 +6400,11 @@ def source_profile(institution: str = "list") -> str:
                 rows.append(f"{'🟢' if cnt else '🟡'} {k}: {cnt}건 · {ms}ms (질의 '{q}')"
                             + ("" if cnt else " — 연결 정상·결과/파싱 0"))
             else:
-                rows.append(f"🔴 {k}: {err} · {ms}ms")
+                rows.append(f"⛔ {k}: {err[1:]} · {ms}ms" if err.startswith("⛔") else f"🔴 {k}: {err} · {ms}ms")
         return ("30채널 헬스체크 (골든 질의 실측):\n" + "\n".join(rows)
                 + "\n\n서버 키·설정: " + " · ".join(f"{k}={'✓' if v else '✗'}" for k, v in keys.items())
-                + _pipeline_freshness()
-                + "\n※ 🟡=연결 정상이나 0건(질의 특성 또는 파서 점검 필요) · 🔴=채널 실패(차단·타임아웃) · ms=채널 응답시간. "
+                + _pipeline_freshness([k for k, q, ok, cnt, err, ms in probed if not ok and err.startswith("⛔")])
+                + "\n※ 🟡=연결 정상이나 0건(질의 특성 또는 파서 점검 필요) · ⛔=기관 측 접근 거부(403 등 — 우회하지 않음, 고장 아님) · 🔴=채널 실패(타임아웃·점검·파싱) · ms=채널 응답시간. "
                   "nedb ✗=개방파일 인덱스 미설정.")
     if t != "list" and t not in PROFILES and t in QUICK_PROFILES:  # v1.96.4 간이 프로파일
         nm, sr, dt, rt = QUICK_PROFILES[t]
