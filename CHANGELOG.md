@@ -4,6 +4,7 @@
 
 - `/iiif/loc/{LCCN}/manifest.json`: 기관이 IIIF 이미지 서비스(tile.loc.gov)는 내지만 P&P 기록 매니페스트는 없음(신형 매니페스트는 Cloudflare 403 — 우회 안 함). 카탈로그 항목 JSON → 기관 IIIF 이미지 id(info.json 실측만), 'restricted' 표시면 공개 1024px본만. 권리 원문·청구번호·매체·주제·장소·주기·소속 컬렉션 partOf, 'No known restrictions'는 rightsstatements NKC.
 - cross_search manifest/iiif 형식·원장 IIIF 구축에 연결(Node·Python·ledger_merge), 원장 미디지털화 사유('매체'), LoC 확정 0 시행 시각. 골든 `loc-iiif-bridge`.
+- v3.92 운영 실측: Vercel icn1에서 LoC HTTP 403(다른 망 200) — 우회하지 않고 'LoC 접근 차단'+브라우저 검색 주소로 표시(채널·브리지). 로컬 플러그인은 정상. cross_search 설명 소스 목록에 loc.
 
 ## v3.92 — 미국 의회도서관(LoC) 사진·판화 채널 (2026-12-01)
 
