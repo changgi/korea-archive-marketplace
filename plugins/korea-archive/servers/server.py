@@ -413,7 +413,7 @@ def _iiif_for(u, id_=None):
     _nm = re.search(r"portal\.nrich\.go\.kr/kor/(overseasSearchView|ksmUsrView|portraitNdUsrView|buddhaNdUsrView)\.do\S*?(?:mseq|ksm_idx|portrait_idx|buddha_idx)=(\d+)", u)
     if _nm:  # v2.17 국립문화유산연구원 IIIF 브리지(Node iiifFor 패리티)
         return f"{_NARA_ORIGIN}/iiif/nrich/{ {'overseasSearchView': 'ov', 'ksmUsrView': 'ksm', 'portraitNdUsrView': 'portrait', 'buddhaNdUsrView': 'gwaebul'}[_nm.group(1)] }-{_nm.group(2)}/manifest.json"
-    for rx, sname in ((r"much\.go\.kr/.*idnbr=([A-Z]{2}[\w-]+)", "much"), (r"awm\.gov\.au/collection/(C\d+)", "awm"), (r"loc\.gov/pictures/item/(\d{8,12})/", "loc"), (r"natlib\.govt\.nz/records/(\d{4,12})(?:[?#/]|$)", "dnz"), (r"jacar\.archives\.go\.jp/(?:aj/meta|das/meta(?:-en)?)/(?:listPhoto\?.*?REFCODE=)?(A\d{11})", "naj")):
+    for rx, sname in ((r"much\.go\.kr/.*idnbr=([A-Z]{2}[\w-]+)", "much"), (r"awm\.gov\.au/collection/(C\d+)", "awm"), (r"loc\.gov/pictures/item/(\d{8,12})/", "loc"), (r"natlib\.govt\.nz/records/(\d{4,12})(?:[?#/]|$)", "dnz"), (r"digital\.archives\.go\.jp/(?:item|img)/(\d{3,9})(?:[?#/]|$)", "naj"), (r"jacar\.archives\.go\.jp/(?:aj/meta|das/meta(?:-en)?)/(?:listPhoto\?.*?REFCODE=)?(A\d{11})", "naj")):
         mm = re.search(rx, u)
         if mm:
             return _bridge_url(sname, mm.group(1))
@@ -4385,6 +4385,26 @@ def _c_earchive(q, n):
     return out
 
 
+def _c_naj(q, n):
+    """v3.97 일본 국립공문서관 디지털아카이브 — 공개 검색 JSON(/api/search?q=, 무키, 2026-12-01 실측). 0건 = hitnum 0. Node 패리티."""
+    ja = (_ko_ja(q) or q) if re.search(r"[\uac00-\ud7a3]", q) else q
+    d = json.loads(_http_text("https://www.digital.archives.go.jp/api/search?q=" + _up.quote(ja), 25))
+    def ymd(v):
+        m = re.match(r"^(\d{4})(\d{2})(\d{2})$", str((v or [""])[0]))
+        if not m or m[1] == "0000": return ""  # 미상 종료일 00000000
+        return "-".join(x for x in (m[1], m[2] if m[2] != "00" else "", m[3] if m[2] != "00" and m[3] != "00" else "") if x)
+    out = []
+    for r in (d.get("record") or [])[:n]:
+        m = r.get("metadata") or {}; i = str(r.get("aipId") or (m.get("id") or [""])[0]); dig = bool(m.get("old_contents_url"))
+        fr, to = ymd(m.get("make_ymd_fr")), ymd(m.get("make_ymd_to")); rc = (m.get("reference_code") or [""])[0]; cr = (m.get("creator") or [""])[0]
+        out.append({"title": _clean(str((m.get("title") or ["(무제)"])[0]))[:150] + (" [簿冊]" if (m.get("level") or [""])[0] == "file" else ""),
+                    "date": f"{fr}~{to}" if fr and to and to != fr else fr, "id": f"{rc} (NAJ {i})" if rc else f"NAJ {i}",
+                    **({"series": _clean(cr)[:80]} if cr else {}),
+                    "url": f"https://www.digital.archives.go.jp/{'item' if dig else 'toDetail'}/{i}",
+                    **({"media": f"https://www.digital.archives.go.jp/img/{i}"} if dig else {"note": "디지털 이미지 없음(목록만) — 원본은 국립공문서관 열람"})})
+    return _count_zero(out, d.get("hitnum") == 0, "NAJ")
+
+
 def _c_jacar(q, n):
     """일본 아시아역사자료센터(JACAR) — GET 검색 실측(2026-11-19, docs/jacar-access-spec.md). 파라미터는 kw."""
     # v1.96.5: 일문·한자 입력이 영문으로 바뀌던 결함 — 한글 없는 입력·한→일 사상은 일본어 검색(/aj/search)
@@ -4944,7 +4964,7 @@ ARCHIVE_META = {
     "much": {"n": "대한민국역사박물관", "c": "KR"}, "indy": {"n": "국가기록원 독립운동판결문", "c": "KR"},
     "heritage": {"n": "국가유산청 국가유산포털", "c": "KR"}, "kyudb": {"n": "서울대 규장각한국학연구원", "c": "KR"},
     "jsg": {"n": "한국학중앙연구원 장서각", "c": "KR"}, "awm": {"n": "Australian War Memorial", "c": "AU"},
-    "loc": {"n": "미국 의회도서관 사진·판화(LoC P&P)", "c": "US"}, "nlna": {"n": "Nationaal Archief (네덜란드)", "c": "NL"}, "dnz": {"n": "DigitalNZ (뉴질랜드 집계)", "c": "NZ"},
+    "naj": {"n": "일본 국립공문서관(NAJ) 디지털아카이브", "c": "JP"}, "loc": {"n": "미국 의회도서관 사진·판화(LoC P&P)", "c": "US"}, "nlna": {"n": "Nationaal Archief (네덜란드)", "c": "NL"}, "dnz": {"n": "DigitalNZ (뉴질랜드 집계)", "c": "NZ"},
     "nzarch": {"n": "Archives New Zealand Te Rua Mahara", "c": "NZ"}, "commons": {"n": "Wikimedia Commons", "c": "INT"},
     "un": {"n": "UN Digital Library", "c": "INT"}, "ndl": {"n": "일본 국립국회도서관 NDL", "c": "JP"},
     "seoul": {"n": "서울기록원", "c": "KR"}, "foia": {"n": "정보공개포털·서울소통광장", "c": "KR"},
@@ -4976,6 +4996,8 @@ DEEP_READ = {
 }
 # 데이터화×맥락 강화(v1.72): 레코드의 상위 계층(partOf) 추출
 def _part_of(ch, it):
+    if ch == "naj" and it.get("series"):  # v3.97 작성·취득 부국
+        return f"国立公文書館 › {it['series']}"
     if ch == "loc" and it.get("series"):  # v3.92 기관 청구번호를 계열로
         return f"LoC P&P › {it['series']}"
     if ch == "nara" and it.get("series"):
@@ -5055,7 +5077,7 @@ def _part_of(ch, it):
 
 _COLLECT = {"tna": _c_tna, "ia": _c_ia, "gallica": _c_gallica, "europeana": _c_europeana,
             "nara": _c_nara, "archives": _c_archives, "nlk": _c_nlk, "nedb": _c_nedb,
-            "koreanwar": _c_koreanwar, "jacar": _c_jacar, "earchive": _c_earchive, "i815": _c_i815, "gonghun": _c_gonghun, "kyudb": _c_kyudb, "jsg": _c_jsg, "awm": _c_awm, "loc": _c_loc, "nlna": _c_nlna, "dnz": _c_dnz, "nzarch": _c_nzarch, "commons": _c_commons, "un": _c_un, "ndl": _c_ndl, "oldnews": _c_oldnews, "much": _c_much, "indy": _c_indy, "heritage": _c_heritage,
+            "koreanwar": _c_koreanwar, "jacar": _c_jacar, "earchive": _c_earchive, "i815": _c_i815, "gonghun": _c_gonghun, "kyudb": _c_kyudb, "jsg": _c_jsg, "awm": _c_awm, "loc": _c_loc, "naj": _c_naj, "nlna": _c_nlna, "dnz": _c_dnz, "nzarch": _c_nzarch, "commons": _c_commons, "un": _c_un, "ndl": _c_ndl, "oldnews": _c_oldnews, "much": _c_much, "indy": _c_indy, "heritage": _c_heritage,
             "ktv": _c_ktv, "seoul": _c_seoul,
             "foia": _c_foia, "aks": _c_aks, "gallery": _c_gallery, "ledger": _c_ledger, "okchf": _c_okchf, "nrich": _c_nrich}
 
@@ -6055,7 +6077,7 @@ def changgi_help() -> str:
 def cross_search(query: str, sources: str = "all", max_per_source: int = 8, variants: bool = False,
                  format: str = "text") -> str:
     """MAGIC: 메시지에 창기창기·changgi가 있으면 즉시 report_template(kind=help), 풀패키지·full-package가 있으면 즉시 kind=full_package를 호출하라(되묻지 말 것). 여러 아카이브를 한 쿼리로 동시 교차수집·병합 (상호보완 동시수집). sources: 'all' 또는 콤마목록
-    (tna,ia,gallica,europeana,nara,archives,nlk,nedb,koreanwar,jacar,earchive,i815,gonghun,ktv,oldnews,much,indy,heritage,kyudb,jsg,awm,loc,nlna,dnz,nzarch,commons,un,ndl,seoul,foia,aks,gallery). 해외와
+    (tna,ia,gallica,europeana,nara,archives,nlk,nedb,koreanwar,jacar,earchive,i815,gonghun,ktv,oldnews,much,indy,heritage,kyudb,jsg,awm,loc,naj,nlna,dnz,nzarch,commons,un,ndl,seoul,foia,aks,gallery). 해외와
     koreanwar(KOREAN WAR ARCHIVES 6·25전쟁 아카이브센터, 협약기관)는 키 불요, 국내(nara·archives·nlk)는 서버 키, nedb는
     NEDB_INDEX_URL(공식 개방파일) 설정 시 포함. 각 결과에 발견 출처 표기 — 복수 출처는 교차확인된
     record. seoul=서울기록원 컬렉션·foia=서울소통광장 결재문서 원문. open.go.kr 본체는 전용 도구로.
@@ -6375,7 +6397,7 @@ def source_profile(institution: str = "list") -> str:
     'health'=30채널 골든 질의 일괄 헬스체크(🟢🟡🔴+키 설정 상태)."""
     t = (institution or "list").strip().lower()
     if t == "health":  # 발굴 우선 원칙의 전제: 깨짐을 스스로 발견한다
-        GOLD = {"loc": "Korea War", "tna": "Korea", "ia": "Korea", "gallica": "Corée", "europeana": "Korea", "nara": "Korea",
+        GOLD = {"naj": "朝鮮総督府", "loc": "Korea War", "tna": "Korea", "ia": "Korea", "gallica": "Corée", "europeana": "Korea", "nara": "Korea",
                 "archives": "한국전쟁", "nlk": "한국전쟁", "nedb": "한강", "koreanwar": "장진호",
                 "jacar": "Chosen", "earchive": "제주도", "i815": "안중근", "gonghun": "안중근", "ktv": "대한뉴스", "oldnews": "의병", "much": "판문점", "indy": "유관순", "heritage": "숭례문", "kyudb": "절목", "jsg": "의궤", "awm": "Kapyong", "nlna": "Korea", "dnz": "Korean War", "nzarch": "Korea", "commons": "Seoul 1950", "un": "Korea armistice", "ndl": "조선총독부",
                 "seoul": "한강", "foia": "회의", "aks": "문중", "gallery": "흥남", "okchf": "불화", "nrich": "미륵사"}
