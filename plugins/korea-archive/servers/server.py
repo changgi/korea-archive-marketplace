@@ -338,7 +338,7 @@ def tna_search(query: str, max_results: int = 20, year_from: int | None = None,
              if vinfo else "")
     tid = (recs[0].get("tna_id") if recs else None)
     tfoot = (f"\n※ 계층·IIIF(v2.1): 기록마다 {_NARA_ORIGIN}/iiif/tna/<C-id>/manifest.json(실제 계보 부서›시리즈›피스) · 상위·하위는 /collection.json — 예: {_NARA_ORIGIN}/iiif/tna/{tid}/manifest.json · 시리즈 펼쳐 보기: {_NARA_ORIGIN}/iiif/tna/{tid}/collection.json" if tid else "")
-    return f"TNA 검색 '{query}'{tag}{yt}{pt} — 총 {total}건 중 {len(recs)}건:\n" + _fmt(recs, len(recs)) + hint + vnote + tfoot
+    return _text_ctx("tna", f"TNA 검색 '{query}'{tag}{yt}{pt} — 총 {total}건 중 {len(recs)}건:\n" + _fmt(recs, len(recs)) + hint + vnote + tfoot)  # v3.81
 
 @mcp.tool()
 def tna_adjacent_mine(reference: str, radius: int = 5) -> str:
@@ -738,7 +738,7 @@ def nara_search(query: str, record_group: int | None = None,
         rc, rb = auto_rights({"rg_series": f"RG {record_group}", "archive": "NARA"})
         rline = (f"\n권리 초판정(RG {record_group}): {rc} — {rb}"
                  f"\n※ 건별 실확인: judge_rights(naid=<NAID>) — 카탈로그 Use Restriction 실조회로 A/C 확정")
-    return f"NARA '{query}'" + (f" (RG {record_group})" if record_group else "") + f" — 총 {total}건:\n" + ("\n".join(rows) or "(0건)") + rline + _prewar_hint(query)
+    return _text_ctx("nara", f"NARA '{query}'" + (f" (RG {record_group})" if record_group else "") + f" — 총 {total}건:\n" + ("\n".join(rows) or "(0건)") + rline + _prewar_hint(query))  # v3.81
 
 @mcp.tool()
 def ia_search(query: str = "", identifier: str = "", max_results: int = 15,
@@ -2919,6 +2919,25 @@ def _ledger_tail(key):
     if not key: return ""
     d, k, _ = _ledger_record(key)
     return (f"\n\n▼ 원장 축적본(최근 확인 {str(d.get('last_seen') or '')[:10]} · 기관 원문 아님 — 지금 기관 조회 실패로 이전 판독을 보여 줌, 인용 전 기관 원문 재확인):\n" + _ledger_rec_text(d, k)) if d else f"\n(원장에 {key} 축적본 없음)"
+
+
+def _text_ctx(src, s):
+    """v3.81 단독 검색 도구 결과의 '- [식별자] …' 줄 아래 원장 맥락(ctx.json, 최대 8줄) — Node textCtx 패리티."""
+    try:
+        C = json.loads(_cached_text("qb:ctx", 3600, lambda: _http_text(_LEDGER_B + "ctx.json", 3), '"r"')).get("r") or {}
+    except Exception:
+        return s
+    out, n = [], 0
+    for ln in str(s).split("\n"):
+        out.append(ln)
+        m = re.match(r"^- \[([^\]]{2,80})\]", ln)
+        if not m or n >= 8: continue
+        k = f"{src}:{m.group(1)}"; c = C.get(k)
+        if not c or (not c[0] and c[2] < 0): continue
+        n += 1
+        out.append("  ↳ 원장: " + (f"같은 기록 {c[0]}곳(다른 소장처)" if c[0] else "") + (" · " if c[0] and c[2] >= 0 else "")
+                   + ("날짜 교차 일치" if c[2] == 1 else "날짜 교차 불일치(소장처 표기 다름)" if c[2] == 0 else "") + f" · 관련 {c[1]}건 — query_bank(topic='record:{k}')")
+    return "\n".join(out)
 
 
 def _ledger_rec_text(d, key):
@@ -5784,9 +5803,9 @@ def koreanwar_search(query: str, scope: str = "archive", page: int = 1, max_resu
         else:
             out += ("\n※ OpenAPI(공식 메타·KOGL 권리정보 채널)는 토큰 승인 후 KOREANWAR_API_TOKEN 설정 시 "
                     "자동 병행 활성 (승인 대기 중에도 이 검색은 정상 동작).")
-        return (out + "\n협약기관 — 출처 표기 필수: KOREAN WAR ARCHIVES 6·25전쟁 아카이브센터(전쟁기념관재단). "
+        return _text_ctx("koreanwar", (out + "\n협약기관 — 출처 표기 필수: KOREAN WAR ARCHIVES 6·25전쟁 아카이브센터(전쟁기념관재단). "
                 "건별 메타·인접 채굴: koreanwar_item."
-                f"\n도서자료 포함 전체·상세검색폼(자료유형·연대·이용조건 코드 필터는 브라우저에서): {browse}")
+                f"\n도서자료 포함 전체·상세검색폼(자료유형·연대·이용조건 코드 필터는 브라우저에서): {browse}"))
     except Exception as e:
         return _agent_browse("6·25전쟁 아카이브센터", query, browse, f"자동조회 실패({e})")
 

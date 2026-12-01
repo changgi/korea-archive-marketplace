@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.81 — 단독 검색 도구에도 원장 맥락 (2026-12-01)
+
+- nara_search·tna_search·koreanwar_search 결과 줄 아래 '↳ 원장: 같은 기록 N곳(다른 소장처) · 날짜 교차 · 관련 N건 — query_bank(record:키)'. 공용 후처리(Node textCtx·Python _text_ctx). v3.80 운영 확인(Hungnam) 후 골든 승격.
+
 ## v3.80 — 교차검색 결과에 원장 맥락 (2026-12-01)
 
 - 원장이 기록별 맥락 요약 색인(ctx.json: 같은 기록 수·관련 수·날짜 교차)을 산출, cross_search가 결과 줄 아래 '↳ 원장: 같은 기록 N곳(다른 소장처) · 날짜 교차 일치 · 관련 N건 — query_bank(record:키)'를 붙인다(최대 8줄). Node·Python.
