@@ -6050,6 +6050,15 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
     if format == "iiif":  # v1.97: 연속 이미지 뷰 — 기관 IIIF 원 매니페스트 컬렉션 + 위키미디어 정지 이미지 매니페스트(Node 패리티)
         L3 = lambda t: {"ko": [str(t or "")[:200]]}
         ext, cm, none = [], [], []
+        try:  # v3.85 원장 맥락 seeAlso(Node 패리티)
+            _CTi = json.loads(_cached_text("qb:ctx", 3600, lambda: _http_text(_LEDGER_B + "ctx.json", 3), '"r"')).get("r") or {}
+        except Exception:
+            _CTi = {}
+        def _led_see(it, src):
+            import hashlib as _hl2
+            k = f"{src}:{it['id']}" if it.get("id") else ""; c = _CTi.get(k) if k else None
+            return [{"id": _LEDGER_B + "r/" + _hl2.sha1(k.encode()).hexdigest()[:12] + ".json", "type": "Dataset", "format": "application/json",
+                     "label": {"ko": [f"KOREA ARCHIVE 원장 맥락 — 같은 기록 {c[0]}곳·관련 {c[1]}건" + ("·날짜 교차 일치" if c[2] == 1 else "")]}}] if c else None
         for it in items:
             u = str(it.get("url") or ""); src = it["sources"][0].split("·")[0]; m = None
             a = re.search(r"archive\.org/details/([^/?#]+)", u)
@@ -6075,7 +6084,7 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
             gk = f"{(ARCHIVE_META.get(src) or {}).get('n', src)} › {_part_of(src, it) or it.get('series') or '(계열 미상)'}"[:120]  # v2.2: 결과 계층
             if m:
                 ext.append({"_g": gk, "id": m, "type": "Manifest", "label": L3(f"[{src}] {_clean(it.get('title', ''))}" + (f" ({it['date']})" if it.get("date") else "")),
-                            "homepage": [{"id": u, "type": "Text", "label": L3("원 기관 기록"), "format": "text/html"}]})
+                            "homepage": [{"id": u, "type": "Text", "label": L3("원 기관 기록"), "format": "text/html"}], **({"seeAlso": _led_see(it, src)} if _led_see(it, src) else {})})
             elif re.search(r"commons\.wikimedia\.org/wiki/File", u) and re.search(r"\.(jpe?g|png|tiff?|gif)$", _up.unquote(u), re.I):
                 cm.append(_up.unquote(u.split("/wiki/")[1]).replace("_", " "))
             else:  # v2.0: IIIF가 없는 기록 → 기록 봉투 IIIF로 구축(Node 패리티)
