@@ -5809,11 +5809,14 @@ _KW_ANCHORS = [
 _TTL_CACHE: dict = {}
 
 
+_CACHE_BYPASS = [0]  # v3.99.3 헬스체크 동안 캐시 읽기 생략(Node 패리티)
+
+
 def _cached_text(key, ttl_s, fn, marker=None):
     """느리게 변하는 조회의 인메모리 TTL 캐시 — route.js 패리티."""
     import time as _t
     hit = _TTL_CACHE.get(key)
-    if hit and _t.time() - hit[0] < ttl_s:
+    if not _CACHE_BYPASS[0] and hit and _t.time() - hit[0] < ttl_s:  # v3.99.3 헬스체크 중엔 캐시 미사용
         return hit[1]
     v = fn()
     # 마커(기대 구조)가 있는 정상 응답만 캐시 — 차단·점검 페이지의 6시간 오염 방지
@@ -6439,7 +6442,11 @@ def source_profile(institution: str = "list") -> str:
                 m = str(e); blk = bool(re.search(r"접근 차단|HTTP 40[13]\b|Forbidden", m))  # v3.94 기관 측 거부는 ⛔(고장과 구분)
                 return (k, q, False, 0, ("⛔" if blk else "") + m[:220 if blk else 160], int((_t.monotonic() - s) * 1000))
         with _cf.ThreadPoolExecutor(max_workers=8) as ex:
-            probed = list(ex.map(_probe, GOLD.items()))
+            _CACHE_BYPASS[0] += 1
+            try:
+                probed = list(ex.map(_probe, GOLD.items()))
+            finally:
+                _CACHE_BYPASS[0] -= 1
         rows = []
         for k, q, ok, cnt, err, ms in probed:
             if ok:
