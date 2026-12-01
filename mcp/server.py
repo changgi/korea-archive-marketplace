@@ -6221,11 +6221,18 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
             return '"' + str(v if v is not None else "").replace('"', '""') + '"'
         def ridc(it, i):
             return "rec:" + (f"{it['sources'][0].split('·')[0]}:{it['id']}" if it.get("id") else f"m{i}")
+        try:  # v3.83 원장 맥락 열(Node 패리티)
+            _CX = json.loads(_cached_text("qb:ctx", 3600, lambda: _http_text(_LEDGER_B + "ctx.json", 3), '"r"')).get("r") or {}
+        except Exception:
+            _CX = {}
+        def _cxc(it):
+            c = _CX.get(f"{it['sources'][0].split('·')[0]}:{it['id']}") if it.get("id") else None
+            return (c[0], c[1], "일치" if c[2] == 1 else "불일치" if c[2] == 0 else "") if c else ("", "", "")
         rows = [",".join(esc(x) for x in (ridc(it, i), "+".join(it["sources"]), it["title"], it["date"], it["id"], it["url"],
-                                           _part_of(it["sources"][0].split("·")[0], it) or "", it.get("media", ""), it.get("sameAs", "")))
+                                           _part_of(it["sources"][0].split("·")[0], it) or "", it.get("media", ""), it.get("sameAs", ""), *_cxc(it)))
                 for i, it in enumerate(items[:45])]
         import zlib as _z, base64 as _b, datetime as _d
-        csv_body = "node,sources,title,date,id,url,partOf,media,sameAs\n" + "\n".join(rows)
+        csv_body = "node,sources,title,date,id,url,partOf,media,sameAs,ledger_same,ledger_related,ledger_date_cross\n" + "\n".join(rows)
         head = f"교차수집 '{query}' CSV — 채널별 [{' · '.join(stats)}] → 병합 {len(items)}건 (45건 상한):\n"
         ua_note = "".join(f"\n※ {_ua_refused_note(k, query)}" for k in _UA_REFUSED if any(x.startswith(k + ":") and "⛔" in x for x in stats))  # v2.36
         ua_note = _fail_note(stats, query, variants) + ua_note
