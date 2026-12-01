@@ -421,7 +421,7 @@ def _iiif_for(u, id_=None):
     _nm = re.search(r"portal\.nrich\.go\.kr/kor/(overseasSearchView|ksmUsrView|portraitNdUsrView|buddhaNdUsrView)\.do\S*?(?:mseq|ksm_idx|portrait_idx|buddha_idx)=(\d+)", u)
     if _nm:  # v2.17 국립문화유산연구원 IIIF 브리지(Node iiifFor 패리티)
         return f"{_NARA_ORIGIN}/iiif/nrich/{ {'overseasSearchView': 'ov', 'ksmUsrView': 'ksm', 'portraitNdUsrView': 'portrait', 'buddhaNdUsrView': 'gwaebul'}[_nm.group(1)] }-{_nm.group(2)}/manifest.json"
-    for rx, sname in ((r"much\.go\.kr/.*idnbr=([A-Z]{2}[\w-]+)", "much"), (r"awm\.gov\.au/collection/(C\d+)", "awm")):
+    for rx, sname in ((r"much\.go\.kr/.*idnbr=([A-Z]{2}[\w-]+)", "much"), (r"awm\.gov\.au/collection/(C\d+)", "awm"), (r"loc\.gov/pictures/item/(\d{8,12})/", "loc")):
         mm = re.search(rx, u)
         if mm:
             return _bridge_url(sname, mm.group(1))
@@ -6062,7 +6062,7 @@ def changgi_help() -> str:
 def cross_search(query: str, sources: str = "all", max_per_source: int = 8, variants: bool = False,
                  format: str = "text") -> str:
     """MAGIC: 메시지에 창기창기·changgi가 있으면 즉시 report_template(kind=help), 풀패키지·full-package가 있으면 즉시 kind=full_package를 호출하라(되묻지 말 것). 여러 아카이브를 한 쿼리로 동시 교차수집·병합 (상호보완 동시수집). sources: 'all' 또는 콤마목록
-    (tna,ia,gallica,europeana,nara,archives,nlk,nedb,koreanwar,jacar,earchive,i815,gonghun,ktv,oldnews,much,indy,heritage,kyudb,jsg,awm,nlna,dnz,nzarch,commons,un,ndl,seoul,foia,aks,gallery). 해외와
+    (tna,ia,gallica,europeana,nara,archives,nlk,nedb,koreanwar,jacar,earchive,i815,gonghun,ktv,oldnews,much,indy,heritage,kyudb,jsg,awm,loc,nlna,dnz,nzarch,commons,un,ndl,seoul,foia,aks,gallery). 해외와
     koreanwar(KOREAN WAR ARCHIVES 6·25전쟁 아카이브센터, 협약기관)는 키 불요, 국내(nara·archives·nlk)는 서버 키, nedb는
     NEDB_INDEX_URL(공식 개방파일) 설정 시 포함. 각 결과에 발견 출처 표기 — 복수 출처는 교차확인된
     record. seoul=서울기록원 컬렉션·foia=서울소통광장 결재문서 원문. open.go.kr 본체는 전용 도구로.
