@@ -6399,7 +6399,7 @@ def source_profile(institution: str = "list") -> str:
                 return (k, q, True, len(r), None, int((_t.monotonic() - s) * 1000))
             except Exception as e:
                 m = str(e); blk = bool(re.search(r"접근 차단|HTTP 40[13]\b|Forbidden", m))  # v3.94 기관 측 거부는 ⛔(고장과 구분)
-                return (k, q, False, 0, ("⛔" if blk else "") + m[:220 if blk else 60], int((_t.monotonic() - s) * 1000))
+                return (k, q, False, 0, ("⛔" if blk else "") + m[:220 if blk else 160], int((_t.monotonic() - s) * 1000))
         with _cf.ThreadPoolExecutor(max_workers=8) as ex:
             probed = list(ex.map(_probe, GOLD.items()))
         rows = []
