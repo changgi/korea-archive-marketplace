@@ -6132,6 +6132,21 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
             h = (h * 31 + ord(c)) & 0x7FFFFFFF
         def rid2(it, i):  # karda 그래프와 동일 키 — 상호 참조
             return "rec:" + (f"{it['sources'][0].split('·')[0]}:{it['id']}" if it.get("id") else f"m{i}")
+        try:  # v3.86 원장 대조(Node 패리티) — r/index.json 전체 key·ctx.json
+            _RIX = json.loads(_cached_text("qb:ridx", 3600, lambda: _http_text(_LEDGER_B + "r/index.json", 4), '"pages"')).get("pages") or {}
+        except Exception:
+            _RIX = {}
+        try:
+            _CTm = json.loads(_cached_text("qb:ctx", 3600, lambda: _http_text(_LEDGER_B + "ctx.json", 3), '"r"')).get("r") or {}
+        except Exception:
+            _CTm = {}
+        def _led_of(it):
+            if not _RIX or not it.get("id"): return None
+            k = f"{it['sources'][0].split('·')[0]}:{it['id']}"; pg = _RIX.get(k)
+            if not pg: return {"status": "원장 신규 — 이번 발견이 다음 원장 실행에 축적"}
+            c = _CTm.get(k); out = {"status": "원장 재확인(이전 발견)", "record": _LEDGER_B + re.sub(r"\.html$", ".json", pg)}
+            if c: out.update({"sameRecords": c[0], "related": c[1], **({"dateCross": "일치" if c[2] == 1 else "불일치"} if c[2] >= 0 else {})})
+            return out
         man = {
             "@context": {"dcterms": "http://purl.org/dc/terms/", "rico": "https://www.ica.org/standards/RiC/ontology#",
                          "title": "dcterms:title", "date": "dcterms:date", "identifier": "dcterms:identifier",
@@ -6144,7 +6159,9 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
                 "query": query, "sources": ",".join(want), "variants": variants, "collectedAt": now,
                 "tool": "KOREA ARCHIVE 통합검색 cross_search (python plugin)",
                 "reproduce": f"cross_search(query={query!r}, sources={sources!r}, format='manifest')",
-                "channelStats": stats},
+                "channelStats": stats,
+                **({"ledgerMatch": {"known": sum(1 for it in recs if (_led_of(it) or {}).get("status", "").startswith("원장 재확인")), "new": sum(1 for it in recs if (_led_of(it) or {}).get("status", "").startswith("원장 신규")),
+                                    "note": "원장 대조(v3.86) — 재확인=이전에 발견돼 원장에 축적된 기록 · 신규=다음 원장 실행에 축적"}} if _RIX else {})},
             "records": [(lambda hb, dr: {
                 "@type": "rico:Record", "node": rid2(it, i),
                 "identifier": it.get("id") or None, "title": it["title"], "date": it.get("date") or None,
@@ -6157,7 +6174,7 @@ def cross_search(query: str, sources: str = "all", max_per_source: int = 8, vari
                 **({"sameAs": it["sameAs"]} if it.get("sameAs") else {}),
                 **({"altTitle": it["altTitle"]} if it.get("altTitle") else {}),  # 맥락·증거성 — 기관 간 동일 기록
                 **({"partOf": _part_of(hb[0], it)} if _part_of(hb[0], it) else {}),
-                **({"deepRead": dr} if dr else {})})(  # 증거성 — 판독 재현 호출문
+                **({"deepRead": dr} if dr else {}), **({"ledger": _led_of(it)} if _led_of(it) else {})})(  # 증거성 — 판독 재현 호출문 · v3.86 원장 대조
                 sorted({s.split("·")[0] for s in it["sources"]}),
                 (DEEP_READ.get(sorted({s.split("·")[0] for s in it["sources"]})[0], lambda _: None)(it)))
                 for i, it in enumerate(recs)],
