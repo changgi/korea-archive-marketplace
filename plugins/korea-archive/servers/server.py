@@ -1986,20 +1986,46 @@ def _cov_entry(C, q):
     return out
 
 
+def _prov_hint(q, chans):
+    """v3.73 실패 채널의 '같은 질의 원장 축적 기록' — provenance.json에서 그 기관 기록 최대 3건(원장 축적본 제목·링크, 기관 원문 아님). Node provHint 패리티."""
+    import hashlib
+    if not chans: return ""
+    P = json.loads(_cached_text("qb:prov", 3600, lambda: _http_text(_LEDGER_B + "provenance.json", 5), '"provenance"'))
+    nq = _cov_norm(q); recs = []
+    for e in P.get("provenance") or []:
+        if _cov_norm((e.get("args") or {}).get("query") or "") == nq:
+            for r in e.get("records") or []:
+                if r not in recs: recs.append(r)
+    out = []
+    for c in list(chans)[:3]:
+        ks = [k for k in recs if k.split(":")[0] == c][:3]
+        if not ks: continue
+        parts = []
+        for k in ks:
+            d, _, _ = _ledger_record(k)
+            parts.append(f"{str(d.get('title') or '')[:60] if d else k} — {(d or {}).get('page') or _LEDGER_B + 'r/' + hashlib.sha1(k.encode()).hexdigest()[:12] + '.html'}")
+        out.append(f"  · {c}: " + " | ".join(parts))
+    return ("\n※ 같은 질의로 이전에 찾은 기록(원장 축적본 — 이번 응답의 기관 원문 아님, 인용 전 기관 재확인):\n" + "\n".join(out)) if out else ""
+
+
 def _coverage_hint(q, chans, zeros=(), variants=False):
     """v3.52 조회 범위 등록부 — 실패 채널이 같은 질의로 과거에 결과를 낸 적이 있으면 그 관측(Node coverageHint 패리티)."""
     try:
+        ph = _prov_hint(q, chans)  # v3.73 같은 질의 원장 축적 기록(Node provHint 패리티)
+    except Exception:
+        ph = ""
+    try:
         C = json.loads(_cached_text("qb:cov", 3600, lambda: _http_text("https://changgi.github.io/korea-archive-mcp/data/coverage.json", 3), '"by_source"'))
     except Exception:
-        return ""
+        return ph
     S = _cov_entry(C, q)
     if not S:
-        return ""
+        return ph
     hit = [f"{c} 결과 최대 {S[c]['max']}건(마지막 결과 {str(S[c].get('last_hit', ''))[:10]})" for c in chans if S.get(c) and S[c].get("hit", 0) > 0]
     hk, mk, lk = ("hit", "max", "last_hit") if variants else ("hit_plain", "max_plain", "last_hit_plain")  # v3.53 같은 조건(표기 변형 여부)끼리만 비교 — Node 패리티
     chg = [f"{c} 과거 결과 최대 {S[c].get(mk, 0)}건(마지막 결과 {str(S[c].get(lk, ''))[:10]})" for c in zeros if S.get(c) and S[c].get(hk, 0) > 0]  # v3.53 변화 신호
     return ((f"\n※ 같은 질의의 과거 관측(조회 범위 등록부): {' · '.join(hit)} — 이번 실패는 기록 부재가 아닌 일시 조회 실패일 가능성이 큽니다." if hit else "")
-            + (f"\n※ 변화 신호(조회 범위 등록부): 이번 0건인데 같은 질의로 {' · '.join(chg)} — 기관의 기록 이동·비공개 전환·검색 개편 가능성. 부재로 단정하지 말고 원 기관에서 확인하십시오." if chg else ""))
+            + (f"\n※ 변화 신호(조회 범위 등록부): 이번 0건인데 같은 질의로 {' · '.join(chg)} — 기관의 기록 이동·비공개 전환·검색 개편 가능성. 부재로 단정하지 말고 원 기관에서 확인하십시오." if chg else "")) + ph
 
 
 def _fail_note(stats, q=None, variants=False):
