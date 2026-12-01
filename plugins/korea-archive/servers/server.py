@@ -823,8 +823,8 @@ def ia_search(query: str = "", identifier: str = "", max_results: int = 15,
         f"- {d.get('identifier')} | {str(d.get('title'))[:90]}"
         + (f" | 권리:{_lshort(d.get('licenseurl'))}" if _lshort(d.get('licenseurl')) else "")
         + f" | https://archive.org/details/{d.get('identifier')}" for d in docs)
-    return (f"archive.org '{disp}'{yt}{pt} — 총 {nf}건:\n" + body
-            + "\n※ 권리 미표기 건은 judge_rights 초판정 — 발굴 우선, 권리는 표시." + _prewar_hint(disp))
+    return _text_ctx("ia", (f"archive.org '{disp}'{yt}{pt} — 총 {nf}건:\n" + body
+            + "\n※ 권리 미표기 건은 judge_rights 초판정 — 발굴 우선, 권리는 표시." + _prewar_hint(disp)), r"^- ([A-Za-z0-9._-]{3,80}) \|")
 
 JB_STRAT = {
     'recipes': """발굴 완주 레시피 — 주제 유형별 발굴→판독→권리 순서 (전 단계 실측 검증, 2026-11-21)
@@ -2921,7 +2921,7 @@ def _ledger_tail(key):
     return (f"\n\n▼ 원장 축적본(최근 확인 {str(d.get('last_seen') or '')[:10]} · 기관 원문 아님 — 지금 기관 조회 실패로 이전 판독을 보여 줌, 인용 전 기관 원문 재확인):\n" + _ledger_rec_text(d, k)) if d else f"\n(원장에 {key} 축적본 없음)"
 
 
-def _text_ctx(src, s):
+def _text_ctx(src, s, rx=r"^- \[([^\]]{2,80})\]"):  # v3.81.1 rx = 결과 줄 식별자 형식(Node 패리티)
     """v3.81 단독 검색 도구 결과의 '- [식별자] …' 줄 아래 원장 맥락(ctx.json, 최대 8줄) — Node textCtx 패리티."""
     try:
         C = json.loads(_cached_text("qb:ctx", 3600, lambda: _http_text(_LEDGER_B + "ctx.json", 3), '"r"')).get("r") or {}
@@ -2930,7 +2930,7 @@ def _text_ctx(src, s):
     out, n = [], 0
     for ln in str(s).split("\n"):
         out.append(ln)
-        m = re.match(r"^- \[([^\]]{2,80})\]", ln)
+        m = re.match(rx, ln)
         if not m or n >= 8: continue
         k = f"{src}:{m.group(1)}"; c = C.get(k)
         if not c or (not c[0] and c[2] < 0): continue

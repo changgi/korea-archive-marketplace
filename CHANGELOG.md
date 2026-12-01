@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.81.1 — ia_search에도 원장 맥락 (2026-12-01)
+
+- 공용 후처리에 결과 줄 식별자 형식 인자 — IA('- id | 제목') 결과에도 '↳ 원장: …'. Node·Python.
+
 ## v3.81 — 단독 검색 도구에도 원장 맥락 (2026-12-01)
 
 - nara_search·tna_search·koreanwar_search 결과 줄 아래 '↳ 원장: 같은 기록 N곳(다른 소장처) · 날짜 교차 · 관련 N건 — query_bank(record:키)'. 공용 후처리(Node textCtx·Python _text_ctx). v3.80 운영 확인(Hungnam) 후 골든 승격.
