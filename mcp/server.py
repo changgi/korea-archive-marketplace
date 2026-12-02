@@ -6640,9 +6640,9 @@ def source_profile(institution: str = "list") -> str:
                 "archives": "한국전쟁", "nlk": "한국전쟁", "nedb": "한강", "koreanwar": "장진호",
                 "jacar": "Chosen", "earchive": "제주도", "i815": "안중근", "gonghun": "안중근", "ktv": "대한뉴스", "oldnews": "의병", "much": "판문점", "indy": "유관순", "heritage": "숭례문", "kyudb": "절목", "jsg": "의궤", "awm": "Kapyong", "nlna": "Korea", "dnz": "Korean War", "nzarch": "Korea", "commons": "Seoul 1950", "un": "Korea armistice", "ndl": "조선총독부",
                 "seoul": "한강", "foia": "회의", "aks": "문중", "gallery": "흥남", "okchf": "불화", "nrich": "미륵사"}
-        keys = {k: bool(os.environ.get(k)) for k in
+        keys = {k: bool(os.environ.get(k)) for k in  # v4.5.1: DNZ_API_KEY 추가 — dnz 채널 403(서버 망 익명 차단) 시 키 설정 여부를 헬스 화면에서 구분
                 ("SI_API_KEY", "DPLA_API_KEY", "NARA_API_KEY", "ARCHIVES_API_KEY", "NLK_API_KEY", "EUROPEANA_API_KEY",
-                 "KOREANWAR_API_TOKEN", "NEDB_INDEX_URL")}
+                 "DNZ_API_KEY", "KOREANWAR_API_TOKEN", "NEDB_INDEX_URL")}
         import time as _t
         def _probe(kv):  # 30채널 병렬 탐침 (Node Promise.all 패리티 — 순차 실행은 합산 수십 초)
             k, q = kv
