@@ -394,18 +394,16 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
       return '<a href="' + esc(l[1]) + '"' + (external ? ' target="_blank" rel="noopener"' : "") + '>' + esc(l[0]) + (external ? ' ↗' : "") + "</a>";
     }).join("");
     var metrics = it.metrics.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
-    var tagCls = it.cat === "mcp" ? " tag mcp" : it.cat === "res" ? " tag res" : " tag";
-    var liveHTML = it.live
-      ? '<span class="live"><i aria-hidden="true"></i>LIVE</span>'
-      : '<span class="live" style="color:#8a5a14;font-weight:700">자료</span>';
+    var tagCls = it.cat === "mcp" ? "tag mcp" : it.cat === "res" ? "tag res" : "tag";
+    var liveHTML = it.live ? '<span class="live"><i aria-hidden="true"></i>LIVE</span>' : "";
     return '' +
       '<article class="card" id="' + esc(it.id) + '" data-cat="' + esc(it.cat) + '" data-keys="' + esc((it.name + " " + it.sub + " " + it.desc + " " + it.metrics.join(" ") + " " + it.keys).toLowerCase()) + '">' +
-        '<div class="head"><span class="' + tagCls.trim() + '">' + esc(it.tag) + "</span>" + liveHTML + "</div>" +
+        '<div class="head"><span class="' + tagCls + '">' + esc(it.tag) + "</span>" + liveHTML + "</div>" +
         "<h3>" + esc(it.name) + '<span class="sub">' + esc(it.sub) + "</span></h3>" +
         '<p class="desc">' + esc(it.desc) + "</p>" +
         '<div class="metrics">' + metrics + "</div>" +
         '<div class="snippet"><span class="lbl">' + esc(it.snippetLabel) + "</span>" +
-          '<button class="copy" type="button" data-copy="' + esc(it.snippet) + '" aria-label="' + esc(it.name) + ' 설치 명령 복사">복사</button>' +
+          '<button class="copy" type="button" data-copy="' + esc(it.snippet) + '" aria-label="' + esc(it.name) + ' 복사">복사</button>' +
           "<pre><code>" + esc(it.snippet) + "</code></pre></div>" +
         '<div class="links">' + links + "</div>" +
         '<p class="req">' + esc(it.req) + "</p>" +
