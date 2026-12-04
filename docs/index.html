@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그</title>
-<meta name="description" content="한국 기록을 찾고, 읽고, 결과물까지 만드는 기록관리 AI 도구 카탈로그. Claude 플러그인 1종과 원격 MCP 3종(korea-archive-mcp·archive-tools·archive-bm-tools)의 설치 명령을 한 번에 복사합니다.">
+<meta name="description" content="한국 기록을 찾고, 읽고, 결과물까지 만드는 기록관리 AI 도구 카탈로그. Claude 플러그인 1종과 원격 MCP 3종(korea-archive-mcp·archive-tools·archive-bm-tools)의 설치 명령을 한 번에 복사하고, 실시간 상태·도구 45종 탐색·1클릭 설정 생성기를 제공합니다.">
 <meta property="og:title" content="기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그">
-<meta property="og:description" content="43개 문서고 통합검색, 고문서 빈칸 추정, 법정 보존기간 — 설치 명령 원클릭 복사 카탈로그.">
+<meta property="og:description" content="43개 문서고 통합검색, 고문서 빈칸 추정, 법정 보존기간 — 원격 MCP 3종 상태 확인·도구 45종 탐색·1클릭 설정 생성.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
 <style>
@@ -114,20 +114,132 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
 .combo .box li::before{content:"→";color:var(--accent-2);font-weight:800;margin-right:8px}
 .note{font-size:.86rem;color:var(--muted);margin-top:18px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 
+/* mcp studio */
+.studio{background:#f5f2ea;border-top:0;margin-top:0}
+.studio .sect code,.fine code,.studio .gen code{font-family:var(--mono);font-size:.85em;background:#eae5da;padding:2px 6px;border-radius:5px;color:#242a31}
+.livegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.livecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.lc-head{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.lc-name{font-weight:800;color:var(--ink);font-size:.93rem;font-family:var(--mono);letter-spacing:-.01em;overflow-wrap:anywhere}
+.pill{font-size:.71rem;font-weight:800;padding:3px 9px;border-radius:999px;background:#eee9df;color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--green-bg);color:var(--green)}
+.pill.cors{background:#fdf4e7;color:#96630f}
+.pill.down{background:#fdeaea;color:#a12b2b}
+.lc-sub{font-size:.84rem;color:var(--muted)}
+.lc-url{display:flex;align-items:center;gap:6px;background:#f7f5f0;border:1px solid var(--line-soft);border-radius:8px;padding:6px 8px}
+.lc-url code{font-family:var(--mono);font-size:.68rem;color:#242a31;overflow-wrap:anywhere;min-width:0;letter-spacing:-.01em}
+.lc-url .mini{margin-left:auto;flex:none}
+.lc-msg{font-size:.8rem;color:var(--body);min-height:2.9em;line-height:1.55}
+.lc-msg b{color:var(--ink)}
+.lc-msg .mini{margin-top:5px}
+.lc-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.lc-foot b{color:var(--ink)}
+.linkbtn{margin-left:auto;border:0;background:none;color:var(--accent);font-family:inherit;font-size:.75rem;font-weight:800;cursor:pointer;padding:2px}
+.linkbtn:hover{text-decoration:underline}
+.livefoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:.84rem;color:var(--muted)}
+.btn{font-family:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:.88rem;padding:9px 15px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:#cfc7b7}
+.btn.ghost{background:transparent}
+.mini{font-family:inherit;border:1px solid var(--line);background:#fff;color:var(--accent);font-size:.72rem;font-weight:800;padding:5px 8px;border-radius:7px;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-block;line-height:1.25}
+.mini:hover{background:var(--blue-bg);text-decoration:none}
+.mini[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.fine{font-size:.8rem;color:var(--muted);margin-top:12px;line-height:1.65}
+.gen{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.gen-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gen h3{font-size:1.08rem;color:var(--ink);font-weight:800}
+.gen-sub{font-size:.86rem;color:var(--muted);margin-top:2px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.pick{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.pick:hover{border-color:#cfc7b7}
+.pick.on{border-color:var(--accent);background:var(--blue-bg)}
+.pick input{width:17px;height:17px;margin-top:2px;accent-color:var(--accent);flex:none}
+.pick .ptext{display:block;min-width:0}
+.pick b{display:block;color:var(--ink);font-size:.88rem;font-family:var(--mono);letter-spacing:-.01em;overflow-wrap:anywhere}
+.pick .psub{display:block;font-size:.77rem;color:var(--muted);margin-top:2px;line-height:1.45}
+.clientrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:#f2eee5;padding:4px;border-radius:10px}
+.tab{border:0;background:transparent;font-family:inherit;font-size:.84rem;font-weight:800;color:var(--body);padding:7px 12px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.chint{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+.outbox{margin-top:10px;background:#f6f4ef;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.outbox .fname{font-family:var(--mono);font-size:.72rem;color:var(--muted);padding:8px 12px;background:#efeade;border-bottom:1px solid var(--line)}
+.outbox pre{margin:0;padding:13px;max-height:360px;overflow:auto}
+.outbox code{font-family:var(--mono);font-size:.78rem;line-height:1.65;color:#242a31;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0}
+.outacts{display:flex;gap:6px;flex-wrap:wrap}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.searchbox.small{flex:1 1 300px;min-width:0}
+.searchbox.small input{padding:12px 16px 12px 38px;font-size:.94rem;box-shadow:none}
+.searchbox.small .ico{left:13px;font-size:.9rem}
+.toolstat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted);margin:12px 2px 6px;flex-wrap:wrap}
+.tblwrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.tooltable{width:100%;border-collapse:collapse;font-size:.88rem}
+.tooltable th{text-align:left;font-size:.76rem;letter-spacing:.03em;color:var(--muted);background:#f7f5f0;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tooltable td{padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.tooltable tr:last-child td{border-bottom:0}
+.tooltable .tname{width:25%}
+.tooltable .treq{width:16%}
+.tooltable .tsrv{width:12%}
+.tbtn{border:0;background:none;padding:0;font-family:var(--mono);font-size:.81rem;font-weight:800;color:var(--accent);cursor:pointer;text-align:left;overflow-wrap:anywhere;line-height:1.45}
+.tbtn:hover{text-decoration:underline}
+.tbtn .car{font-family:var(--sans);color:var(--muted);margin-left:4px;font-size:.7rem}
+.tsum{color:var(--body);font-size:.84rem;line-height:1.55}
+.reqchip,.argchip{display:inline-block;font-family:var(--mono);font-size:.69rem;background:#f2eee5;color:#5b5140;padding:2px 6px;border-radius:5px;margin:1px 3px 1px 0;overflow-wrap:anywhere}
+.reqempty{color:#a1a1a1}
+.srv{display:inline-block;font-size:.69rem;font-weight:800;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.srv.kam{background:var(--blue-bg);color:var(--accent)}
+.srv.at{background:var(--accent-bg);color:var(--accent-2)}
+.srv.bm{background:var(--green-bg);color:var(--green)}
+.tooltable tr[hidden]{display:none!important}
+.tdetail td{background:#faf8f3;padding:0;border-bottom:1px solid var(--line)}
+.tdetail .inner{padding:13px 14px;font-size:.84rem;color:var(--body);line-height:1.65}
+.tdetail .inner p{margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tdetail .argline{display:flex;flex-wrap:wrap;gap:4px;font-size:.77rem;color:var(--muted);align-items:center}
+.tdetail .argline b{color:var(--ink)}
+
 /* footer */
 footer.site{border-top:1px solid var(--line);padding:30px 0 44px;font-size:.86rem;color:var(--muted)}
 footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
 
+@media (max-width:900px){
+  .livegrid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .picks{grid-template-columns:1fr}
+}
 @media (max-width:720px){
   body{font-size:16px}
   .wrap{padding:0 18px}
+  .gen{padding:18px}
+  .clientrow{align-items:flex-start}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .tab{padding:7px 4px;font-size:.73rem;text-align:center}
+  .outbox pre{max-height:300px}
+  .outbox code{font-size:.7rem}
+  .tooltable thead{display:none}
+  .tooltable,.tooltable tbody,.tooltable td{display:block;width:auto}
+  .tooltable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;border-bottom:1px solid var(--line);padding:10px 12px}
+  .tooltable tr:last-child{border-bottom:0}
+  .tooltable td{border:0;padding:0}
+  .tooltable .tname,.tooltable .treq,.tooltable .tsrv{width:auto}
+  .tooltable .tname{grid-column:1;grid-row:1}
+  .tooltable .tsrv{grid-column:2;grid-row:1;margin:0;justify-self:end;align-self:start}
+  .tooltable .tsum{grid-column:1/-1;grid-row:2;margin-top:3px}
+  .tooltable .treq{grid-column:1/-1;grid-row:3;margin-top:4px}
+  .tooltable .tdetail{padding:0;grid-template-columns:1fr}
+  .tooltable .tdetail td{grid-column:1/-1}
+  .tdetail td{background:#faf8f3}
+  .tdetail .inner{padding:9px 10px 10px}
+  .tblwrap{border-radius:10px}
+  .toolstat span:last-child{display:none}
   .hero{padding:40px 0 30px}
   .hero p.lead{font-size:1rem}
+  html{scroll-padding-top:100px}
   header.site{background:#fbfaf7}
-  header.site .wrap{height:58px;gap:10px}
-  .brand{font-size:.92rem;gap:8px}
+  header.site .wrap{height:auto;min-height:56px;gap:4px;flex-wrap:wrap;padding:6px 18px 5px}
+  .brand{font-size:.9rem;gap:8px}
   .brand .mark{width:26px;height:26px;border-radius:8px;font-size:13px}
-  nav.top{gap:14px;font-size:.86rem}
+  nav.top{width:100%;gap:16px;font-size:.83rem;padding-bottom:2px}
+  nav.top a{line-height:1.5}
   nav.top .hide-sm{display:none}
   .resultline{flex-wrap:wrap;gap:2px}
   .resultline span:last-child{display:none}
@@ -149,6 +261,7 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">📚</span>기록관리 AI 마켓플레이스</a>
     <nav class="top" aria-label="주요 메뉴">
       <a href="#catalog">카탈로그</a>
+      <a href="#studio">실시간·설정</a>
       <a href="#how" class="hide-sm">설치 3단계</a>
       <a href="guide.html">연동 가이드</a>
       <a href="plugin-guide.html" class="hide-sm">플러그인 소개</a>
@@ -199,6 +312,66 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
         <b>해당하는 항목이 없습니다</b>
         다른 낱말로 찾아보시거나 <button class="chip" type="button" id="reset" style="margin-top:12px">전체 보기</button>
       </div>
+    </div>
+  </section>
+
+  <section class="band studio" id="studio">
+    <div class="wrap">
+      <div class="kicker">⚡ Remote MCP · Live</div>
+      <h2>원격 MCP 3종 — 실시간 상태 &amp; 1클릭 설정</h2>
+      <p class="sect">쓰고 싶은 서버만 체크하면 <b>Claude Desktop · Cursor · Claude Code</b> 설정이 그 자리에서 조립됩니다. 복사하거나 <code>.json</code>으로 내려받으세요. 아래 도구 45종은 세 서버의 실제 <code>tools/list</code> 응답에서 가져왔습니다.</p>
+
+      <div class="livegrid" id="livegrid" aria-live="polite"></div>
+      <div class="livefoot">
+        <button class="btn ghost" type="button" id="recheck">↻ 세 서버 다시 확인</button>
+        <span id="livewhen">상태를 확인하는 중…</span>
+      </div>
+      <p class="fine">브라우저는 서버가 <code>Access-Control-Allow-Origin</code>을 보내지 않으면 응답 내용을 읽을 수 없습니다. 서버 장애가 아니며 Claude·Cursor 같은 실제 클라이언트에는 영향이 없습니다. CORS 제한이 있는 서버는 <b>도달 여부</b>와 <b>빌드 시점 실측값</b>을 함께 보여 줍니다.</p>
+
+      <div class="gen" id="generator">
+        <div class="gen-head">
+          <div><h3>🧩 설정 조립대</h3><p class="gen-sub" id="picksum">3개 서버 · 도구 45종</p></div>
+          <button class="mini" type="button" id="pickall">전체 해제</button>
+        </div>
+        <div class="picks" id="picks"></div>
+        <div class="clientrow">
+          <div class="tabs" role="tablist" aria-label="클라이언트 선택">
+            <button class="tab" type="button" role="tab" data-client="desktop" aria-selected="true">Claude Desktop</button>
+            <button class="tab" type="button" role="tab" data-client="cursor" aria-selected="false">Cursor</button>
+            <button class="tab" type="button" role="tab" data-client="code" aria-selected="false">Claude Code</button>
+          </div>
+          <div class="outacts">
+            <button class="mini js-copy" type="button" id="copyout" data-copy="">복사</button>
+            <a class="mini" id="download" download="claude_desktop_config.json" href="#">⬇ .json</a>
+          </div>
+        </div>
+        <p class="chint" id="chint"></p>
+        <div class="outbox"><div class="fname" id="fname">claude_desktop_config.json</div><pre><code id="out"></code></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tools">
+    <div class="wrap">
+      <div class="kicker">🔎 Tools · 45</div>
+      <h2>도구 45종 — 검색하고 미리 보기</h2>
+      <p class="sect">세 서버가 실제로 광고한 도구 전부입니다. 이름이나 하는 일로 찾고, 행을 누르면 전체 설명과 입력 인자가 펼쳐집니다. 45종 모두 읽기 전용입니다.</p>
+      <div class="toolbar">
+        <div class="searchbox small">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <label class="skip" for="tq">도구 검색</label>
+          <input id="tq" type="search" placeholder="도구 이름·하는 일 검색 (예: 보존기간, 빈칸, TNA)" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="chips" id="tchips" role="group" aria-label="서버 필터"></div>
+      </div>
+      <div class="toolstat"><span id="tresult">45 / 45종</span><span>행을 누르면 설명·인자가 펼쳐집니다</span></div>
+      <div class="tblwrap">
+        <table class="tooltable">
+          <thead><tr><th scope="col">도구</th><th scope="col">하는 일</th><th scope="col">필수 입력</th><th scope="col">서버</th></tr></thead>
+          <tbody id="toolrows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="tempty"><b>해당하는 도구가 없습니다</b>다른 낱말로 찾아보세요.</div>
     </div>
   </section>
 
@@ -502,5 +675,6 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
   apply();
 })();
 </script>
+<script src="mcp-studio.js" defer></script>
 </body>
 </html>
