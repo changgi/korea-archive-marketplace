@@ -3,367 +3,500 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korea Archive 플러그인 — 한국 기록을 찾고, 읽고, 결과물까지</title>
-<meta name="description" content="9개국 30개 문서고에서 한국 기록을 찾아 원문·출처·권리를 정리하고 보고서·카드뉴스·논문 각주까지 만드는 무료 Claude 플러그인.">
+<title>기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그</title>
+<meta name="description" content="한국 기록을 찾고, 읽고, 결과물까지 만드는 기록관리 AI 도구 카탈로그. Claude 플러그인 1종과 원격 MCP 3종(korea-archive-mcp·archive-tools·archive-bm-tools)의 설치 명령을 한 번에 복사합니다.">
+<meta property="og:title" content="기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그">
+<meta property="og:description" content="43개 문서고 통합검색, 고문서 빈칸 추정, 법정 보존기간 — 설치 명령 원클릭 복사 카탈로그.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --paper:#fbfaf7; --card:#ffffff; --ink:#1c1f24; --body:#3a3f47; --muted:#6a707a; --line:#e6e2d9;
-  --accent:#8a5a14; --accent-bg:#f6ecd9; --blue:#1d5fbf; --blue-bg:#e8f0fc; --green:#1f7a3d; --green-bg:#e5f4ea;
-  --serif:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo',serif;
-  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
-  --mono:'D2Coding','SFMono-Regular',Consolas,monospace;
+  --paper:#fbfaf7; --card:#ffffff; --ink:#1a1d22; --body:#3b4049; --muted:#6b7280;
+  --line:#e7e2d8; --line-soft:#f0ece4;
+  --accent:#1f4e79; --accent-2:#8a5a14; --accent-bg:#f3eee2; --blue-bg:#eaf0f7;
+  --green:#1f7a45; --green-bg:#e6f4ea; --live:#12805c;
+  --serif:'Noto Serif KR','AppleMyungjo','Nanum Myeongjo',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --mono:'SFMono-Regular','D2Coding',Consolas,'Liberation Mono',monospace;
+  --shadow:0 1px 2px rgba(26,29,34,.04),0 8px 24px rgba(26,29,34,.05);
+  --radius:14px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:18px;line-height:1.75;word-break:keep-all}
-a{color:var(--blue)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.narrow{max-width:760px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img,svg{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;z-index:100}
 
-/* 상단 메뉴 */
-nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-nav .logo{font-weight:800;color:var(--ink);text-decoration:none;font-size:1rem;white-space:nowrap}
-nav .links{display:flex;gap:22px;font-size:.92rem;overflow-x:auto}
-nav .links a{color:var(--body);text-decoration:none;white-space:nowrap}
-nav .links a:hover{color:var(--accent)}
+/* header */
+header.site{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:1rem;letter-spacing:-.01em;white-space:nowrap}
+.brand .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:15px}
+nav.top{display:flex;align-items:center;gap:20px;font-size:.93rem;overflow-x:auto;scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{color:var(--body);white-space:nowrap}
+nav.top a:hover{color:var(--accent-2);text-decoration:none}
 
-/* 첫 화면 */
-.hero{padding:88px 0 72px;text-align:center}
-.pill{display:inline-block;background:var(--accent-bg);color:var(--accent);font-weight:700;font-size:.85rem;padding:6px 16px;border-radius:999px}
-.hero h1{font-family:var(--serif);color:var(--ink);font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.3;margin:22px 0 18px;font-weight:900}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p.sub{font-size:1.15rem;max-width:640px;margin:0 auto;color:var(--body)}
-.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-block;padding:14px 26px;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--ink)}
-.btn.main{background:var(--ink);color:#fff}
-.btn.sub{background:transparent;color:var(--ink)}
-.btn:hover{transform:translateY(-1px)}
-.facts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:40px}
-.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.92rem;color:var(--ink)}
-.facts b{color:var(--accent)}
+/* hero */
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line-soft)}
+.kicker{color:var(--accent-2);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-family:var(--serif);color:var(--ink);font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.28;font-weight:900;margin:14px 0 14px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p.lead{font-size:1.08rem;max-width:720px;color:var(--body)}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero .facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--ink)}
+.hero .facts b{color:var(--accent-2)}
 
-/* 공통 섹션 */
-section{padding:80px 0;border-top:1px solid var(--line)}
-section.tint{background:#f4f1ea}
-.kicker{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.12em}
-h2{font-family:var(--serif);color:var(--ink);font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.35;margin:8px 0 16px;font-weight:800}
-.intro{font-size:1.08rem;max-width:720px;margin-bottom:40px}
+/* tools */
+.controls{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.searchbox{position:relative;display:flex;align-items:center}
+.searchbox .ico{position:absolute;left:16px;font-size:1rem;opacity:.55;pointer-events:none}
+.searchbox input{width:100%;appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:15px 46px 15px 44px;font-family:inherit;font-size:1rem;color:var(--ink);box-shadow:var(--shadow)}
+.searchbox input::placeholder{color:#9aa1ab}
+.searchbox input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(31,78,121,.1)}
+.searchbox .clear{position:absolute;right:8px;border:0;background:transparent;color:var(--muted);font-size:1.15rem;line-height:1;padding:8px 10px;border-radius:8px;cursor:pointer}
+.searchbox .clear:hover{background:var(--line-soft);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--body);font-family:inherit;font-size:.9rem;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:#cfc7b7;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .n{font-weight:600;opacity:.65;margin-left:4px;font-size:.82em}
+.resultline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.88rem;color:var(--muted);margin:6px 2px 0}
 
-/* 문제 제시 */
-.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
-.box h3{color:var(--ink);font-size:1.15rem;margin-bottom:10px}
-.terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.term{font-family:var(--mono);font-size:.9rem;padding:4px 12px;border-radius:8px}
-.term.no{background:#fbe9e7;color:#a1291b;text-decoration:line-through}
-.term.yes{background:var(--green-bg);color:var(--green);font-weight:700}
+/* grid */
+.catalog{padding:36px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.card[hidden]{display:none}
+.card .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{font-size:.74rem;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:6px;background:var(--blue-bg);color:var(--accent);text-transform:uppercase}
+.tag.mcp{background:var(--green-bg);color:var(--green)}
+.tag.res{background:var(--accent-bg);color:var(--accent-2)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:var(--live)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--live);display:inline-block;box-shadow:0 0 0 3px rgba(18,128,92,.13)}
+.card h3{font-size:1.22rem;color:var(--ink);line-height:1.35;font-weight:800;letter-spacing:-.01em}
+.card h3 .sub{display:block;font-size:.86rem;font-weight:600;color:var(--muted);margin-top:3px;letter-spacing:0}
+.card p.desc{font-size:.95rem;color:var(--body)}
+.metrics{display:flex;flex-wrap:wrap;gap:6px}
+.metrics span{background:#f7f5f0;border:1px solid var(--line-soft);border-radius:8px;padding:5px 10px;font-size:.78rem;color:var(--ink);font-weight:600}
+.snippet{position:relative;background:#f6f4ef;border:1px solid var(--line);border-radius:10px;padding:12px 54px 12px 13px}
+.snippet pre{margin:0;overflow-x:auto;font-family:var(--mono);font-size:.8rem;line-height:1.6;color:#242a31;white-space:pre}
+.snippet .lbl{display:block;font-family:var(--sans);font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#fff;color:var(--accent);font-family:inherit;font-size:.74rem;font-weight:800;padding:6px 9px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.copy:hover{background:var(--blue-bg)}
+.copy.done{background:var(--green-bg);border-color:#bfe3cb;color:var(--green)}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem;margin-top:auto;padding-top:2px}
+.links a{font-weight:700}
+.req{font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.req b{color:var(--body)}
+.empty{display:none;text-align:center;padding:56px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:var(--card)}
+.empty.show{display:block}
+.empty b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
 
-/* 대화 예시 */
-.chats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px}
-.chat{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
-.chat .label{font-size:.8rem;font-weight:800;color:var(--muted);letter-spacing:.08em}
-.say{align-self:flex-start;background:var(--blue-bg);color:#123b78;font-weight:700;padding:12px 18px;border-radius:16px 16px 16px 4px;font-size:1.02rem}
-.get{font-size:.98rem}
-.get b{color:var(--ink)}
-.out{background:#1c1f24;color:#e9e4d8;font-family:var(--mono);font-size:.84rem;line-height:1.65;padding:14px 16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
-.out .hl{color:#f0c674}
+/* how */
+section.band{padding:56px 0;border-top:1px solid var(--line);margin-top:40px}
+section.band.tint{background:#f5f2ea;border-top:0;margin-top:0}
+h2{font-family:var(--serif);color:var(--ink);font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.4;font-weight:800;margin:6px 0 8px;letter-spacing:-.01em}
+p.sect{max-width:760px;color:var(--body);font-size:.98rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.step .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font-size:.85rem;font-weight:800}
+.step h3{font-size:1.02rem;color:var(--ink);font-weight:800}
+.step p{font-size:.9rem;color:var(--body)}
+.combo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:26px}
+.combo .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.combo .box h3{font-size:.98rem;color:var(--ink);font-weight:800;margin-bottom:8px}
+.combo .box ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.combo .box li::before{content:"→";color:var(--accent-2);font-weight:800;margin-right:8px}
+.note{font-size:.86rem;color:var(--muted);margin-top:18px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 
-/* 시작하기 */
-.steps{display:grid;gap:18px;max-width:760px}
-.step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.num{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
-.step h3{color:var(--ink);font-size:1.1rem;margin-bottom:4px}
-.copy{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
-.copy code{font-family:var(--mono);font-size:.92rem;background:#f1eee6;border:1px solid var(--line);padding:8px 12px;border-radius:8px;color:var(--ink);word-break:break-all}
-.copy button{font:inherit;font-size:.88rem;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--card);cursor:pointer}
-.alt{font-size:.92rem;color:var(--muted);margin-top:18px}
+/* footer */
+footer.site{border-top:1px solid var(--line);padding:30px 0 44px;font-size:.86rem;color:var(--muted)}
+footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
 
-/* 기관 */
-.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
-.region{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.region .flag{font-size:1.7rem;line-height:1}
-.region h3{color:var(--ink);font-size:1.02rem;margin:8px 0 4px}
-.region p{font-size:.92rem;color:var(--body);line-height:1.6}
-.region.home{grid-column:1/-1;background:var(--accent-bg);border-color:#ead7b4}
-
-/* 기능 */
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-.feat .ic{font-size:2rem;line-height:1}
-.feat h3{color:var(--ink);font-size:1.15rem;margin:12px 0 8px}
-.feat p{font-size:.98rem}
-.feat .ex{margin-top:12px;font-size:.9rem;background:#f6f4ee;border-radius:10px;padding:10px 14px;color:var(--body)}
-.feat .ex b{color:var(--accent)}
-
-/* 받는 형태 */
-.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
-.fmt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
-.fmt .ic{font-size:2.4rem}
-.fmt h3{color:var(--ink);margin:10px 0 6px;font-size:1.1rem}
-.fmt p{font-size:.95rem}
-
-/* 신뢰 */
-.trust{display:grid;gap:14px;max-width:780px}
-.trust li{list-style:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:16px 20px}
-.trust b{color:var(--ink)}
-
-/* 용어·질문 */
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:12px;max-width:820px}
-summary{cursor:pointer;padding:18px 22px;font-weight:700;color:var(--ink);list-style:none;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'＋';position:absolute;right:22px;color:var(--muted)}
-details[open] summary::after{content:'－'}
-details .ans{padding:0 22px 20px;font-size:.98rem}
-dl{display:grid;grid-template-columns:150px 1fr;gap:0;max-width:820px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-dt,dd{padding:15px 20px;border-bottom:1px solid var(--line)}
-dt{font-weight:800;color:var(--ink);background:#f6f4ee}
-dd{font-size:.97rem}
-dl>*:nth-last-child(-n+2){border-bottom:0}
-
-/* 마지막 안내 */
-.final{text-align:center}
-.final p{font-size:1.1rem;margin:0 auto 30px;max-width:600px}
-footer{padding:44px 0 60px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);line-height:1.9}
-
-@media (max-width:560px){
-  body{font-size:17px}
-  .chats{grid-template-columns:1fr}
-  dl{grid-template-columns:1fr}
-  dt{border-bottom:0;padding-bottom:4px}
-  nav .links{display:none}
-  .step{grid-template-columns:1fr}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .hero{padding:40px 0 30px}
+  .hero p.lead{font-size:1rem}
+  header.site .wrap{height:58px}
+  nav.top{gap:16px;font-size:.88rem}
+  .grid{grid-template-columns:1fr}
+  .card{padding:18px}
+  .card h3{font-size:1.12rem}
+  .snippet pre{font-size:.76rem}
+  section.band{padding:40px 0}
 }
-
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px}
-.way{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;min-width:0}
-.way h3{color:var(--ink);font-size:1.2rem;margin:6px 0 6px}
-.way .who{font-size:.95rem;color:var(--muted)}
-.way pre{background:#1c1f24;color:#e9e4d8;font-family:var(--mono);font-size:.86rem;padding:14px 16px;border-radius:10px;margin:14px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
-.way .tagline{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--blue-bg);color:var(--blue)}
-.way.plug .tagline{background:#efe7fb;color:#6b3fb5}
-.skillgroup{margin-bottom:34px}
-.skillgroup h3{color:var(--ink);font-size:1.15rem;margin-bottom:14px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-.skill b{color:var(--ink);font-size:1.02rem;display:block;margin-bottom:4px}
-.skill p{font-size:.94rem}
-.skill .say{margin-top:12px;font-size:.92rem;padding:8px 14px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px}
-.gal figure{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.gal img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#eee}
-.gal figcaption{padding:12px 16px;font-size:.92rem;color:var(--body)}
-.gal figcaption b{color:var(--ink)}
-.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.97rem}
-.table td{padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}
-.table tr:last-child td{border-bottom:0}
-.table td:first-child{width:42%;font-weight:700;color:#123b78;background:var(--blue-bg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header.site,nav.top,.controls,.copy{display:none}.card{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#catalog">카탈로그로 바로 가기</a>
 
-<nav>
+<header class="site">
   <div class="wrap">
-    <a class="logo" href="#top">🇰🇷 Korea Archive 플러그인</a>
-    <div class="links">
-      <a href="#install">설치</a>
-      <a href="#examples">이렇게 써요</a>
-      <a href="#skills">전문 스킬</a>
-      <a href="#gallery">결과물</a>
-      <a href="#faq">자주 묻는 질문</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <span class="pill">Claude 플러그인 · 무료 · 한국어로 묻기만 하면 됩니다</span>
-    <h1>찾고, 읽고,<br><em>결과물까지</em> 만듭니다</h1>
-    <p class="sub">9개국 30곳의 문서고에서 한국 기록을 찾아 <b>원문·출처·이용 권리</b>를 정리하고,
-    원하면 <b>보고서·카드뉴스·논문 각주</b>까지 만들어 주는 Claude 플러그인입니다.</p>
-    <div class="buttons">
-      <a class="btn main" href="#install">설치하기</a>
-      <a class="btn sub" href="https://changgi.github.io/korea-archive-mcp/examples.html">예제 15선 보기</a>
-      <a class="btn sub" href="https://changgi.github.io/korea-archive-mcp/series.html">30곳 탐방 시리즈</a>
-    </div>
-    <div class="facts">
-      <span>🌏 문서고 <b>30곳</b></span>
-      <span>🧰 전문 스킬 <b>11종</b></span>
-      <span>🤝 6·25전쟁 아카이브센터 <b>협약</b></span>
-    </div>
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">📚</span>기록관리 AI 마켓플레이스</a>
+    <nav class="top" aria-label="주요 메뉴">
+      <a href="#catalog">카탈로그</a>
+      <a href="#how">설치 3단계</a>
+      <a href="guide.html">연동 가이드</a>
+      <a href="plugin-guide.html">플러그인 소개</a>
+      <a href="https://github.com/changgi/korea-archive-marketplace">GitHub</a>
+    </nav>
   </div>
 </header>
 
-<section class="tint" id="install">
-  <div class="wrap">
-    <div class="kicker">설치</div>
-    <h2>쓰는 환경에 맞게 고르세요</h2>
-    <p class="intro">두 방법 모두 같은 검색 도구 20종을 씁니다. 플러그인에는 컴퓨터에서 실행하는 <b>전문 스킬 11종</b>이 더 들어 있습니다.</p>
-    <div class="ways">
-      <div class="way plug">
-        <span class="tagline">추천 · 데스크톱</span>
-        <h3>🧩 플러그인으로 설치</h3>
-        <p class="who">Claude 데스크톱 앱이나 Claude Code를 쓰는 분</p>
-        <p>대화창에 아래 두 줄을 차례로 입력합니다.</p>
-        <pre>/plugin marketplace add changgi/korea-archive-marketplace
-/plugin install korea-archive@korea-archive-marketplace</pre>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Korea Archive Marketplace</div>
+      <h1>기록관리 AI를, <em>한 곳에서</em> 골라 붙입니다</h1>
+      <p class="lead">한국 기록을 찾고, 읽고, 결과물까지 만드는 도구를 모았습니다. Claude 플러그인 한 번 설치하거나, 커넥터 주소 하나를 붙이면 됩니다. 모든 설치 명령은 <b>원클릭으로 복사</b>됩니다.</p>
+      <div class="facts">
+        <span>정식 플러그인 <b>1</b></span>
+        <span>연동 원격 MCP <b>3</b></span>
+        <span>전문 스킬 <b>11종</b></span>
+        <span>검색 채널 <b>43</b></span>
+        <span>무료 · MIT</span>
       </div>
-      <div class="way">
-        <span class="tagline">웹 · 스마트폰</span>
-        <h3>🔗 커넥터로 연결</h3>
-        <p class="who">Claude 웹사이트나 스마트폰 앱을 쓰는 분</p>
-        <p>설정 → 커넥터 → 커스텀 커넥터 추가 → 아래 주소 붙여 넣기</p>
-        <pre id="url">https://korea-archive-mcp.vercel.app/api/mcp</pre>
-        <div class="copy"><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('url').textContent);this.textContent='복사됨 ✓'">주소 복사</button></div>
-      </div>
-    </div>
-    <p class="alt">설치 후 <b>"창기창기 도와줘"</b>라고 말하면 사용법을 안내해 줍니다.</p>
-  </div>
-</section>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">왜 필요한가요</div>
-    <h2>오늘의 단어로는<br>그 시대 기록을 찾을 수 없습니다</h2>
-    <div class="compare">
-      <div class="box">
-        <h3>① 기록은 그 시대의 말로 적혀 있습니다</h3>
-        <p>1910~45년 기록에서 서울은 "Seoul"이 아니었습니다.</p>
-        <div class="terms">
-          <span class="term no">Seoul</span><span class="term yes">Keijo</span>
-          <span class="term no">Busan</span><span class="term yes">Fusan</span>
-          <span class="term no">Korea</span><span class="term yes">Chosen · Corea</span>
+      <div class="controls">
+        <div class="searchbox">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <label class="skip" for="q">도구 검색</label>
+          <input id="q" type="search" placeholder="무엇을 하려고 하세요? 예: 고문서, 보존기간, 카드뉴스, 각주" autocomplete="off" spellcheck="false">
+          <button class="clear" id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
         </div>
-      </div>
-      <div class="box">
-        <h3>② 나라마다 언어와 검색법이 다릅니다</h3>
-        <p>같은 "장진호"도 문서고마다 다르게 적혀 있어, 이 플러그인이 알아서 바꿔 찾습니다.</p>
-        <div class="terms">
-          <span class="term yes">🇺🇸 Chosin Reservoir</span>
-          <span class="term yes">🇯🇵 長津湖</span>
-          <span class="term yes">🇰🇷 장진호</span>
+        <div class="chips" role="group" aria-label="카테고리 필터">
+          <button class="chip" data-cat="all" aria-pressed="true">전체 <span class="n" data-count="all"></span></button>
+          <button class="chip" data-cat="plugin" aria-pressed="false">Claude 플러그인 <span class="n" data-count="plugin"></span></button>
+          <button class="chip" data-cat="mcp" aria-pressed="false">원격 MCP <span class="n" data-count="mcp"></span></button>
+          <button class="chip" data-cat="res" aria-pressed="false">자료 · 예제 <span class="n" data-count="res"></span></button>
+        </div>
+        <div class="resultline">
+          <span id="result" aria-live="polite">전체 8개 항목</span>
+          <span>카드를 누르면 상세 페이지가 새 창에서 열립니다</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="tint" id="examples">
-  <div class="wrap">
-    <div class="kicker">이렇게 써요</div>
-    <h2>평소 말투로 부탁하면 됩니다</h2>
-    <p class="intro">아래는 모두 <b>실제로 돌려 본 결과</b>입니다.</p>
-    <table class="table">
-      <tr><td>🗣️ "장진호 전투 기록 찾아줘"</td><td><b>Chosin Reservoir</b>로 자동 변환해 미국 국립기록관리청에서만 <b>512건</b>을 찾고, 다른 문서고 결과와 합쳐 줍니다.</td></tr>
-      <tr><td>🗣️ "안중근 의거 당시 신문 기사 찾아줘"</td><td><b>대한매일신보 [3면 3단] (1909.11.9)</b>처럼 면·단까지 적힌 목록. 논문 각주에 바로 옮길 수 있습니다.</td></tr>
-      <tr><td>🗣️ "유관순 공훈록 보여줘"</td><td>공적조서·공훈록 전문·수형 기록·묘소·현충시설을 한 번에 가져옵니다.</td></tr>
-      <tr><td>🗣️ "이 미국 기록 사진 써도 돼?"</td><td>권리 <b>A등급</b>(이용 제한 없음) 확인과 촬영일·실물 소장 위치·원본 파일 주소.</td></tr>
-      <tr><td>🗣️ "인천상륙작전 영상, 같은 묶음 더 찾아줘"</td><td>기록 번호 앞뒤를 훑어 <b>D-DAY 연속 필름 5편</b>을 한 번에 찾습니다.</td></tr>
-      <tr><td>🗣️ "찾은 거 표로 정리해줘"</td><td>제목·날짜·소장 기관·소속 분류·원본 이미지 주소가 담긴 엑셀용 표(CSV).</td></tr>
-      <tr><td>🗣️ "장진호 기록, 같은 것끼리 묶어줘"</td><td>한국 기관 재수집본과 미국 원본을 <b>같은 기록으로 묶습니다</b>. 이 검색에서 9건 중 <b>5건</b>이 두 기관에서 확인됐습니다.</td></tr>
-      <tr><td>🗣️ "장진호 풀패키지로 만들어줘"</td><td>조사부터 <b>보고서·카드뉴스 8장·포스터·발표 자료</b>까지 이어서 만듭니다.</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <div class="kicker">전문 스킬 11종</div>
-    <h2>부탁에 맞는 전문 설명서를<br>Claude가 알아서 꺼내 씁니다</h2>
-    <p class="intro">스킬은 특정 작업을 잘 해내기 위한 <b>작업 설명서</b>입니다. 따로 고를 필요 없이, 해당하는 부탁을 하면 자동으로 쓰입니다.</p>
-
-    <div class="skillgroup"><h3>🔎 찾기</h3><div class="skills">
-      <div class="skill"><b>국내외 문서고 발굴</b><p>표기 변형·교차검증 전략을 자동으로 적용해 한국 기록을 찾습니다.</p><div class="say">"NARA에서 해방 직후 영상 찾아줘"</div></div>
-      <div class="skill"><b>조선 사료 발굴</b><p>한국사DB·규장각·승정원일기·실록처럼 일반 검색이 안 되는 사이트를 찾습니다.</p><div class="say">"비변사등록에서 조운 기사 찾아줘"</div></div>
-      <div class="skill"><b>규장각 원문 이미지</b><p>규장각 고문헌의 원문 이미지를 찾아 내려받고 인용 형식까지 정리합니다.</p><div class="say">"이 고문헌 도판 고해상으로 받아줘"</div></div>
-    </div></div>
-
-    <div class="skillgroup"><h3>📖 읽기</h3><div class="skills">
-      <div class="skill"><b>조선 제도 깊이 읽기</b><p>법전·등록·일기를 맞대어 읽고, 제도가 언제 어떻게 바뀌었는지 정리합니다.</p><div class="say">"이 제도가 언제부터 있었는지 확인해줘"</div></div>
-      <div class="skill"><b>영상·사진 장면 분석</b><p>필름을 장면별로 나눠 보고, 화면 속 글자(슬레이트·간판·현수막)를 읽어 촬영 날짜·장소를 밝힙니다.</p><div class="say">"이 필름 프레임별로 분석해줘"</div></div>
-      <div class="skill"><b>기록 해설 이미지</b><p>사진·문서 위에 번호 표시와 설명을 얹은 해설 카드를 만듭니다. 추측은 걸러냅니다.</p><div class="say">"이 사진에 뭐가 보이는지 표시해줘"</div></div>
-    </div></div>
-
-    <div class="skillgroup"><h3>✍️ 만들기</h3><div class="skills">
-      <div class="skill"><b>풀패키지</b><p>조사·검증·보고서·카드뉴스·포스터·발표 자료까지 한 문장으로 이어서 만듭니다.</p><div class="say">"○○ 풀패키지로 만들어줘"</div></div>
-      <div class="skill"><b>인스타그램 카드뉴스</b><p>실물 기록 이미지로 1080×1080 카드를 디자인하고 이미지 파일로 뽑아 캡션까지 씁니다.</p><div class="say">"이 기록으로 카드뉴스 만들어줘"</div></div>
-      <div class="skill"><b>논문 인용 (한국사DB)</b><p>실록·승정원일기 등 한국사DB 자료를 각주·참고문헌 형식으로 씁니다.</p><div class="say">"이 실록 기사 각주로 써줘"</div></div>
-      <div class="skill"><b>논문 인용 (국회도서관)</b><p>학위논문·단행본 등 국회도서관 자료를 APA·Chicago 등 형식으로 씁니다.</p><div class="say">"이 학위논문 APA로 써줘"</div></div>
-    </div></div>
-
-    <div class="skillgroup"><h3>🙋 안내</h3><div class="skills">
-      <div class="skill"><b>처음 사용자 안내</b><p>연결 방법·예시 문장·만들 수 있는 결과물을 친절하게 알려 줍니다.</p><div class="say">"창기창기 도와줘"</div></div>
-    </div></div>
-  </div>
-</section>
-
-<section class="tint" id="gallery">
-  <div class="wrap">
-    <div class="kicker">실제로 만든 결과물</div>
-    <h2>카드뉴스 — 8·15 광복 81주년 시리즈</h2>
-    <p class="intro">전부 <b>저작권이 만료된 실물 기록</b>으로 만들었습니다. AI로 그린 장면은 없습니다.</p>
-    <div class="gal">
-      <figure><img src="carousel/showcase_01_cover.png" alt="1945 개성, 미국 국립기록관리청 필름 장면을 쓴 표지" loading="lazy"><figcaption><b>표지</b> — 1945 개성, 미국 필름의 한 장면</figcaption></figure>
-      <figure><img src="carousel/showcase_02_pano.png" alt="필름 장면을 이어 붙인 파노라마" loading="lazy"><figcaption><b>파노라마</b> — 개성, 1945년 가을 필름 세 컷</figcaption></figure>
-      <figure><img src="carousel/showcase_03_map.png" alt="개성·경성·제주 세 도시의 1945년 촬영지 지도" loading="lazy"><figcaption><b>지도</b> — 세 도시(개성·경성·제주)의 1945년</figcaption></figure>
-      <figure><img src="carousel/showcase_04_stack.png" alt="서울을 찍은 필름 네 롤의 기록 목록" loading="lazy"><figcaption><b>기록 목록</b> — 아직 수장고에 있는 서울 필름 네 롤</figcaption></figure>
-      <figure><img src="carousel/showcase_05_person.png" alt="유관순 인물 카드" loading="lazy"><figcaption><b>인물</b> — 유관순</figcaption></figure>
-      <figure><img src="carousel/showcase_06_document.png" alt="관보 제1호 문서 판독" loading="lazy"><figcaption><b>문서 읽기</b> — 관보 제1호</figcaption></figure>
+  <section class="catalog" id="catalog">
+    <div class="wrap">
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty">
+        <b>해당하는 항목이 없습니다</b>
+        다른 낱말로 찾아보시거나 <button class="chip" type="button" id="reset" style="margin-top:12px">전체 보기</button>
+      </div>
     </div>
-    <p class="alt" style="margin-top:28px">더 보기: <a href="https://korea-archive-mcp.vercel.app/examples/hanriver.html">한강의 배 보고서</a> ·
-    <a href="https://korea-archive-mcp.vercel.app/examples/joseon-deck.html">강연 자료 403장</a> ·
-    <a href="https://korea-archive-mcp.vercel.app/ingitda.html">기록잇다 — 브라우저 즉석 검색</a></p>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">믿을 수 있게</div>
-    <h2>지켜 온 원칙</h2>
-    <ul class="trust">
-      <li><b>실제 기록만 씁니다.</b> AI가 그린 인물이나 장면은 쓰지 않습니다.</li>
-      <li><b>직접 확인한 정보만 씁니다.</b> 모든 주소와 수치는 각 기관 시스템을 실제로 조회한 결과입니다.</li>
-      <li><b>써도 되는지 표시합니다.</b> 기록마다 A~D 등급을 알려 주고, 최종 판단은 사람이 합니다.</li>
-      <li><b>원문이 바뀌면 알아챕니다.</b> 주요 기록 8건의 확인값을 <a href="https://korea-archive-mcp.vercel.app/fixity-ledger.json">공개 장부</a>에 올려 두고 매주 대조합니다.</li>
-      <li><b>출처를 밝힙니다.</b> 협약기관 6·25전쟁 아카이브센터 기록에는 출처를 반드시 함께 적습니다.</li>
-    </ul>
-  </div>
-</section>
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="kicker">3단계면 끝</div>
+      <h2>설치, 두 줄 아니면 주소 하나</h2>
+      <p class="sect">컴퓨터에서 카드뉴스·영상 판독까지 하려면 플러그인을, 웹·스마트폰에서 바로 쓰려면 커넥터를 고르세요. 둘은 같은 검색 도구를 씁니다.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>플러그인 마켓 등록</h3>
+          <p>Claude 대화창에 마켓 주소를 등록합니다.</p>
+          <div class="snippet">
+            <button class="copy" type="button" data-copy="/plugin marketplace add changgi/korea-archive-marketplace">복사</button>
+            <pre><code>/plugin marketplace add changgi/korea-archive-marketplace</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>플러그인 설치</h3>
+          <p>도구 20종과 전문 스킬 11종이 함께 설치됩니다.</p>
+          <div class="snippet">
+            <button class="copy" type="button" data-copy="/plugin install korea-archive@korea-archive-marketplace">복사</button>
+            <pre><code>/plugin install korea-archive@korea-archive-marketplace</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>말해 보기</h3>
+          <p>설치가 끝나면 평소 말투로 부탁하면 됩니다.</p>
+          <div class="snippet">
+            <button class="copy" type="button" data-copy="창기창기 도와줘">복사</button>
+            <pre><code>창기창기 도와줘</code></pre>
+          </div>
+        </div>
+      </div>
 
-<section class="tint" id="faq">
-  <div class="wrap">
-    <div class="kicker">자주 묻는 질문</div>
-    <h2>궁금한 점</h2>
-    <details><summary>플러그인과 커넥터는 뭐가 다른가요?</summary>
-      <div class="ans">둘 다 같은 검색 도구를 씁니다. 플러그인은 컴퓨터에 설치하는 방식이라 카드뉴스 이미지 렌더링·영상 분석처럼 <b>컴퓨터에서 실행하는 전문 스킬</b>까지 쓸 수 있습니다. 커넥터는 주소만 등록하면 되고, 웹·스마트폰에서 바로 씁니다.</div></details>
-    <details><summary>정말 무료인가요?</summary>
-      <div class="ans">네. 플러그인과 연결 주소는 무료입니다. Claude 이용 요금은 Claude 서비스 정책을 따릅니다.</div></details>
-    <details><summary>찾은 사진을 바로 책이나 SNS에 써도 되나요?</summary>
-      <div class="ans">도구가 알려 주는 권리 등급은 <b>1차 판정</b>입니다. A·B 등급이라도 게재 전에 소장 기관의 이용 조건을 사람이 최종 확인해 주세요. D 등급은 쓰지 않아야 합니다.</div></details>
-    <details><summary>영어나 일본어를 몰라도 되나요?</summary>
-      <div class="ans">네. 한국어로 물으면 각 문서고의 언어로 바꿔 찾습니다. 원문 제목은 출처를 정확히 남기기 위해 원래 언어 그대로 보여 드립니다.</div></details>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <h2>지금 바로 설치해 보세요</h2>
-    <p>두 줄이면 설치가 끝나고, "창기창기 도와줘"라고 말하면 시작입니다.</p>
-    <div class="buttons">
-      <a class="btn main" href="#install">설치하기</a>
-      <a class="btn sub" href="https://korea-archive-mcp.vercel.app/help.html">자세한 사용 안내</a>
-      <a class="btn sub" href="https://github.com/changgi/korea-archive-marketplace">GitHub</a>
+      <div class="combo">
+        <div class="box">
+          <h3>🧩 이럴 때 플러그인</h3>
+          <ul>
+            <li>카드뉴스 이미지를 내 컴퓨터에서 렌더링</li>
+            <li>영상 프레임을 장면별로 판독</li>
+            <li>보고서·각주·해설 이미지까지 한 번에</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>🔗 이럴 때 커넥터</h3>
+          <ul>
+            <li>Claude 웹·스마트폰에서 바로 검색</li>
+            <li>설치 없이 주소만 등록</li>
+            <li>여러 서비스를 함께 붙여 쓰기</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>🛠️ 셋을 같이 쓰면</h3>
+          <ul>
+            <li>43채널로 찾고 → 고문서로 읽고 → 법정 기준으로 판단</li>
+            <li>발굴 · 판독 · 처분 판단이 한 대화에서 이어짐</li>
+            <li>자세한 조합은 <a href="guide.html">연동 가이드</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">설치 명령은 Claude 데스크톱 앱과 Claude Code에서 같습니다. 회사·기관 PC에서 외부 주소가 막혀 있으면 <a href="guide.html#offline">오프라인 설치</a>를 보세요.</p>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<footer>
-  MIT License · 방법론: 송창기 (2026), 국가기록원<br>
-  협약: KOREAN WAR ARCHIVES 6·25전쟁 아카이브센터 ·
-  <a href="https://github.com/changgi/korea-archive-marketplace">플러그인</a> ·
-  <a href="https://changgi.github.io/korea-archive-mcp/">원격 서버 소개</a> ·
-  <a href="https://korea-archive-mcp.vercel.app/help-en.html">English</a>
+<footer class="site">
+  <div class="wrap row">
+    <span>MIT License · 방법론: 송창기 (2026), 국가기록원 · 협약: KOREAN WAR ARCHIVES 6·25전쟁 아카이브센터</span>
+    <span>
+      <a href="guide.html">연동 가이드</a> ·
+      <a href="plugin-guide.html">플러그인 소개</a> ·
+      <a href="https://changgi.github.io/korea-archive-mcp/">원격 서버</a> ·
+      <a href="https://github.com/changgi/korea-archive-marketplace">GitHub</a>
+    </span>
+  </div>
 </footer>
 
+<script>
+(function () {
+  "use strict";
+
+  var ITEMS = [
+    {
+      id: "korea-archive", cat: "plugin", tag: "Claude 플러그인", live: true,
+      name: "korea-archive", sub: "43개 문서고 한국 기록 발굴",
+      desc: "한국어 한 문장으로 국내외 문서고를 동시에 검색하고, 원문·출처·이용 권리를 정리한 뒤 보고서·카드뉴스·논문 각주까지 만듭니다. 도구 20종과 전문 스킬 11종이 함께 설치됩니다.",
+      metrics: ["도구 20종", "스킬 11종", "43채널", "v1.13.0"],
+      snippetLabel: "Claude에 설치 (두 줄)",
+      snippet: "/plugin marketplace add changgi/korea-archive-marketplace\n/plugin install korea-archive@korea-archive-marketplace",
+      links: [["저장소", "https://github.com/changgi/korea-archive-marketplace"], ["플러그인 소개", "plugin-guide.html"], ["사용 안내", "https://korea-archive-mcp.vercel.app/help.html"]],
+      req: "요구 환경 — Claude 데스크톱 또는 Claude Code · 서버 실행용 Python 3.10+ · API 키는 모두 선택(없어도 대부분 작동)",
+      keys: "korea archive plugin claude 마켓 설치 문서고 검색 43 카드뉴스 각주 권리"
+    },
+    {
+      id: "korea-archive-mcp", cat: "mcp", tag: "원격 MCP", live: true,
+      name: "korea-archive-mcp", sub: "43채널 통합검색 · 커넥터",
+      desc: "설치 없이 커넥터 주소 하나로 쓰는 원격 MCP 서버입니다. 국내 20 · 국외 21 · 자체 2, 모두 43개 채널을 한 번에 조회하고 채널별 상태까지 알려 줍니다.",
+      metrics: ["43채널", "도구 20종", "프롬프트 6종", "Node"],
+      snippetLabel: "커넥터 주소",
+      snippet: "https://korea.archives.ai.kr/api/mcp",
+      links: [["실시간 상태판", "https://korea-archive-mcp.vercel.app/channels"], ["저장소", "https://github.com/changgi/korea-archive-mcp"], ["예제 15선", "https://changgi.github.io/korea-archive-mcp/examples.html"]],
+      req: "설정 → 커넥터 → 커스텀 커넥터 추가에 주소를 붙여 넣으면 끝 · 인증 없이 공개",
+      keys: "korea archive mcp connector 커넥터 43 채널 통합검색 상태판 무설치"
+    },
+    {
+      id: "archive-tools", cat: "mcp", tag: "원격 MCP", live: true,
+      name: "archive-tools", sub: "고문서 한 장 · 빈칸 추정",
+      desc: "고문서 200편을 원격 MCP로 읽고, 훼손으로 비어 있는 글자(□)를 문맥·관용구·잔획 근거와 함께 추정합니다. 원문은 덮지 않고 가설 레이어로만 표시합니다.",
+      metrics: ["도구 13종", "고문서 726건", "빈칸 후보 373"],
+      snippetLabel: "Claude Code에 연결",
+      snippet: "claude mcp add --transport http archive-tools https://archive-tools.archives.ai.kr/api/mcp",
+      links: [["1분 체험실", "https://archive-tools-web.archives.ai.kr/"], ["3D 전시관", "https://archive-tools-web.archives.ai.kr/presentation/gallery-3d.html"], ["저장소", "https://github.com/changgi/archive-tools"]],
+      req: "Streamable HTTP를 받는 클라이언트면 모두 연결 · Claude 데스크톱은 npx -y mcp-remote 사용",
+      keys: "고문서 한자 lacuna 빈칸 추정 curation 판독 3d 전시관 archive tools"
+    },
+    {
+      id: "archive-bm-tools", cat: "mcp", tag: "원격 MCP", live: true,
+      name: "archive-bm-tools", sub: "기록물관리기준표 · 보존기간",
+      desc: "법정 보존기간·위임 추적·연혁을 28개 법령에서 조회합니다. 기관 기준표가 법정 최소보다 짧은지 대조하고, 2027년 이관 연도를 계산합니다.",
+      metrics: ["시험 176/176", "보존기간 10,084", "스킬 45종"],
+      snippetLabel: "Claude Code에 연결",
+      snippet: "claude mcp add --transport http archive-bm-tools https://archive-bm-tools-mcp.vercel.app/api/mcp",
+      links: [["1클릭 체험", "https://archive-bm-tools-web.archives.ai.kr/promo/#demo"], ["발표 자료", "https://archive-bm-tools-web.archives.ai.kr/contest/"], ["저장소", "https://github.com/changgi/archive-bm-tools"]],
+      req: "읽기 전용 · 외부 API 호출 없음 · 같은 입력에 같은 응답",
+      keys: "보존기간 기록물관리기준표 법령 이관 평가 폐기 처분 bm tools mcp"
+    },
+    {
+      id: "examples", cat: "res", tag: "자료", live: false,
+      name: "예제 15선 · 30곳 탐방", sub: "실제로 돌려 본 결과",
+      desc: "「장진호 전투 기록 찾아줘」처럼 평소 말투로 부탁했을 때 실제로 나온 결과 15가지와, 문서고 30곳을 차례로 둘러본 기록입니다.",
+      metrics: ["예제 15선", "탐방 30곳"],
+      snippetLabel: "예시 질문",
+      snippet: "장진호 전투 기록 찾아줘",
+      links: [["예제 15선", "https://changgi.github.io/korea-archive-mcp/examples.html"], ["30곳 탐방", "https://changgi.github.io/korea-archive-mcp/series.html"]],
+      req: "플러그인·커넥터를 설치한 뒤 그대로 따라 해 볼 수 있습니다",
+      keys: "예제 예시 탐방 결과 사례 장진호 안중근 유관순"
+    },
+    {
+      id: "carousel", cat: "res", tag: "자료", live: false,
+      name: "카드뉴스 실물 6장", sub: "8·15 광복 81주년 시리즈",
+      desc: "저작권이 만료된 실물 기록만으로 만든 카드뉴스입니다. 1945년 개성 필름, 세 도시 지도, 관보 제1호 판독까지 실제 산출물을 그대로 볼 수 있습니다.",
+      metrics: ["카드뉴스 6장", "소개 카드 18장"],
+      snippetLabel: "만들어 달라고 말하기",
+      snippet: "이 기록으로 카드뉴스 만들어줘",
+      links: [["플러그인 소개에서 보기", "plugin-guide.html#gallery"], ["한강의 배 보고서", "https://korea-archive-mcp.vercel.app/examples/hanriver.html"]],
+      req: "이미지 렌더링은 플러그인(컴퓨터 실행)에서, 커넥터는 링크·설명만 제공",
+      keys: "카드뉴스 인스타 캐러셀 이미지 광복 개성 관보 산출물"
+    },
+    {
+      id: "help", cat: "res", tag: "자료", live: true,
+      name: "사용 안내 · 용어 풀이", sub: "처음 쓰는 사람을 위한 안내",
+      desc: "플러그인과 커넥터의 차이, 권리 등급 A~D 읽는 법, 0건이 나왔을 때 방법을 바꾸는 요령까지 한 페이지에 정리했습니다.",
+      metrics: ["한국어", "English"],
+      snippetLabel: "매직 키워드",
+      snippet: "창기창기 도와줘",
+      links: [["사용 안내", "https://korea-archive-mcp.vercel.app/help.html"], ["English", "https://korea-archive-mcp.vercel.app/help-en.html"]],
+      req: "설치 후 대화창에 그대로 입력하면 사용법을 안내합니다",
+      keys: "도움말 안내 사용법 faq 용어 권리 등급 english"
+    },
+    {
+      id: "catalog-source", cat: "res", tag: "자료", live: false,
+      name: "마켓플레이스 소스", sub: "직접 고치고 배포하기",
+      desc: "마켓 정의(.claude-plugin/marketplace.json)와 플러그인·서버·스킬 소스가 한 저장소에 있습니다. 기관용으로 갈래를 만들어 배포할 수 있습니다.",
+      metrics: ["MIT", "GitHub Pages"],
+      snippetLabel: "저장소 클론",
+      snippet: "git clone https://github.com/changgi/korea-archive-marketplace.git",
+      links: [["저장소", "https://github.com/changgi/korea-archive-marketplace"], ["변경 이력", "https://github.com/changgi/korea-archive-marketplace/blob/main/CHANGELOG.md"]],
+      req: "요구 환경 — git · Python 3.10+ (서버) · Node 18+ (검사 스크립트)",
+      keys: "소스 코드 저장소 클론 mit 배포 기관 확장 개발자"
+    }
+  ];
+
+  var grid = document.getElementById("grid");
+  var empty = document.getElementById("empty");
+  var resultEl = document.getElementById("result");
+  var input = document.getElementById("q");
+  var clearBtn = document.getElementById("qclear");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-cat]"));
+  var counts = { all: ITEMS.length, plugin: 0, mcp: 0, res: 0 };
+  ITEMS.forEach(function (it) { counts[it.cat] += 1; });
+  Object.keys(counts).forEach(function (k) {
+    var el = document.querySelector('[data-count="' + k + '"]');
+    if (el) { el.textContent = counts[k]; }
+  });
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function cardHTML(it) {
+    var links = it.links.map(function (l) {
+      var external = /^https?:/.test(l[1]);
+      return '<a href="' + esc(l[1]) + '"' + (external ? ' target="_blank" rel="noopener"' : "") + '>' + esc(l[0]) + (external ? ' ↗' : "") + "</a>";
+    }).join("");
+    var metrics = it.metrics.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
+    var tagCls = it.cat === "mcp" ? " tag mcp" : it.cat === "res" ? " tag res" : " tag";
+    var liveHTML = it.live
+      ? '<span class="live"><i aria-hidden="true"></i>LIVE</span>'
+      : '<span class="live" style="color:#8a5a14;font-weight:700">자료</span>';
+    return '' +
+      '<article class="card" id="' + esc(it.id) + '" data-cat="' + esc(it.cat) + '" data-keys="' + esc((it.name + " " + it.sub + " " + it.desc + " " + it.metrics.join(" ") + " " + it.keys).toLowerCase()) + '">' +
+        '<div class="head"><span class="' + tagCls.trim() + '">' + esc(it.tag) + "</span>" + liveHTML + "</div>" +
+        "<h3>" + esc(it.name) + '<span class="sub">' + esc(it.sub) + "</span></h3>" +
+        '<p class="desc">' + esc(it.desc) + "</p>" +
+        '<div class="metrics">' + metrics + "</div>" +
+        '<div class="snippet"><span class="lbl">' + esc(it.snippetLabel) + "</span>" +
+          '<button class="copy" type="button" data-copy="' + esc(it.snippet) + '" aria-label="' + esc(it.name) + ' 설치 명령 복사">복사</button>' +
+          "<pre><code>" + esc(it.snippet) + "</code></pre></div>" +
+        '<div class="links">' + links + "</div>" +
+        '<p class="req">' + esc(it.req) + "</p>" +
+      "</article>";
+  }
+
+  grid.innerHTML = ITEMS.map(cardHTML).join("");
+
+  var state = { cat: "all", q: "" };
+
+  function apply() {
+    var q = state.q.trim().toLowerCase();
+    var words = q ? q.split(/\s+/) : [];
+    var shown = 0;
+    Array.prototype.forEach.call(grid.children, function (card) {
+      var okCat = state.cat === "all" || card.getAttribute("data-cat") === state.cat;
+      var keys = card.getAttribute("data-keys") || "";
+      var okQ = words.every(function (w) { return keys.indexOf(w) !== -1; });
+      var show = okCat && okQ;
+      card.hidden = !show;
+      if (show) { shown += 1; }
+    });
+    empty.classList.toggle("show", shown === 0);
+    resultEl.textContent = q || state.cat !== "all"
+      ? shown + "개 항목" + (q ? ' · "' + state.q.trim() + '"' : "")
+      : "전체 " + ITEMS.length + "개 항목";
+    clearBtn.hidden = q.length === 0;
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      state.cat = chip.getAttribute("data-cat");
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      apply();
+    });
+  });
+
+  input.addEventListener("input", function () { state.q = input.value; apply(); });
+  document.getElementById("qclear").addEventListener("click", function () {
+    state.q = ""; input.value = ""; apply(); input.focus();
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    state = { cat: "all", q: "" }; input.value = "";
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-cat") === "all")); });
+    apply();
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function markDone(btn) {
+    if (btn.dataset.timer) { window.clearTimeout(Number(btn.dataset.timer)); }
+    var prev = btn.dataset.label || btn.textContent;
+    btn.dataset.label = prev;
+    btn.textContent = "복사됨 ✓";
+    btn.classList.add("done");
+    btn.dataset.timer = String(window.setTimeout(function () {
+      btn.textContent = prev;
+      btn.classList.remove("done");
+      delete btn.dataset.timer;
+    }, 1600));
+  }
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest(".copy") : null;
+    if (!btn) { return; }
+    var text = btn.getAttribute("data-copy") || "";
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        markDone(btn);
+      }, function () {
+        if (fallbackCopy(text)) { markDone(btn); }
+      });
+    } else if (fallbackCopy(text)) {
+      markDone(btn);
+    }
+  });
+
+  apply();
+})();
+</script>
 </body>
 </html>

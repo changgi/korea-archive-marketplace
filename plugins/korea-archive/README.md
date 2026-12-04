@@ -1,6 +1,9 @@
-# korea-archive (Claude plugin) — v1.12
+# korea-archive (Claude plugin) — v1.13
 
-해외 5곳 + 국내 10곳, 총 **20개 도구**(PlayMCP 개발가이드 준수: 서버당 ≤20)로 한국 관련 기록(1860–1960)을 발굴하는 클로드 플러그인.
+전 세계 **43개 문서고·채널**(8개국 + EU 집계 + 국제기구 3)에서 한국 관련 기록(1860~현대)을 발굴하는 클로드 플러그인. **도구 20종**(PlayMCP 개발가이드 준수: 서버당 ≤20) + 전문 스킬 11종.
+
+설치: `/plugin marketplace add changgi/korea-archive-marketplace` → `/plugin install korea-archive@korea-archive-marketplace`
+카탈로그·설치 명령 복사: https://changgi.github.io/korea-archive-marketplace/ · 설치·연동 가이드: https://changgi.github.io/korea-archive-marketplace/guide.html
 
 ## 도구
 

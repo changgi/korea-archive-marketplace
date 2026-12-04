@@ -4,11 +4,11 @@
 
 **전 세계 문서고에 흩어진 한국 기록을 찾고, 읽고, 결과물까지 만들어 주는 Claude 플러그인**
 
-[![43개 문서고](https://img.shields.io/badge/문서고-43곳_·_10개국-1f6feb?style=for-the-badge)](#-어디서-찾아-주나요)
+[![43개 문서고](https://img.shields.io/badge/문서고-43곳_·_8개국_+_EU·국제기구-1f6feb?style=for-the-badge)](#-어디서-찾아-주나요)
 [![스킬 11종](https://img.shields.io/badge/전문_스킬-11종-8250df?style=for-the-badge)](#-플러그인에-들어-있는-전문-스킬-11종)
 [![무료](https://img.shields.io/badge/이용-무료-d4a72c?style=for-the-badge)](#-설치하기)
 
-[**소개 페이지**](https://changgi.github.io/korea-archive-marketplace/) · [**예제 15선**](https://changgi.github.io/korea-archive-mcp/examples.html) · [**30곳 탐방 시리즈**](https://changgi.github.io/korea-archive-mcp/series.html) · [**사용 안내**](https://korea-archive-mcp.vercel.app/help.html) · [English](#english) · [원격 서버 버전](https://github.com/changgi/korea-archive-mcp) · [변경 이력](CHANGELOG.md)
+[**마켓플레이스 카탈로그**](https://changgi.github.io/korea-archive-marketplace/) · [**설치·연동 가이드**](https://changgi.github.io/korea-archive-marketplace/guide.html) · [**예제 15선**](https://changgi.github.io/korea-archive-mcp/examples.html) · [**30곳 탐방 시리즈**](https://changgi.github.io/korea-archive-mcp/series.html) · [**사용 안내**](https://korea-archive-mcp.vercel.app/help.html) · [English](#english) · [원격 서버 버전](https://github.com/changgi/korea-archive-mcp) · [변경 이력](CHANGELOG.md)
 
 </div>
 
@@ -16,15 +16,16 @@
 
 ## 💡 한 줄 요약
 
-> 미국·영국·프랑스·일본·호주·뉴질랜드·네덜란드·UN과 국내 기관의 문서고 **35곳**을 한 번에 검색하고,
+> 미국·영국·프랑스·네덜란드·일본·호주·뉴질랜드·한국과 EU 집계·국제기구까지 **43개 문서고·채널**을 한 번에 검색하고,
 > 찾은 기록의 **원문·출처·이용 권리**를 정리한 뒤, 원하면 **보고서·카드뉴스·논문 각주**까지 만들어 주는 Claude 플러그인입니다.
 
-**두 가지 방법으로 쓸 수 있습니다.**
+**세 가지 방법으로 쓸 수 있습니다.**
 
 | | 이런 분께 | 받는 것 |
 |---|---|---|
 | 🧩 **플러그인** (이 저장소) | Claude 데스크톱·Claude Code를 쓰는 분 | 검색 도구 20종 **+ 전문 스킬 11종**(카드뉴스 렌더링·영상 판독 등 컴퓨터에서 실행하는 작업 포함) |
 | 🔗 **커넥터** | Claude 웹·스마트폰 앱을 쓰는 분 | 검색 도구 20종 (주소 하나만 등록, 설치 없음) |
+| 🛠️ **함께 쓰는 원격 MCP 3종** | 발굴한 기록을 판독·처분 판단까지 이어 가려는 분 | [korea-archive-mcp](#-함께-쓰는-원격-mcp-3종) · [archive-tools](#-함께-쓰는-원격-mcp-3종) · [archive-bm-tools](#-함께-쓰는-원격-mcp-3종) |
 
 ---
 
@@ -48,6 +49,48 @@ https://korea-archive-mcp.vercel.app/api/mcp
 ```
 
 설치 후 **"창기창기 도와줘"** 라고 말하면 사용법을 안내해 줍니다.
+
+### 🛠️ 함께 쓰는 원격 MCP 3종
+
+플러그인(또는 커넥터)에 아래 서버를 더하면 **발굴 → 판독 → 처분 판단**이 한 대화에서 이어집니다. 모두 인증 없이 공개되어 있고, Streamable HTTP를 받는 클라이언트면 무엇이든 연결됩니다.
+
+| 서버 | 주소 | 무엇을 하나 |
+|---|---|---|
+| **korea-archive-mcp** | `https://korea.archives.ai.kr/api/mcp` | 43채널 통합검색 · 원문 판독 · 권리 판정 (`korea-archive-mcp.vercel.app/api/mcp`도 같은 서버) |
+| **archive-tools** | `https://archive-tools.archives.ai.kr/api/mcp` | 고문서 200편 · 훼손 빈칸(□) 추정 · 인물·연표·인용 · 도구 13종 |
+| **archive-bm-tools** | `https://archive-bm-tools-mcp.vercel.app/api/mcp` | 법정 보존기간 10,084 · 위임 추적 · 기준표 대조 · 이관 계산 (읽기 전용) |
+
+```bash
+# Claude Code — 한 줄씩
+claude mcp add --transport http korea-archive-mcp https://korea.archives.ai.kr/api/mcp
+claude mcp add --transport http archive-tools https://archive-tools.archives.ai.kr/api/mcp
+claude mcp add --transport http archive-bm-tools https://archive-bm-tools-mcp.vercel.app/api/mcp
+```
+
+Claude 데스크톱은 설정 파일(`claude_desktop_config.json`)에 넣습니다.
+
+```json
+{
+  "mcpServers": {
+    "korea-archive-mcp": { "command": "npx", "args": ["-y", "mcp-remote", "https://korea.archives.ai.kr/api/mcp"] },
+    "archive-tools": { "command": "npx", "args": ["-y", "mcp-remote", "https://archive-tools.archives.ai.kr/api/mcp"] },
+    "archive-bm-tools": { "command": "npx", "args": ["-y", "mcp-remote", "https://archive-bm-tools-mcp.vercel.app/api/mcp"] }
+  }
+}
+```
+
+카탈로그에서 설치 명령을 **원클릭으로 복사**하고, 자세한 절차·요구 환경·문제 해결은 [설치·연동 가이드](https://changgi.github.io/korea-archive-marketplace/guide.html)에 있습니다.
+
+### ⚙️ 요구 환경
+
+| 쓰는 방법 | 필요한 것 | 없어도 되는 것 |
+|---|---|---|
+| 플러그인 | Claude 데스크톱 앱 또는 Claude Code · Python 3.10+ | API 키 4종(선택) |
+| 웹·스마트폰 커넥터 | Claude 계정 · 인터넷 | 설치·Python·Node 전부 |
+| 데스크톱 + 원격 MCP | Node 18+ (`npx -y mcp-remote`) | Python |
+
+서버 패키지: `pip install -r plugins/korea-archive/servers/requirements.txt`
+기관망처럼 외부 주소가 막힌 곳은 [오프라인 설치 안내](https://changgi.github.io/korea-archive-marketplace/guide.html#offline)를 따릅니다.
 
 ---
 
@@ -205,9 +248,9 @@ https://korea-archive-mcp.vercel.app/api/mcp
 
 ## English
 
-**Korea Archive** is a Claude plugin that searches **30 archives in 9 countries** (US NARA, UK TNA, Gallica, Europeana, JACAR, NDL, AWM, Archives NZ, UN, Wikimedia Commons and 16+ Korean institutions) with a single Korean or English question.
+**Korea Archive** is a Claude plugin that searches **43 archives** — the US NARA, UK TNA, Gallica, Europeana, JACAR, NDL, AWM, Archives NZ, UN, Wikimedia Commons and 20+ Korean institutions, plus the EU aggregator and three international bodies — with a single Korean or English question.
 
-**Why:** records about Korea were indexed in the vocabulary of their era. Seoul was *Keijo*, Busan *Fusan*, Korea *Chosen* or *Corea*. Search with today's words and most of it stays hidden. The plugin translates each question into each archive's language and period spellings, then searches all 30 sources at once.
+**Why:** records about Korea were indexed in the vocabulary of their era. Seoul was *Keijo*, Busan *Fusan*, Korea *Chosen* or *Corea*. Search with today's words and most of it stays hidden. The plugin translates each question into each archive's language and period spellings, then searches all 43 sources at once.
 
 **What you get:**
 - Merged results, with records found in two or more archives marked as **cross-checked**
@@ -221,7 +264,9 @@ https://korea-archive-mcp.vercel.app/api/mcp
 /plugin marketplace add changgi/korea-archive-marketplace
 /plugin install korea-archive@korea-archive-marketplace
 ```
-Web and mobile: add the custom connector `https://korea-archive-mcp.vercel.app/api/mcp`. Full guide: [help-en.html](https://korea-archive-mcp.vercel.app/help-en.html)
+Web and mobile: add the custom connector `https://korea.archives.ai.kr/api/mcp`. Full guide: [help-en.html](https://korea-archive-mcp.vercel.app/help-en.html)
+
+**Companion MCP servers** (same server, one address each): `https://korea.archives.ai.kr/api/mcp` · `https://archive-tools.archives.ai.kr/api/mcp` (old documents, 13 tools) · `https://archive-bm-tools-mcp.vercel.app/api/mcp` (retention schedules, read-only). Catalog with one-click copy: [catalog](https://changgi.github.io/korea-archive-marketplace/) · [install guide](https://changgi.github.io/korea-archive-marketplace/guide.html)
 
 ---
 

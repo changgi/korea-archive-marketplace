@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설치 · 연동 가이드 — 기록관리 AI 마켓플레이스</title>
+<meta name="description" content="korea-archive 플러그인과 korea-archive-mcp·archive-tools·archive-bm-tools 원격 MCP를 Claude 데스크톱·Claude Code·웹 커넥터에 붙이는 방법, 요구 환경, 오프라인 설치, 문제 해결.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#fbfaf7; --card:#fff; --ink:#1a1d22; --body:#3b4049; --muted:#6b7280;
+  --line:#e7e2d8; --line-soft:#f0ece4; --accent:#1f4e79; --accent-2:#8a5a14;
+  --blue-bg:#eaf0f7; --accent-bg:#f3eee2; --green:#1f7a45; --green-bg:#e6f4ea;
+  --serif:'Noto Serif KR','AppleMyungjo','Nanum Myeongjo',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --mono:'SFMono-Regular','D2Coding',Consolas,'Liberation Mono',monospace;
+  --shadow:0 1px 2px rgba(26,29,34,.04),0 8px 24px rgba(26,29,34,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;z-index:100}
+header.site{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px;max-width:1120px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:1rem;white-space:nowrap;text-decoration:none}
+.brand .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:15px}
+nav.top{display:flex;align-items:center;gap:20px;font-size:.93rem;overflow-x:auto;scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{color:var(--body);white-space:nowrap;text-decoration:none}
+nav.top a:hover{color:var(--accent-2)}
+
+.hero{padding:56px 0 30px;border-bottom:1px solid var(--line-soft)}
+.kicker{color:var(--accent-2);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:var(--serif);color:var(--ink);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.3;font-weight:900;margin:12px 0 12px;letter-spacing:-.02em}
+.hero p{max-width:700px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{font-size:.85rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--body)}
+.toc a:hover{border-color:#cfc7b7;color:var(--ink)}
+
+section{padding:44px 0;border-bottom:1px solid var(--line-soft)}
+h2{font-family:var(--serif);color:var(--ink);font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:6px;letter-spacing:-.01em}
+h2 .n{color:var(--accent-2);font-family:var(--sans);font-size:.8em;margin-right:8px;font-weight:800}
+p.sect{max-width:740px;margin-bottom:16px}
+h3{color:var(--ink);font-size:1.02rem;font-weight:800;margin:22px 0 8px}
+ul,ol{margin:0 0 14px 20px}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{background:#f7f5f0;color:var(--ink);font-size:.82rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+code{font-family:var(--mono);font-size:.86em;background:#f4f1ea;padding:2px 6px;border-radius:5px;color:#242a31}
+.snippet{position:relative;background:#f6f4ef;border:1px solid var(--line);border-radius:10px;padding:12px 58px 12px 13px;margin:10px 0}
+.snippet pre{margin:0;overflow-x:auto;font-family:var(--mono);font-size:.82rem;line-height:1.65;color:#242a31;white-space:pre}
+.snippet .lbl{display:block;font-family:var(--sans);font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#fff;color:var(--accent);font-family:inherit;font-size:.74rem;font-weight:800;padding:6px 9px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.copy:hover{background:var(--blue-bg)}
+.copy.done{background:var(--green-bg);border-color:#bfe3cb;color:var(--green)}
+.callout{background:var(--blue-bg);border:1px solid #d3e0ee;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0}
+.callout.warn{background:#fdf4e7;border-color:#f0dcbd}
+.callout b{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.box h3{margin-top:0}
+.box ul{margin-bottom:0}
+footer.site{padding:28px 0 42px;font-size:.86rem;color:var(--muted)}
+footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+@media (max-width:720px){
+  body{font-size:16px}.wrap{padding:0 18px}header.site .wrap{height:58px}
+  nav.top{gap:16px;font-size:.88rem}.hero{padding:36px 0 24px}
+  section{padding:34px 0}.snippet pre{font-size:.76rem}
+  table{font-size:.84rem}th,td{padding:8px 10px}
+}
+@media print{header.site,nav.top,.toc,.copy{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">본문으로 바로 가기</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">📚</span>기록관리 AI 마켓플레이스</a>
+    <nav class="top" aria-label="주요 메뉴">
+      <a href="index.html">카탈로그</a>
+      <a href="guide.html">연동 가이드</a>
+      <a href="plugin-guide.html">플러그인 소개</a>
+      <a href="https://github.com/changgi/korea-archive-marketplace">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="kicker">Install &amp; Integrate</div>
+      <h1>설치 · 연동 가이드</h1>
+      <p class="sect">플러그인 하나로 시작할 수도 있고, 원격 MCP 세 개를 함께 붙여 <b>발굴 → 판독 → 처분 판단</b>을 한 대화에서 이어 갈 수도 있습니다. 아래 명령은 모두 그대로 복사해 쓸 수 있습니다.</p>
+      <div class="toc">
+        <a href="#start">가장 빠른 시작</a>
+        <a href="#plugin">플러그인</a>
+        <a href="#mcp">원격 MCP 3종</a>
+        <a href="#combo">함께 쓰기</a>
+        <a href="#req">요구 환경</a>
+        <a href="#offline">오프라인·기관망</a>
+        <a href="#trouble">문제 해결</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="start">
+    <div class="wrap">
+      <h2><span class="n">01</span>가장 빠른 시작</h2>
+      <p class="sect">Claude 데스크톱·Claude Code를 쓴다면 두 줄, 웹·스마트폰만 쓴다면 주소 하나입니다.</p>
+      <div class="two">
+        <div class="box">
+          <h3>🧩 컴퓨터에서 (플러그인)</h3>
+          <div class="snippet">
+            <button class="copy" type="button" data-copy="/plugin marketplace add changgi/korea-archive-marketplace">복사</button>
+            <pre><code>/plugin marketplace add changgi/korea-archive-marketplace</code></pre>
+          </div>
+          <div class="snippet">
+            <button class="copy" type="button" data-copy="/plugin install korea-archive@korea-archive-marketplace">복사</button>
+            <pre><code>/plugin install korea-archive@korea-archive-marketplace</code></pre>
+          </div>
+          <p style="font-size:.9rem;margin:0">도구 20종 + 전문 스킬 11종이 함께 설치됩니다.</p>
+        </div>
+        <div class="box">
+          <h3>🔗 웹·스마트폰에서 (커넥터)</h3>
+          <div class="snippet">
+            <button class="copy" type="button" data-copy="https://korea.archives.ai.kr/api/mcp">복사</button>
+            <pre><code>https://korea.archives.ai.kr/api/mcp</code></pre>
+          </div>
+          <p style="font-size:.9rem;margin:0">Claude 설정 → <b>커넥터</b> → <b>커스텀 커넥터 추가</b>에 붙여 넣습니다.</p>
+        </div>
+      </div>
+      <p style="margin-top:8px">설치 뒤 대화창에 <code>창기창기 도와줘</code>라고 입력하면 사용법을 안내합니다.</p>
+    </div>
+  </section>
+
+  <section id="plugin">
+    <div class="wrap">
+      <h2><span class="n">02</span>Claude 플러그인 — korea-archive</h2>
+      <p class="sect">마켓 등록과 설치가 끝나면 별도 설정 없이 바로 씁니다. 검색 도구 20종과 스킬 11종이 들어 있고, 카드뉴스 렌더링·영상 판독처럼 <b>컴퓨터에서 실행하는 작업</b>은 플러그인에서만 됩니다.</p>
+      <table>
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>마켓 이름</td><td><code>korea-archive-marketplace</code></td></tr>
+          <tr><td>플러그인 이름</td><td><code>korea-archive</code> (v1.13.0)</td></tr>
+          <tr><td>들어 있는 것</td><td>MCP 도구 20종 · 전문 스킬 11종 · 발굴 보고서·카드뉴스 생성</td></tr>
+          <tr><td>설치 위치</td><td>Claude 데스크톱 앱 · Claude Code (명령은 동일)</td></tr>
+          <tr><td>업데이트</td><td><code>/plugin marketplace update korea-archive-marketplace</code></td></tr>
+        </tbody>
+      </table>
+      <h3>설치 확인</h3>
+      <p>대화창에 <code>창기창기 도와줘</code>라고 입력했을 때 사용 안내가 나오면 정상입니다. 스킬 목록은 <code>/plugin</code>에서 볼 수 있습니다.</p>
+      <h3>선택 환경변수</h3>
+      <p>모두 없어도 대부분 작동합니다. 기관 API를 쓰면 결과가 더 정확해집니다.</p>
+      <ul>
+        <li><code>NARA_API_KEY</code> — 미국 국립기록관리청</li>
+        <li><code>EUROPEANA_API_KEY</code> — 유로피아나</li>
+        <li><code>ARCHIVES_API_KEY</code> — 국가기록원 (data.go.kr 15000153)</li>
+        <li><code>NLK_API_KEY</code> — 국립중앙도서관</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="mcp">
+    <div class="wrap">
+      <h2><span class="n">03</span>원격 MCP 3종 붙이기</h2>
+      <p class="sect">세 서버 모두 인증 없이 공개되어 있고, Streamable HTTP를 받는 클라이언트면 무엇이든 연결됩니다. 아래는 가장 흔한 세 가지 방법입니다.</p>
+
+      <h3>① Claude Code — 한 줄</h3>
+      <div class="snippet">
+        <button class="copy" type="button" data-copy="claude mcp add --transport http korea-archive-mcp https://korea.archives.ai.kr/api/mcp">복사</button>
+        <pre><code>claude mcp add --transport http korea-archive-mcp https://korea.archives.ai.kr/api/mcp</code></pre>
+      </div>
+      <div class="snippet">
+        <button class="copy" type="button" data-copy="claude mcp add --transport http archive-tools https://archive-tools.archives.ai.kr/api/mcp">복사</button>
+        <pre><code>claude mcp add --transport http archive-tools https://archive-tools.archives.ai.kr/api/mcp</code></pre>
+      </div>
+      <div class="snippet">
+        <button class="copy" type="button" data-copy="claude mcp add --transport http archive-bm-tools https://archive-bm-tools-mcp.vercel.app/api/mcp">복사</button>
+        <pre><code>claude mcp add --transport http archive-bm-tools https://archive-bm-tools-mcp.vercel.app/api/mcp</code></pre>
+      </div>
+
+      <h3>② Claude 데스크톱 — 설정 파일</h3>
+      <p><code>claude_desktop_config.json</code>의 <code>mcpServers</code>에 세 줄을 넣습니다. <code>npx</code>가 필요하므로 Node 18+를 먼저 설치하세요.</p>
+      <div class="snippet">
+        <button class="copy" type="button" data-copy='{
+  "mcpServers": {
+    "korea-archive-mcp": { "command": "npx", "args": ["-y", "mcp-remote", "https://korea.archives.ai.kr/api/mcp"] },
+    "archive-tools": { "command": "npx", "args": ["-y", "mcp-remote", "https://archive-tools.archives.ai.kr/api/mcp"] },
+    "archive-bm-tools": { "command": "npx", "args": ["-y", "mcp-remote", "https://archive-bm-tools-mcp.vercel.app/api/mcp"] }
+  }
+}'>복사</button>
+        <pre><code>{
+  "mcpServers": {
+    "korea-archive-mcp": { "command": "npx", "args": ["-y", "mcp-remote", "https://korea.archives.ai.kr/api/mcp"] },
+    "archive-tools": { "command": "npx", "args": ["-y", "mcp-remote", "https://archive-tools.archives.ai.kr/api/mcp"] },
+    "archive-bm-tools": { "command": "npx", "args": ["-y", "mcp-remote", "https://archive-bm-tools-mcp.vercel.app/api/mcp"] }
+  }
+}</code></pre>
+      </div>
+
+      <h3>③ Cursor · VS Code · 그 밖의 클라이언트</h3>
+      <p>Streamable HTTP를 직접 받는 클라이언트는 주소만 넣습니다.</p>
+      <div class="snippet">
+        <button class="copy" type="button" data-copy='{ "mcpServers": { "korea-archive-mcp": { "type": "http", "url": "https://korea.archives.ai.kr/api/mcp" } } }'>복사</button>
+        <pre><code>{ "mcpServers": { "korea-archive-mcp": { "type": "http", "url": "https://korea.archives.ai.kr/api/mcp" } } }</code></pre>
+      </div>
+
+      <table>
+        <thead><tr><th>서버</th><th>주소</th><th>무엇을 하나</th></tr></thead>
+        <tbody>
+          <tr><td><b>korea-archive-mcp</b></td><td><code>https://korea.archives.ai.kr/api/mcp</code></td><td>43채널 통합검색 · 원문 판독 · 권리 판정 · CSV/지식그래프 내보내기</td></tr>
+          <tr><td><b>archive-tools</b></td><td><code>https://archive-tools.archives.ai.kr/api/mcp</code></td><td>고문서 200편 · 빈칸(□) 추정 · 인물·연표·인용</td></tr>
+          <tr><td><b>archive-bm-tools</b></td><td><code>https://archive-bm-tools-mcp.vercel.app/api/mcp</code></td><td>법정 보존기간 10,084 · 위임 추적 · 기준표 대조 · 이관 계산</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.88rem;color:var(--muted)">연결 확인 — <code>POST</code>로 <code>initialize</code>를 보내면 <code>serverInfo</code>가 돌아옵니다. 실패하면 주소 끝의 <code>/api/mcp</code>가 빠지지 않았는지 먼저 보세요.</p>
+    </div>
+  </section>
+
+  <section id="combo">
+    <div class="wrap">
+      <h2><span class="n">04</span>셋을 함께 쓰는 조합</h2>
+      <p class="sect">기록관리 실무의 한 흐름을 그대로 따라갑니다. 같은 대화에서 이어지므로, 찾은 기록의 번호를 다음 단계에 그대로 넘길 수 있습니다.</p>
+      <div class="two">
+        <div class="box">
+          <h3>🔎 1. 발굴 — korea-archive-mcp</h3>
+          <p style="font-size:.92rem">“장진호 전투 기록 찾아줘” → 43채널 동시 검색, 같은 기록이 두 곳 이상이면 교차 표시.</p>
+        </div>
+        <div class="box">
+          <h3>📖 2. 판독 — archive-tools</h3>
+          <p style="font-size:.92rem">“이 고문서 빈칸 추정해줘” → 근거·신뢰도가 붙은 가설 레이어. 원문은 그대로 둡니다.</p>
+        </div>
+        <div class="box">
+          <h3>⚖️ 3. 판단 — archive-bm-tools</h3>
+          <p style="font-size:.92rem">“이 기록 보존기간과 법적 근거 확인해줘” → 법정 기간·위임 조문·기준표 미달 여부.</p>
+        </div>
+      </div>
+      <div class="callout"><b>실무 팁.</b> 플러그인(컴퓨터)과 커넥터(웹)를 같이 켜 두면, 웹에서 찾은 기록을 컴퓨터에서 카드뉴스로 만들 수 있습니다. 같은 43채널을 쓰므로 결과가 어긋나지 않습니다.</div>
+    </div>
+  </section>
+
+  <section id="req">
+    <div class="wrap">
+      <h2><span class="n">05</span>요구 환경</h2>
+      <table>
+        <thead><tr><th>쓰는 방법</th><th>필요한 것</th><th>없어도 되는 것</th></tr></thead>
+        <tbody>
+          <tr><td>Claude 플러그인</td><td>Claude 데스크톱 앱 또는 Claude Code · Python 3.10+</td><td>API 키 4종(선택)</td></tr>
+          <tr><td>웹·스마트폰 커넥터</td><td>Claude 계정 · 인터넷</td><td>설치·Python·Node 전부</td></tr>
+          <tr><td>Claude 데스크톱 + 원격 MCP</td><td>Node 18+ (<code>npx -y mcp-remote</code>)</td><td>Python</td></tr>
+          <tr><td>카드뉴스 렌더링</td><td>플러그인 설치 · 이미지 처리 도구</td><td>—</td></tr>
+          <tr><td>오프라인 패키지</td><td>Python 3.10+ · 인터넷 없이 압축 해제</td><td>외부 API</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.9rem;color:var(--muted)">Python 패키지는 플러그인 서버 폴더의 <code>requirements.txt</code>로 설치합니다. <code>pip install -r plugins/korea-archive/servers/requirements.txt</code></p>
+    </div>
+  </section>
+
+  <section id="offline">
+    <div class="wrap">
+      <h2><span class="n">06</span>오프라인·기관망에서</h2>
+      <p class="sect">공공기관 PC는 외부 주소가 막혀 있는 경우가 많습니다. 그럴 때는 원격 서버 대신 <b>내 PC 안에서 도는 서버</b>를 씁니다.</p>
+      <ol>
+        <li>저장소를 압축 파일로 받아 반입합니다. <code>git clone https://github.com/changgi/korea-archive-marketplace.git</code></li>
+        <li><code>pip install -r plugins/korea-archive/servers/requirements.txt</code>로 패키지를 설치합니다. (인터넷 되는 PC에서 받아 옮겨도 됩니다.)</li>
+        <li>Claude 설정에서 이 저장소의 <code>.mcp.json</code>을 가리키게 합니다. 플러그인을 설치하면 자동으로 잡힙니다.</li>
+      </ol>
+      <div class="callout warn"><b>알아 두세요.</b> 원격 MCP는 검색 질의만 서버로 보냅니다. 기관 내부 문서를 올리는 기능은 없고, <code>kofiu-harness</code>처럼 원문이 밖으로 나가지 않는 별도 도구를 쓰셔야 하는 업무는 <a href="https://kofiu.archives.ai.kr/harness/">0바이트 업무 하네스</a>를 보세요.</div>
+    </div>
+  </section>
+
+  <section id="trouble">
+    <div class="wrap">
+      <h2><span class="n">07</span>문제 해결</h2>
+      <h3>설치했는데 도구가 안 보입니다</h3>
+      <ul>
+        <li>앱을 완전히 다시 시작합니다(창 닫기가 아니라 종료).</li>
+        <li><code>/plugin</code>에서 <code>korea-archive</code>가 <b>enabled</b>인지 확인합니다.</li>
+        <li>그래도 안 되면 마켓을 갱신합니다. <code>/plugin marketplace update korea-archive-marketplace</code></li>
+      </ul>
+      <h3>커넥터 추가가 실패합니다</h3>
+      <ul>
+        <li>주소에 <code>/api/mcp</code>까지 포함되어야 합니다.</li>
+        <li>회사 프록시가 <code>text/event-stream</code>을 막는지 확인합니다.</li>
+        <li>브라우저에서 주소를 열었을 때 405가 나오면 서버는 정상입니다(GET을 받지 않는 것이 정상).</li>
+      </ul>
+      <h3>검색 결과가 0건입니다</h3>
+      <ul>
+        <li>0건은 “없다”가 아니라 “그 표기로는 없다”입니다. 옛 표기(Keijo·Fusan·Chosen)나 인접 번호 훑기를 시도합니다.</li>
+        <li>기관이 점검 중이면 조회 실패 채널로 따로 표시됩니다.</li>
+      </ul>
+      <h3>카드뉴스 이미지가 만들어지지 않습니다</h3>
+      <ul>
+        <li>이미지 렌더링은 플러그인에서만 됩니다. 커넥터는 링크·설명만 제공합니다.</li>
+        <li>한글 폰트가 없으면 글자가 깨집니다. Noto Sans KR을 설치하세요.</li>
+      </ul>
+      <div class="callout">더 자세한 사용법은 <a href="https://korea-archive-mcp.vercel.app/help.html">사용 안내</a>, 저장소는 <a href="https://github.com/changgi/korea-archive-marketplace">GitHub</a>에 있습니다. 문제는 저장소 Issues에 남겨 주세요.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <span>MIT License · 방법론: 송창기 (2026), 국가기록원</span>
+    <span><a href="index.html">카탈로그</a> · <a href="plugin-guide.html">플러그인 소개</a> · <a href="https://github.com/changgi/korea-archive-marketplace">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function markDone(btn) {
+    if (btn.dataset.timer) { window.clearTimeout(Number(btn.dataset.timer)); }
+    if (!btn.dataset.label) { btn.dataset.label = btn.textContent; }
+    btn.textContent = "복사됨 ✓"; btn.classList.add("done");
+    btn.dataset.timer = String(window.setTimeout(function () {
+      btn.textContent = btn.dataset.label; btn.classList.remove("done"); delete btn.dataset.timer;
+    }, 1600));
+  }
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest(".copy") : null;
+    if (!btn) { return; }
+    var text = btn.getAttribute("data-copy") || "";
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { markDone(btn); }, function () { if (fallbackCopy(text)) { markDone(btn); } });
+    } else if (fallbackCopy(text)) { markDone(btn); }
+  });
+})();
+</script>
+</body>
+</html>
