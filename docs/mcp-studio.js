@@ -1095,7 +1095,7 @@
     for (var i = 0; i < GROUPS.length; i += 1) { if (GROUPS[i].id === id) { return GROUPS[i]; } }
     return GROUPS[GROUPS.length - 1];
   }
-  /* 2026-12-05 21:47 KST 실서버 tools/list annotations — 세 서버 45종 모두 readOnlyHint=true·destructiveHint=false.
+  /* 2026-12-05 21:42 KST 실서버 tools/list annotations — 세 서버 45종 모두 readOnlyHint=true·destructiveHint=false.
      openWorldHint=true는 kam 전종·bm 전종·at의 aks_* 3종입니다. */
   function isOpenWorld(t) { return t.s === "at" ? /^aks_/.test(t.name) : true; }
   function pcts(counts) {
