@@ -986,7 +986,8 @@
   var tchips = $("tchips");
   var tresult = $("tresult");
   var tempty = $("tempty");
-  var tstate = { q: "", s: "all" };
+  var tstate = { q: "", s: "all", g: "all" };
+  var shownTools = TOOLS.slice();
 
   function renderChips() {
     if (!tchips) { return; }
@@ -1003,13 +1004,16 @@
     var q = tstate.q.trim().toLowerCase();
     var words = q ? q.split(/\s+/) : [];
     var shown = 0;
+    var picked = [];
     var html = TOOLS.map(function (t, i) {
       var s = byId(t.s);
       var keys = (t.name + " " + t.sum + " " + (t.desc || "") + " " + t.req.join(" ") + " " + t.args.join(" ") + " " + s.name + " " + s.sub).toLowerCase();
       var okS = tstate.s === "all" || t.s === tstate.s;
+      var okG = tstate.g === "all" || metaOf(t).g === tstate.g;
       var okQ = words.every(function (w) { return keys.indexOf(w) >= 0; });
-      if (!okS || !okQ) { return ""; }
+      if (!okS || !okG || !okQ) { return ""; }
       shown += 1;
+      picked.push(t);
       return '<tr class="trow">' +
         '<td class="tname"><button type="button" class="tbtn" aria-expanded="false" data-i="' + i + '">' + esc(t.name) + '<span class="car">▾</span></button></td>' +
         '<td class="tsum">' + esc(t.sum) + '</td>' +
@@ -1021,8 +1025,272 @@
         ' <span style="margin-left:4px">(* 필수)</span></div></div></td></tr>';
     }).join("");
     toolrows.innerHTML = html;
+    shownTools = picked;
     if (tresult) { tresult.textContent = shown + " / " + TOOLS.length + "종" + (q ? ' · "' + tstate.q.trim() + '"' : ""); }
     if (tempty) { tempty.classList.toggle("show", shown === 0); }
+    renderDist();
+  }
+
+  /* ---------- 분포 요약 바 · 보안 점검표 CSV ---------- */
+  var GROUPS = [
+    { id: "search", label: "검색·발굴", color: "#1f4e79", hint: "문서고 검색·채굴" },
+    { id: "doc", label: "고문서 판독", color: "#6d4b8f", hint: "판독·번역·빈칸 추정" },
+    { id: "hold", label: "소장처·자료관", color: "#1f7a45", hint: "소장처·문서 목록" },
+    { id: "right", label: "권리·활용", color: "#b0561b", hint: "권리 판정·수집·보고서" },
+    { id: "ret", label: "보존기간·이관", color: "#0e7490", hint: "법정 보존·이관 계산" },
+    { id: "meta", label: "안내·상태", color: "#5f6672", hint: "현황·점검" }
+  ];
+  var SRV_COLOR = { kam: "#1f4e79", at: "#8a5a14", bm: "#1f7a45" };
+  /* 기능군·활용 시나리오는 45종 도구를 사람이 읽고 묶은 값입니다. */
+  var TOOL_META = {
+    "kam/tna_search": { g: "search", u: "영국 문서고에서 임진강·장진호 등 한국 관련 기록 찾기" },
+    "kam/tna_adjacent_mine": { g: "search", u: "확인된 TNA 참조번호 주변의 미발굴 파일 캐내기" },
+    "kam/nara_search": { g: "search", u: "미국 NARA에서 6·25 기록을 기록군 단위로 찾기" },
+    "kam/ia_search": { g: "search", u: "archive.org에서 옛 간행물·사진 찾기" },
+    "kam/gallica_search": { g: "search", u: "프랑스 Gallica에서 19세기 한국 자료 찾기" },
+    "kam/europeana_search": { g: "search", u: "유럽 58개국 통합 검색으로 사진·지도 찾기" },
+    "kam/query_bank": { g: "meta", u: "발굴 키워드 원장과 검증 대기열 점검" },
+    "kam/judge_rights": { g: "right", u: "찾은 기록의 권리 등급(A~D)·공공누리 판정" },
+    "kam/report_template": { g: "right", u: "매거진급 발굴 보고서 초안 만들기" },
+    "kam/nedb_search": { g: "search", u: "한국사DB에서 조문·등록류 원문 확인" },
+    "kam/archives_search": { g: "search", u: "국가기록원 OpenAPI로 공식 기록 찾기" },
+    "kam/nlk_search": { g: "search", u: "국립중앙도서관 소장자료·고신문 찾기" },
+    "kam/seoul_archives_search": { g: "search", u: "서울기록원 기록 단위 검색·상세 판독" },
+    "kam/warmemo_search": { g: "search", u: "전쟁기념관 아카이브 분류별 자료 찾기" },
+    "kam/koreanwar_search": { g: "search", u: "6·25 아카이브 5.5만 건 사건·부대별 검색" },
+    "kam/koreanwar_item": { g: "search", u: "찾은 6·25 자료의 상세·인접 기록 확인" },
+    "kam/foia_search": { g: "search", u: "정보공개 청구·공개 기록으로 행정 이슈 확인" },
+    "kam/scrape_plan": { g: "right", u: "대상 사이트 robots.txt 확인 후 수집 계획 세우기" },
+    "kam/cross_search": { g: "search", u: "여러 문서고를 한 질의로 검색해 중복 병합" },
+    "kam/source_profile": { g: "hold", u: "기관별 자료·이용 구조 프로파일 정리" },
+    "at/curation_search": { g: "doc", u: "고문서 200편에서 인물·유형·연대로 문서 찾기" },
+    "at/curation_item": { g: "doc", u: "문서 한 건의 판독·번역·해제 전문 읽기" },
+    "at/curation_episode": { g: "doc", u: "한 편의 구성과 전시·수업 산출물 확인" },
+    "at/curation_people": { g: "doc", u: "인물 258명이 등장하는 문서·편 찾기" },
+    "at/curation_timeline": { g: "doc", u: "연도 범위로 그 시대 문서를 시간순으로 보기" },
+    "at/curation_quotes": { g: "doc", u: "인용할 원문 문장과 현대어 풀이 찾기" },
+    "at/doc_type": { g: "doc", u: "낯선 고문서 유형의 뜻과 읽는 법 확인" },
+    "at/curation_lacuna": { g: "doc", u: "훼손 빈칸(□)의 추정 후보와 근거 확인" },
+    "at/curation_stats": { g: "meta", u: "데이터 규모·분포·지문(SHA-256) 확인" },
+    "at/aks_catalog": { g: "hold", u: "한국고문서자료관 소장처 173곳 보기" },
+    "at/aks_find": { g: "hold", u: "소장처 이름으로 자료관 찾기" },
+    "at/aks_manifest": { g: "hold", u: "소장처 안 문서 목록 실시간 확인" },
+    "at/health": { g: "meta", u: "archive-tools 버전·데이터 상태 점검" },
+    "bm/retention_search": { g: "ret", u: "업무 문서의 법정 보존기간 찾기" },
+    "bm/retention_row": { g: "ret", u: "그 조항의 원문 문장·기산·의무자 확인" },
+    "bm/retention_law": { g: "ret", u: "법령 하나의 보존기간을 조문 순서로 보기" },
+    "bm/retention_compare": { g: "ret", u: "기관 기준표를 법정 최소와 대조" },
+    "bm/retention_delegation": { g: "ret", u: "법률→시행령→시행규칙 위임 사슬 추적" },
+    "bm/retention_history": { g: "ret", u: "생산 당시 판본의 보존기간 확인" },
+    "bm/transfer_schedule": { g: "ret", u: "기록물철 이관 기한·경과조치 계산" },
+    "bm/bm_batch_judge": { g: "ret", u: "50건까지 이관·평가심의·보류 일괄 판정" },
+    "bm/standard_lookup": { g: "ret", u: "표준·지침·KS·해외표준 근거 찾기" },
+    "bm/skill_catalog": { g: "meta", u: "기록관리 스킬 45종·시나리오 8종 안내" },
+    "bm/bm_stats": { g: "meta", u: "보존기간 데이터 규모·지문 확인" },
+    "bm/health": { g: "meta", u: "archive-bm-tools 상태 점검" }
+  };
+
+  function metaOf(t) { return TOOL_META[t.s + "/" + t.name] || { g: "meta", u: "" }; }
+  function groupOf(id) {
+    for (var i = 0; i < GROUPS.length; i += 1) { if (GROUPS[i].id === id) { return GROUPS[i]; } }
+    return GROUPS[GROUPS.length - 1];
+  }
+  /* 2026-12-05 21:47 KST 실서버 tools/list annotations — 세 서버 45종 모두 readOnlyHint=true·destructiveHint=false.
+     openWorldHint=true는 kam 전종·bm 전종·at의 aks_* 3종입니다. */
+  function isOpenWorld(t) { return t.s === "at" ? /^aks_/.test(t.name) : true; }
+  function pcts(counts) {
+    var total = 0;
+    counts.forEach(function (n) { total += n; });
+    if (!total) { return counts.map(function () { return 0; }); }
+    var raw = counts.map(function (n) { return n * 100 / total; });
+    var out = raw.map(Math.floor);
+    var rest = 100 - out.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (v, i) { return { i: i, r: v - Math.floor(v) }; })
+      .sort(function (a, b) { return b.r - a.r; });
+    for (var k = 0; k < rest; k += 1) { out[order[k % order.length].i] += 1; }
+    return out;
+  }
+  function barHtml(items, total, kind) {
+    var ps = pcts(items.map(function (x) { return x.n; }));
+    return items.map(function (x, i) {
+      if (!x.n) { return ""; }
+      var share = total ? x.n / total : 0;
+      var cls = "dist-seg" + (x.on ? " on" : "") + (kind === "ro" ? " ro" : "") + (share < 0.06 ? " mini" : "");
+      var inner = "";
+      if (share >= 0.16) { inner += '<span class="seg-l">' + esc(x.label) + "</span>"; }
+      if (share >= 0.06) { inner += "<b>" + x.n + "</b>"; }
+      inner += '<span class="seg-p">' + ps[i] + "%</span>";
+      var title = x.label + " · " + x.n + "종 · " + ps[i] + "%";
+      var style = ' style="flex:' + x.n + ' 1 0;background:' + x.color + '"';
+      if (kind === "ro") {
+        return '<span class="' + cls + '"' + style + ' title="' + esc(title) + '">' + inner + "</span>";
+      }
+      return '<button type="button" class="' + cls + '" data-' + (kind === "srv" ? "dsrv" : "dgrp") + '="' + esc(x.key) +
+        '" aria-pressed="' + (x.on ? "true" : "false") + '"' + style + ' title="' + esc(title + " · 눌러서 이 조건만 보기") + '">' + inner + "</button>";
+    }).join("");
+  }
+  function legendHtml(items, kind) {
+    var ps = pcts(items.map(function (x) { return x.n; }));
+    return items.map(function (x, i) {
+      var body = '<span class="sw" style="background:' + x.color + '" aria-hidden="true"></span>' +
+        esc(x.label) + " <b>" + x.n + "</b> <em>" + ps[i] + "%</em>";
+      if (kind === "ro") { return '<li><span class="leg-btn">' + body + "</span></li>"; }
+      return '<li><button type="button" class="leg-btn' + (x.on ? " on" : "") + '" data-' +
+        (kind === "srv" ? "dsrv" : "dgrp") + '="' + esc(x.key) + '" aria-pressed="' + (x.on ? "true" : "false") + '"' +
+        (x.n ? "" : " disabled") + ' title="' + esc((kind === "srv" ? "서버" : "기능군") + " " + x.label + " · " + x.n + "종 · " + ps[i] + "%") + '">' + body + "</button></li>";
+    }).join("");
+  }
+  function renderDist() {
+    var panel = $("toolDist");
+    if (!panel) { return; }
+    var list = shownTools;
+    var total = list.length;
+    var srvItems = SERVERS.map(function (s) {
+      var n = 0;
+      list.forEach(function (t) { if (t.s === s.id) { n += 1; } });
+      return { key: s.id, label: s.name, color: SRV_COLOR[s.id] || "#5f6672", n: n, on: tstate.s === s.id };
+    });
+    var grpItems = GROUPS.map(function (g) {
+      var n = 0;
+      list.forEach(function (t) { if (metaOf(t).g === g.id) { n += 1; } });
+      return { key: g.id, label: g.label, color: g.color, n: n, on: tstate.g === g.id };
+    });
+    var roItems = [
+      { key: "ro", label: "읽기전용", color: "#1f7a45", n: total, on: false },
+      { key: "rw", label: "상태 변경", color: "#c9c3b6", n: 0, on: false }
+    ];
+    var dS = $("distServer"), dG = $("distGroup"), dR = $("distRO");
+    if (dS) { dS.innerHTML = barHtml(srvItems, total, "srv"); }
+    if (dG) { dG.innerHTML = barHtml(grpItems, total, "grp"); }
+    if (dR) { dR.innerHTML = barHtml(roItems, total, "ro"); }
+    var lS = $("distServerLegend"), lG = $("distGroupLegend"), lR = $("distROLegend");
+    if (lS) { lS.innerHTML = legendHtml(srvItems, "srv"); }
+    if (lG) { lG.innerHTML = legendHtml(grpItems, "grp"); }
+    if (lR) { lR.innerHTML = legendHtml(roItems, "ro"); }
+    var dt = $("distTotal");
+    if (dt) { dt.textContent = total + " / " + TOOLS.length + "종"; }
+    var cond = [];
+    if (tstate.q.trim()) { cond.push("‘" + tstate.q.trim() + "’"); }
+    if (tstate.s !== "all" && byId(tstate.s)) { cond.push(byId(tstate.s).name); }
+    if (tstate.g !== "all") { cond.push(groupOf(tstate.g).label); }
+    var info = $("distInfo");
+    if (info) {
+      info.textContent = total + " / " + TOOLS.length + "종 표시 · " +
+        (cond.length ? "조건 " + cond.join(" · ") : "전체 보기") +
+        " · 읽기전용 " + total + "종(" + (total ? 100 : 0) + "%)";
+    }
+    var clr = $("distClear");
+    if (clr) { clr.hidden = !cond.length; }
+    var st = $("dlCsvStatus");
+    if (st && !st.getAttribute("data-keep")) { st.textContent = ""; }
+  }
+  function setServerFilter(id) {
+    tstate.s = (tstate.s === id && id !== "all") ? "all" : id;
+    if (tchips) {
+      Array.prototype.forEach.call(tchips.querySelectorAll(".chip[data-tserver]"), function (c) {
+        c.setAttribute("aria-pressed", String(c.getAttribute("data-tserver") === tstate.s));
+      });
+    }
+    renderTools();
+  }
+  function setGroupFilter(id) {
+    tstate.g = (tstate.g === id) ? "all" : id;
+    renderTools();
+  }
+  var distPanel = $("toolDist");
+  if (distPanel) {
+    distPanel.addEventListener("click", function (ev) {
+      var el = ev.target;
+      var sBtn = el.closest ? el.closest("[data-dsrv]") : null;
+      if (sBtn) { setServerFilter(sBtn.getAttribute("data-dsrv")); return; }
+      var gBtn = el.closest ? el.closest("[data-dgrp]") : null;
+      if (gBtn) { setGroupFilter(gBtn.getAttribute("data-dgrp")); return; }
+    });
+  }
+  var distClear = $("distClear");
+  if (distClear) {
+    distClear.addEventListener("click", function () {
+      tstate.q = "";
+      tstate.s = "all";
+      tstate.g = "all";
+      if (tq) { tq.value = ""; }
+      if (tchips) {
+        Array.prototype.forEach.call(tchips.querySelectorAll(".chip[data-tserver]"), function (c) {
+          c.setAttribute("aria-pressed", String(c.getAttribute("data-tserver") === "all"));
+        });
+      }
+      renderTools();
+    });
+  }
+
+  /* ---------- 보안 점검표 CSV (UTF-8 BOM · 브라우저 로컬 생성) ---------- */
+  function csvCell(v) {
+    var s = String(v == null ? "" : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function kstParts() {
+    try {
+      var f = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      });
+      var o = {};
+      f.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+      return { date: o.year + "-" + o.month + "-" + o.day, time: o.hour + ":" + o.minute };
+    } catch (e) {
+      var d = new Date();
+      var mm = ("0" + (d.getMonth() + 1)).slice(-2);
+      var dd = ("0" + d.getDate()).slice(-2);
+      return { date: d.getFullYear() + "-" + mm + "-" + dd, time: "" };
+    }
+  }
+  function csvRows(list) {
+    var rows = [["번호", "도구명", "서버", "기능군", "읽기전용", "외부 실시간 조회", "상태 변경", "필수 입력", "하는 일", "활용 시나리오", "점검 메모"]];
+    list.forEach(function (t, i) {
+      var m = metaOf(t);
+      var open = isOpenWorld(t);
+      rows.push([
+        i + 1,
+        t.name,
+        byId(t.s) ? byId(t.s).name : t.s,
+        groupOf(m.g).label,
+        "읽기 전용",
+        open ? "openWorldHint=true (외부 조회)" : "openWorldHint=false (내장 데이터)",
+        "없음",
+        t.req.length ? t.req.join(" · ") : "—",
+        t.sum,
+        m.u,
+        "readOnlyHint=true · destructiveHint=false"
+      ]);
+    });
+    return rows;
+  }
+  function buildCsv(list) {
+    return csvRows(list).map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+  var dlCsv = $("dlCsv");
+  if (dlCsv) {
+    dlCsv.addEventListener("click", function () {
+      var list = shownTools;
+      var t = kstParts();
+      var text = buildCsv(list);
+      var blob = new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" });
+      var name = "korea-archive-tools-보안점검표_" + t.date + "_" + list.length + "종.csv";
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      var st = $("dlCsvStatus");
+      if (st) {
+        st.setAttribute("data-keep", "1");
+        st.textContent = "CSV 생성 완료 — " + list.length + "종 · UTF-8 BOM · 외부 전송 0건";
+      }
+    });
   }
 
   if (tq) {
