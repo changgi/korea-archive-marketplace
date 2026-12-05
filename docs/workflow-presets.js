@@ -720,6 +720,7 @@
   function renderPanel() {
     var p = PRESETS[current];
     var mdText = buildClaudeMd(p);
+    window.KAM_CURRENT_PRESET = p;
     var badges = p.servers.map(function (s) {
       var sv = SERV[s.id];
       return '<div class="psrv"><b>' + esc(sv.name) + "</b><span>" + esc(s.role) + "</span>" +
@@ -772,6 +773,9 @@
         }
       });
     });
+
+    /* 도입 검토서(.doc) 생성기(intro-report.js)에 현재 프리셋을 알린다. */
+    document.dispatchEvent(new CustomEvent("kam:presetrender", { detail: { index: current, preset: p } }));
   }
 
   function select(i, focus) {
@@ -798,6 +802,13 @@
     else if (k === "Home") { ev.preventDefault(); select(0, true); }
     else if (k === "End") { ev.preventDefault(); select(PRESETS.length - 1, true); }
   });
+
+  /* 도입 검토서 생성기(intro-report.js)가 같은 데이터로 문서를 만든다. */
+  window.KAM_PRESETS = {
+    SERV: SERV,
+    PRESETS: PRESETS,
+    stepCount: stepCount
+  };
 
   renderTabs();
   select(0, false);

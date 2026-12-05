@@ -358,6 +358,30 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
 .pmd pre{margin:0;padding:14px;max-height:420px;overflow:auto;background:#fff}
 .pmd code{font-family:var(--mono);font-size:.74rem;line-height:1.7;color:#242a31;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0}
 
+/* 도입 검토서(.doc) 생성기 */
+.pdoc{margin-top:18px;border:1px solid var(--line);border-radius:13px;background:#fbfaf7;padding:16px;min-width:0}
+.pdoc-h{display:flex;flex-direction:column;gap:5px}
+.pdoc-h h4{font-family:var(--serif);font-size:1.02rem;color:var(--ink);font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:1.4}
+.pdoc-h h4 span{font-family:var(--mono);font-size:.68rem;color:var(--accent);background:var(--blue-bg);border-radius:5px;padding:2px 7px}
+.pdoc-h p{font-size:.82rem;color:var(--muted);line-height:1.62;max-width:780px}
+.pdoc-h p b{color:var(--ink)}
+.pdoc-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:13px}
+.pdoc-form label{display:flex;flex-direction:column;gap:4px;font-size:.74rem;font-weight:800;color:var(--ink);min-width:0}
+.pdoc-form .lb{display:flex;align-items:baseline;gap:5px;font-size:.74rem;font-weight:800;color:var(--ink);line-height:1.4}
+.pdoc-form .lb i{font-style:normal;font-weight:600;color:var(--muted);font-size:.68rem}
+.pdoc-form input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;font-family:inherit;font-size:.86rem;color:var(--ink)}
+.pdoc-form input::placeholder{color:#9aa1ab;font-size:.82rem}
+.pdoc-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,78,121,.1)}
+.pdoc-form .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;white-space:nowrap}
+.pdoc-form .btn.primary:hover{background:#19405f;border-color:#19405f}
+.pdoc-note{margin-top:10px;font-size:.75rem;color:var(--muted);line-height:1.62;overflow-wrap:anywhere}
+.pdoc-note b{color:var(--ink)}
+@media (max-width:720px){
+  .pdoc{padding:13px}
+  .pdoc-form{grid-template-columns:1fr}
+  .pdoc-form .btn.primary{width:100%}
+}
+
 /* footer */
 footer.site{border-top:1px solid var(--line);padding:30px 0 44px;font-size:.86rem;color:var(--muted)}
 footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
@@ -631,7 +655,7 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
       <p class="sect">네 갈래 중 하나를 고르면 <b>최적 MCP 조합</b>, <b>단계별 프롬프트 체인 3종</b>, 그리고 그대로 쓰는 <code>.mcp.json</code>·<code>CLAUDE.md</code>가 만들어집니다. 두 파일은 <b>이 브라우저 안에서만</b> 생성되고 어디로도 전송되지 않습니다. 각 프롬프트는 복사해 바로 붙여 넣을 수 있습니다.</p>
       <div class="ptabs" id="ptabs" role="tablist" aria-label="기관·역할 선택 — 프리셋 4종"></div>
       <div class="pcard" id="ppanel" role="tabpanel" tabindex="0" aria-live="polite"></div>
-      <p class="fine">내려받는 <code>CLAUDE.md</code>는 범용 지침입니다. 기관 내규·개인정보 규정이 있으면 그 조항을 파일 위에 덧붙여 우선 적용하세요. 프롬프트의 ‘우리 기관’·‘○○동’은 실제 명칭으로 바꿔 씁니다.</p>
+      <p class="fine">내려받는 <code>CLAUDE.md</code>는 범용 지침입니다. 기관 내규·개인정보 규정이 있으면 그 조항을 파일 위에 덧붙여 우선 적용하세요. 프롬프트의 ‘우리 기관’·‘○○동’은 실제 명칭으로 바꿔 씁니다.<br>같은 프리셋으로 <b>내부 도입 보고·품의에 그대로 붙는</b> <a href="#presets">기관 도입 검토서·보안 점검표(.doc)</a>도 바로 내려받을 수 있습니다 — A4 공문서형 · UTF-8 BOM · WordprocessingML · 외부 전송 0건.</p>
     </div>
   </section>
 
@@ -962,5 +986,6 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
 <script src="mcp-studio.js" defer></script>
 <script src="live-playground.js" defer></script>
 <script src="workflow-presets.js" defer></script>
+<script src="intro-report.js" defer></script>
 </body>
 </html>
