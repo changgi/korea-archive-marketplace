@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --paper:#fbfaf7; --card:#ffffff; --ink:#1a1d22; --body:#3b4049; --muted:#6b7280;
+  --paper:#fbfaf7; --card:#ffffff; --ink:#1a1d22; --body:#3b4049; --muted:#5b6472;
   --line:#e7e2d8; --line-soft:#f0ece4;
   --accent:#1f4e79; --accent-2:#8a5a14; --accent-bg:#f3eee2; --blue-bg:#eaf0f7;
   --green:#1f7a45; --green-bg:#e6f4ea; --live:#12805c;
@@ -434,9 +434,26 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
   .pdoc-form .btn.primary{width:100%}
 }
 
-/* footer */
-footer.site{border-top:1px solid var(--line);padding:30px 0 44px;font-size:.86rem;color:var(--muted)}
-footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+/* footer — 3열(서비스·자료/출처·정보) */
+footer.site{border-top:1px solid var(--line);padding:38px 0 40px;font-size:.9rem;color:var(--muted);background:linear-gradient(180deg,#f7f4ed 0%,#fbfaf7 100%)}
+footer.site .fgrid{display:grid;grid-template-columns:1.05fr 1.25fr 1fr;gap:28px 34px;align-items:start}
+footer.site .ftitle{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+footer.site .fcol{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+footer.site .fcol a{display:inline-flex;align-items:center;min-height:34px;color:var(--body);font-weight:600;font-size:.9rem;padding:4px 0}
+footer.site .fcol a:hover{color:var(--accent);text-decoration:underline}
+footer.site .fnote{font-size:.85rem;color:var(--muted);line-height:1.65;margin-top:6px}
+footer.site .fnote b{color:var(--body)}
+footer.site .fvers{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-family:var(--mono);font-size:.76rem;color:var(--ink);letter-spacing:-.01em}
+footer.site .fvers b{color:var(--accent)}
+footer.site .fbase{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line-soft);margin-top:28px;padding-top:16px;font-size:.85rem;color:var(--muted)}
+footer.site .fbase b{color:var(--body);font-weight:700}
+
+/* ── 17선 ③ 본문 가독성: 본문·요약 계열 최소 15px (라벨·캡션은 작게 유지) ── */
+p.fine,p.chint,p.note,p.req,p.pghint,p.dist-note,p.dist-title,p.pdoc-note,
+p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
+.pchain .cdesc,.pdoc-h p,.phead p,
+.step p,.combo .box li,.pgwarn li,
+.tooltable td.tsum,.tooltable .tsum,.tooltable td.tname,.tooltable .tbtn{font-size:15px;line-height:1.62}
 
 @media (max-width:1040px){
   .pchains{grid-template-columns:1fr 1fr}
@@ -522,6 +539,33 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
   .inst-top .outacts{width:100%}
   .inst-top .outacts .mini{flex:1;text-align:center}
   .instrow code{font-size:.7rem}
+}
+/* ── 17선 ⑥ 모바일 44px 터치 타겟 (390px) ── */
+@media (max-width:720px){
+  footer.site{padding:30px 0 32px}
+  footer.site .fgrid{grid-template-columns:1fr;gap:22px}
+  footer.site .fcol:first-child{grid-column:auto;flex-direction:row;flex-wrap:wrap;gap:0 20px}
+  footer.site .fcol:first-child .ftitle{flex:1 1 100%;margin-bottom:2px}
+  footer.site .fcol a{min-height:44px}
+  footer.site .fvers{flex-wrap:wrap;gap:4px 8px;border-radius:12px;white-space:nowrap;margin-top:8px}
+  footer.site .fvers span{white-space:nowrap}
+  .skip,.brand,nav.top a,.tab,.chip,.btn,.mini,.copy,.linkbtn,.leg-btn,.tbtn,summary,
+  input:not([type="hidden"]),select,textarea{min-height:44px}
+  .mini,.tab,.chip,.btn,.copy,.linkbtn,.leg-btn,.tbtn,summary{display:inline-flex;align-items:center;justify-content:center}
+  .tbtn{width:100%;justify-content:flex-start;text-align:left;padding:10px 0}
+  .tab{padding:10px 8px}
+  .chip{padding:9px 16px}
+  .mini{padding:8px 12px;min-width:44px}
+  .links a,.pglinks a{display:inline-flex;align-items:center;min-height:44px}
+  .copy{min-width:52px}
+  .linkbtn{min-width:44px}
+  a.brand,nav.top a{padding:8px 0}
+  .searchbox input,.pgtry input,.pdoc-form input{min-height:44px}
+  .dist-track{height:44px}
+  .dist-seg{min-height:44px}
+  .pick{padding:12px}
+  .pick input{width:24px;height:24px;margin-top:0}
+  .copy{top:6px;right:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.pgload .dot{animation:none}}
 @media print{header.site,nav.top,.controls,.copy{display:none}.card{break-inside:avoid;box-shadow:none}}
@@ -830,14 +874,36 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
 </main>
 
 <footer class="site">
-  <div class="wrap row">
-    <span>MIT License · 방법론: 송창기 (2026), 국가기록원 · 협약: KOREAN WAR ARCHIVES 6·25전쟁 아카이브센터</span>
-    <span>
-      <a href="guide.html">연동 가이드</a> ·
-      <a href="plugin-guide.html">플러그인 소개</a> ·
-      <a href="https://changgi.github.io/korea-archive-mcp/">원격 서버</a> ·
-      <a href="https://github.com/changgi/korea-archive-marketplace">GitHub</a>
-    </span>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol">
+        <p class="ftitle">서비스</p>
+        <a href="#catalog">도구 카탈로그</a>
+        <a href="#playground">실시간 체험</a>
+        <a href="#presets">기관별 워크플로</a>
+        <a href="guide.html">연동 가이드</a>
+        <a href="plugin-guide.html">플러그인 소개</a>
+      </div>
+      <div class="fcol">
+        <p class="ftitle">자료 · 출처</p>
+        <a href="source_profiles.html">기관 프로파일 43곳</a>
+        <a href="https://github.com/changgi/korea-archive-marketplace/blob/main/CHANGELOG.md">변경 이력</a>
+        <a href="https://changgi.github.io/korea-archive-mcp/">원격 서버 · 예제 15선</a>
+        <a href="https://github.com/changgi/korea-archive-marketplace">GitHub 저장소</a>
+        <p class="fnote">출처 — 국가기록원 서식·준칙 표, 법령정보센터 공공기록물법·시행령, 각 기관 공개 API. 표는 공공저작물로 출처를 밝혀 씁니다. 방법론: 송창기 (2026), 국가기록원.</p>
+      </div>
+      <div class="fcol">
+        <p class="ftitle">정보</p>
+        <p class="fnote">만든 사람 — <b>송창기</b> · 국가기록원 기록관리교육센터(인공지능)</p>
+        <p class="fnote">문의 — warpies@gmail.com</p>
+        <p class="fnote">이용 — 플러그인 무료 · 코드 MIT · 문서 CC BY 4.0</p>
+        <p class="fvers"><b>v1.13.0</b><span>최종 갱신 2026-12-05</span></p>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>© 2026 송창기 · Korea Archive Project</span>
+      <span>국가기록원의 공식 서비스가 아닌, 개인이 만든 업무 보조 도구입니다.</span>
+    </div>
   </div>
 </footer>
 
