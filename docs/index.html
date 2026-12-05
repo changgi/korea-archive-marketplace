@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그</title>
-<meta name="description" content="한국 기록을 찾고, 읽고, 결과물까지 만드는 기록관리 AI 도구 카탈로그. Claude 플러그인 1종과 원격 MCP 3종(korea-archive-mcp·archive-tools·archive-bm-tools)의 설치 명령을 한 번에 복사하고, 설치 없이 브라우저에서 직접 호출하는 실시간 체험·실시간 상태·도구 45종 탐색·1클릭 CLI 설치·기관별 워크플로 프리셋(.mcp.json·CLAUDE.md 번들)을 제공합니다.">
+<meta name="description" content="한국 기록을 찾고, 읽고, 결과물까지 만드는 기록관리 AI 도구 카탈로그. Claude 플러그인 1종과 원격 MCP 3종(korea-archive-mcp·archive-tools·archive-bm-tools)의 설치 명령을 한 번에 복사하고, 설치 없이 브라우저에서 직접 호출하는 실시간 체험·실시간 상태·도구 45종 탐색·1클릭 CLI 설치·기관별 워크플로 프리셋(.mcp.json·CLAUDE.md 번들), 그리고 도입 전·후 업무시간 절감 시뮬레이터와 도입 효과·보안 심의 체크리스트(.doc)를 제공합니다.">
 <meta property="og:title" content="기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그">
-<meta property="og:description" content="43개 문서고 통합검색, 고문서 빈칸 추정, 법정 보존기간 — 설치 없이 브라우저에서 직접 호출해 보는 실시간 MCP 체험과 도구 45종 탐색·1클릭 CLI 설치.">
+<meta property="og:description" content="43개 문서고 통합검색, 고문서 빈칸 추정, 법정 보존기간 — 설치 없이 브라우저에서 직접 호출하는 실시간 MCP 체험 · 도구 45종 탐색 · 월 처리 건수로 보는 도입 절감 시뮬레이터.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
 <style>
@@ -434,6 +434,116 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
   .pdoc-form .btn.primary{width:100%}
 }
 
+/* 도입 효과 시뮬레이터 (#savings) */
+.savings{background:#f7f4ed;border-top:0;margin-top:0}
+.sim{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;margin-top:26px;align-items:start}
+.sim-form{display:flex;flex-direction:column;gap:14px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.sim-fs{border:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sim-fs legend,.sim-lb{font-size:.8rem;font-weight:800;letter-spacing:.01em;color:var(--ink);padding:0;line-height:1.45}
+.sim-lb{display:block}
+.sim-lb i{font-style:normal;font-weight:600;color:var(--muted);font-size:.72rem}
+.sim-sizes{display:flex;flex-direction:column;gap:8px}
+.sim-size{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 12px;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s;min-width:0;width:100%}
+.sim-size:hover{border-color:#cfc7b7}
+.sim-size[aria-checked="true"]{border-color:var(--accent);background:var(--blue-bg);box-shadow:0 0 0 3px rgba(31,78,121,.08)}
+.sim-size b{font-size:.92rem;color:var(--ink);font-weight:800;line-height:1.35}
+.sim-size span{font-size:.78rem;color:var(--muted);line-height:1.45}
+.sim-size em{font-style:normal;font-family:var(--mono);font-size:.66rem;font-weight:700;color:#5b5140;background:#f2eee5;border-radius:4px;padding:2px 6px;margin-top:3px}
+.sim-in{display:flex;align-items:center;gap:8px}
+.sim-in input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;font-family:inherit;font-size:1.05rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.sim-in input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,78,121,.1)}
+.sim-unit{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.sim-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sim-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:.8rem;font-weight:700;color:var(--body);cursor:pointer;line-height:1.3}
+.sim-chip:hover{border-color:#cfc7b7}
+.sim-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sim-hint{font-size:15px;color:var(--muted);line-height:1.6}
+.sim-id{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sim-fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sim-fld label{font-size:.72rem;font-weight:800;color:var(--ink)}
+.sim-fld input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;font-family:inherit;font-size:.85rem;color:var(--ink)}
+.sim-fld input::placeholder{color:#9aa1ab;font-size:.8rem}
+.sim-fld input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,78,121,.1)}
+.sim-dl{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:12px}
+#simdoc{background:var(--accent);border-color:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.45}
+#simdoc:hover{background:#19405f;border-color:#19405f}
+.sim-status{font-size:15px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.sim-status b{color:var(--ink)}
+.sim-out{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sim-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sim-kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sim-kpi em{font-style:normal;font-size:15px;font-weight:800;color:var(--muted);line-height:1.45}
+.sim-kpi b{font-family:var(--serif);font-size:1.55rem;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sim-kpi b small{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--muted);margin-left:3px}
+.sim-kpi i{font-style:normal;font-size:15px;color:var(--muted);line-height:1.5}
+.sim-kpi.main{background:var(--ink);border-color:var(--ink)}
+.sim-kpi.main em,.sim-kpi.main i{color:#cfd6e0}
+.sim-kpi.main b{color:#fff}
+.sim-kpi.main b small{color:#cfd6e0}
+.sim-bars{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.sim-bar{display:grid;grid-template-columns:96px minmax(0,1fr) 86px;gap:10px;align-items:center;font-size:15px;color:var(--body)}
+.sim-bar .lab{font-weight:800;color:var(--ink);font-size:15px}
+.sim-bar .track{height:22px;border-radius:6px;background:#f1ede4;overflow:hidden;border:1px solid var(--line-soft);min-width:0}
+.sim-bar .fill{display:block;height:100%}
+.sim-bar .fill.manual{background:#8a7350}
+.sim-bar .fill.ai{background:var(--accent)}
+.sim-bar b{font-family:var(--mono);font-size:.8rem;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.sim-barnote{font-size:15px;color:var(--muted);line-height:1.55}
+.sim-h3{display:flex;align-items:baseline;gap:8px 10px;flex-wrap:wrap}
+.sim-h3 h3{font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.sim-h3 h3 span{font-family:var(--sans);font-size:.72rem;font-weight:800;color:var(--accent);background:var(--blue-bg);border-radius:5px;padding:2px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.sim-goto{margin-left:auto;font-size:15px}
+.sim-goto a{font-weight:800;white-space:nowrap}
+.sim-tag{font-size:.7rem;font-weight:800;color:#96630f;background:#fdf4e7;border:1px solid #f0e3c8;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.sim-tag.warn{color:#8a5a14}
+.sim-srvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
+.sim-srvcard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.sim-srvcard b{font-family:var(--mono);font-size:.79rem;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.sim-srvcard span{font-size:15px;color:var(--body);line-height:1.5}
+.sim-srvcard em{font-style:normal;font-size:15px;color:var(--muted);line-height:1.45}
+.sim-why{grid-column:1/-1;font-size:15px;color:var(--body);line-height:1.62;background:#fbfaf7;border-left:3px solid var(--accent-2);border-radius:0 8px 8px 0;padding:9px 12px;margin:0}
+.sim-basis{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sim-basis th{text-align:left;font-size:.75rem;color:var(--muted);background:#f7f5f0;padding:9px 11px;border-bottom:1px solid var(--line);font-weight:800;letter-spacing:.02em}
+.sim-basis td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--body);line-height:1.55}
+.sim-basis tr:last-child td{border-bottom:0}
+.sim-basis td small{display:block;font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.sim-basis th:nth-child(2),.sim-basis td:nth-child(2),.sim-basis th:nth-child(3),.sim-basis td:nth-child(3){width:92px;white-space:nowrap}
+.sim-basis th:nth-child(4){width:auto}
+.sim-basis tr.sum td{background:#f4f6f9;font-weight:800;color:var(--ink)}
+.sim-formula{font-size:15px;color:var(--muted);background:#f7f5f0;border:1px solid var(--line-soft);border-radius:9px;padding:9px 11px;line-height:1.65}
+.sim-formula b{color:var(--ink)}
+.sim-limits{list-style:none;display:flex;flex-direction:column;gap:6px;background:#fdf8ee;border:1px solid #f0e3c8;border-radius:11px;padding:12px 14px;font-size:15px;color:#6b4f14;line-height:1.6;margin:0}
+.sim-limits li{position:relative;padding-left:15px}
+.sim-limits li::before{content:"※";position:absolute;left:0;color:#96630f;font-weight:800}
+.sim-limits b{color:#523a0d}
+@media (max-width:1040px){
+  .sim{grid-template-columns:1fr}
+  .sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .sim-form{padding:14px}
+  .sim-kpi b{font-size:1.34rem}
+  .sim-size{min-height:52px}
+  .sim-chip{min-height:44px;padding:9px 14px;font-size:.84rem}
+  .sim-in input,.sim-fld input{min-height:44px}
+  #simdoc{min-height:48px;width:100%}
+  .sim-id{grid-template-columns:1fr}
+  .sim-bar{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
+  .sim-bar .lab{grid-column:1;grid-row:1}
+  .sim-bar b{grid-column:2;grid-row:1;white-space:nowrap}
+  .sim-bar .track{grid-column:1/-1;grid-row:2}
+  .sim-basis thead{display:none}
+  .sim-basis,.sim-basis tbody,.sim-basis tr,.sim-basis td{display:block;width:auto}
+  .sim-basis tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:9px 11px;border-bottom:1px solid var(--line-soft)}
+  .sim-basis td{padding:0;border:0}
+  .sim-basis td:nth-child(1),.sim-basis td:nth-child(4){grid-column:1/-1}
+  .sim-basis td:nth-child(1){font-weight:800;color:var(--ink)}
+  .sim-basis td:nth-child(4){color:var(--muted);margin-top:2px}
+  .sim-basis td:nth-child(2)::before{content:"수작업 ";color:var(--muted);font-weight:700}
+  .sim-basis td:nth-child(3)::before{content:"→ 도구 사용 후 ";color:var(--muted);font-weight:700}
+  .sim-goto{margin-left:0;flex:1 1 100%}
+}
+
 /* footer — 3열(서비스·자료/출처·정보) */
 footer.site{border-top:1px solid var(--line);padding:38px 0 40px;font-size:.9rem;color:var(--muted);background:linear-gradient(180deg,#f7f4ed 0%,#fbfaf7 100%)}
 footer.site .fgrid{display:grid;grid-template-columns:1.05fr 1.25fr 1fr;gap:28px 34px;align-items:start}
@@ -453,6 +563,8 @@ p.fine,p.chint,p.note,p.req,p.pghint,p.dist-note,p.dist-title,p.pdoc-note,
 p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
 .pchain .cdesc,.pdoc-h p,.phead p,
 .step p,.combo .box li,.pgwarn li,
+p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
+.sim-kpi em,.sim-kpi i,.sim-srvcard span,.sim-srvcard em,.sim-basis td,.sim-basis td small,
 .tooltable td.tsum,.tooltable .tsum,.tooltable td.tname,.tooltable .tbtn{font-size:15px;line-height:1.62}
 
 @media (max-width:1040px){
@@ -583,6 +695,7 @@ p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
     <nav class="top" aria-label="주요 메뉴">
       <a href="#catalog">카탈로그</a>
       <a href="#playground">실시간 체험</a>
+      <a href="#savings">도입 효과</a>
       <a href="#studio" class="hide-sm">상태·설정</a>
       <a href="#presets">기관별 워크플로</a>
       <a href="#how" class="hide-sm">설치 3단계</a>
@@ -747,6 +860,44 @@ p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
     </div>
   </section>
 
+  <section class="band savings" id="savings">
+    <div class="wrap">
+      <div class="kicker">🧮 도입 효과 · Before / After</div>
+      <h2>월 처리 건수를 넣으면, 줄어드는 시간이 나옵니다</h2>
+      <p class="sect">기관 규모와 월간 <b>기록물 조회·분류 건수</b>를 고르면 수작업 대비 예상 절감 시간과 그 <b>산출 근거·한계</b>, 지금 규모에 맞는 <b>추천 MCP 조합</b>이 그 자리에서 계산됩니다. 같은 입력으로 <b>도입 효과·보안 심의 체크리스트(.doc)</b>를 내려받아 결재에 붙이세요. 계산도 문서 생성도 <b>이 브라우저 안에서만</b> 일어납니다(외부 전송 0건).</p>
+      <div class="sim">
+        <div class="sim-form">
+          <fieldset class="sim-fs">
+            <legend>1 · 기관 규모</legend>
+            <div class="sim-sizes" id="simsizes" role="radiogroup" aria-label="기관 규모"></div>
+          </fieldset>
+          <div class="sim-fs">
+            <label class="sim-lb" for="simn">2 · 월간 기록물 조회·분류 건수</label>
+            <div class="sim-in">
+              <input id="simn" type="number" min="1" max="20000" step="10" value="300" inputmode="numeric" autocomplete="off">
+              <span class="sim-unit">건 / 월</span>
+            </div>
+            <div class="sim-chips" id="simchips" role="group" aria-label="자주 쓰는 건수"></div>
+            <p class="sim-hint">1건 = 기록 1건을 찾아 소장처·권리를 확인하고 주제·기능으로 분류하는 일. 검색어 입력 횟수가 아니라 이 단위로 셉니다.</p>
+          </div>
+          <div class="sim-fs">
+            <p class="sim-lb">3 · 문서에 넣을 기관명·담당자 <i>선택</i></p>
+            <div class="sim-id">
+              <div class="sim-fld"><label for="simorg">기관명</label><input id="simorg" type="text" maxlength="60" placeholder="예: 국가기록원 공공기록관리과" autocomplete="organization"></div>
+              <div class="sim-fld"><label for="simowner">담당자</label><input id="simowner" type="text" maxlength="40" placeholder="예: 홍길동 주무관"></div>
+            </div>
+          </div>
+          <div class="sim-dl">
+            <button class="btn" type="button" id="simdoc">📑 도입 효과·보안 심의 체크리스트(.doc)</button>
+            <span class="sim-status" id="simstatus" aria-live="polite">A4 공문서형 · UTF-8 BOM · WordprocessingML · 결재란 포함. 계산 결과와 보안 점검 29개 항목이 함께 들어갑니다.</span>
+          </div>
+        </div>
+        <div class="sim-out" id="simout" aria-live="polite"></div>
+      </div>
+      <p class="fine">건당 소요 시간은 업무를 조회·분류 두 단계로 나눠 잡은 <b>가정값</b>이며 실측값이 아닙니다. 계산은 조회·분류만 세고, 결재·이관·처분 심의 시간은 넣지 않았습니다. 4~8주 시범 운영에서 20건 표본으로 실측해 바꿔 쓰는 것을 권합니다.</p>
+    </div>
+  </section>
+
   <section class="band presets" id="presets">
     <div class="wrap">
       <div class="kicker">🎯 Role Presets · 1-Click Bundle</div>
@@ -754,7 +905,7 @@ p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
       <p class="sect">네 갈래 중 하나를 고르면 <b>최적 MCP 조합</b>, <b>단계별 프롬프트 체인 3종</b>, 그리고 그대로 쓰는 <code>.mcp.json</code>·<code>CLAUDE.md</code>가 만들어집니다. 두 파일은 <b>이 브라우저 안에서만</b> 생성되고 어디로도 전송되지 않습니다. 각 프롬프트는 복사해 바로 붙여 넣을 수 있습니다.</p>
       <div class="ptabs" id="ptabs" role="tablist" aria-label="기관·역할 선택 — 프리셋 4종"></div>
       <div class="pcard" id="ppanel" role="tabpanel" tabindex="0" aria-live="polite"></div>
-      <p class="fine">내려받는 <code>CLAUDE.md</code>는 범용 지침입니다. 기관 내규·개인정보 규정이 있으면 그 조항을 파일 위에 덧붙여 우선 적용하세요. 프롬프트의 ‘우리 기관’·‘○○동’은 실제 명칭으로 바꿔 씁니다.<br>같은 프리셋으로 <b>내부 도입 보고·품의에 그대로 붙는</b> <a href="#presets">기관 도입 검토서·보안 점검표(.doc)</a>도 바로 내려받을 수 있습니다 — A4 공문서형 · UTF-8 BOM · WordprocessingML · 외부 전송 0건.</p>
+      <p class="fine">내려받는 <code>CLAUDE.md</code>는 범용 지침입니다. 기관 내규·개인정보 규정이 있으면 그 조항을 파일 위에 덧붙여 우선 적용하세요. 프롬프트의 ‘우리 기관’·‘○○동’은 실제 명칭으로 바꿔 씁니다.<br>같은 프리셋으로 <b>내부 도입 보고·품의에 그대로 붙는</b> <a href="#presets">기관 도입 검토서·보안 점검표(.doc)</a>도 바로 내려받을 수 있습니다 — A4 공문서형 · UTF-8 BOM · WordprocessingML · 외부 전송 0건. 도입 효과 숫자까지 함께 보고 결재에 올리려면 <a href="#savings">도입 효과 시뮬레이터</a>에서 <b>도입 효과·보안 심의 체크리스트(.doc)</b>를 내려받으세요.</p>
     </div>
   </section>
 
@@ -900,7 +1051,7 @@ p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
         <p class="fnote">만든 사람 — <b>송창기</b> · 국가기록원 기록관리교육센터(인공지능)</p>
         <p class="fnote">문의 — warpies@gmail.com</p>
         <p class="fnote">이용 — 플러그인 무료 · 코드 MIT · 문서 CC BY 4.0</p>
-        <p class="fvers"><b>v1.13.0</b><span>최종 갱신 2026-12-05</span></p>
+        <p class="fvers"><b>v1.14.0</b><span>최종 갱신 2026-12-06</span></p>
       </div>
     </div>
     <div class="fbase">
@@ -1136,5 +1287,6 @@ p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
 <script src="live-playground.js" defer></script>
 <script src="workflow-presets.js" defer></script>
 <script src="intro-report.js" defer></script>
+<script src="effect-sim.js" defer></script>
 </body>
 </html>
