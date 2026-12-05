@@ -765,8 +765,10 @@
         }
         var note = $("pdlnote");
         if (note) {
-          note.innerHTML = "저장했습니다 · <b>" + (btn.getAttribute("data-dl") === "mcp" ? ".mcp.json" : "CLAUDE.md") +
-            "</b> · 프로젝트 루트에 두세요. 다시 누르면 같은 파일을 새로 만듭니다.";
+          var isMcp = btn.getAttribute("data-dl") === "mcp";
+          note.innerHTML = "저장했습니다 · <b>" + (isMcp ? ".mcp.json" : "CLAUDE.md") + "</b>" +
+            (isMcp ? " — 브라우저가 <code>mcp.json</code>으로 저장했다면 이름을 <code>.mcp.json</code>으로 바꿔 주세요." : " — 프로젝트 루트에 두면 Claude Code가 이 지침을 읽습니다.") +
+            " 다시 누르면 같은 파일을 새로 만듭니다.";
         }
       });
     });
