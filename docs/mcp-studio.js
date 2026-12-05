@@ -1110,8 +1110,13 @@
     for (var k = 0; k < rest; k += 1) { out[order[k % order.length].i] += 1; }
     return out;
   }
+  function mobileBar() {
+    try { return window.matchMedia("(max-width:720px)").matches; } catch (e) { return false; }
+  }
   function barHtml(items, total, kind) {
     var ps = pcts(items.map(function (x) { return x.n; }));
+    /* 390px: 조각 폭을 비율 그대로 두고(정직한 100% 막대) 누름은 44px 범례 버튼이 맡는다 */
+    var flat = mobileBar();
     return items.map(function (x, i) {
       if (!x.n) { return ""; }
       var share = total ? x.n / total : 0;
@@ -1122,7 +1127,7 @@
       inner += '<span class="seg-p">' + ps[i] + "%</span>";
       var title = x.label + " · " + x.n + "종 · " + ps[i] + "%";
       var style = ' style="flex:' + x.n + ' 1 0;background:' + x.color + '"';
-      if (kind === "ro") {
+      if (kind === "ro" || flat) {
         return '<span class="' + cls + '"' + style + ' title="' + esc(title) + '">' + inner + "</span>";
       }
       return '<button type="button" class="' + cls + '" data-' + (kind === "srv" ? "dsrv" : "dgrp") + '="' + esc(x.key) +
@@ -1206,6 +1211,13 @@
       var gBtn = el.closest ? el.closest("[data-dgrp]") : null;
       if (gBtn) { setGroupFilter(gBtn.getAttribute("data-dgrp")); return; }
     });
+  }
+  var distMq = null;
+  try { distMq = window.matchMedia("(max-width:720px)"); } catch (e) { distMq = null; }
+  if (distMq) {
+    var onDistMq = function () { renderDist(); };
+    if (distMq.addEventListener) { distMq.addEventListener("change", onDistMq); }
+    else if (distMq.addListener) { distMq.addListener(onDistMq); }
   }
   var distClear = $("distClear");
   if (distClear) {

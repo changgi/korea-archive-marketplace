@@ -564,7 +564,10 @@ p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
   .dist-track{height:44px}
   .dist-seg{min-height:44px}
   .pick{padding:12px}
-  .pick input{width:24px;height:24px;margin-top:0}
+  /* ⑥ 체크박스도 44×44 히트 영역 — 겉모양은 22px 커스텀 박스(가운데 정렬) */
+  .pick input{width:44px;height:44px;margin:-10px -12px -10px -8px;padding:0;border:0;flex:none;cursor:pointer;border-radius:12px;-webkit-appearance:none;appearance:none;background:transparent center/22px 22px no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='0.75' y='0.75' width='20.5' height='20.5' rx='6' fill='%23fff' stroke='%23a9a294' stroke-width='1.5'/%3E%3C/svg%3E")}
+  .pick input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='6' fill='%231f4e79'/%3E%3Cpath d='M5.6 11.4l3.6 3.6 7.2-7.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .pick input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .copy{top:6px;right:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.pgload .dot{animation:none}}
@@ -772,7 +775,7 @@ p.lc-msg,p.lc-sub,p.psprompt,p.pgbasis,p.pg-meta,p.pg-lead,
       <div class="dist" id="toolDist" aria-label="45도구 서버·기능군·읽기전용 분포 요약">
         <div class="dist-head">
           <p class="dist-title"><span class="k">DISTRIBUTION</span>📊 45도구 분포 요약<b id="distTotal">45 / 45종</b></p>
-          <p class="dist-note">표에 보이는 도구 기준 · 막대 조각이나 범례를 누르면 그 조건만 남습니다 · 다시 누르면 해제</p>
+          <p class="dist-note">표에 보이는 도구 기준 · 막대는 비율 그대로, 범례를 누르면 그 조건만 남습니다 · 다시 누르면 해제</p>
         </div>
         <div class="dist-row">
           <div class="dist-label"><span>서버</span><em id="distServerNote">3개 서버</em></div>
