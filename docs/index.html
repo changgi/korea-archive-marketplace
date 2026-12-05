@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그</title>
-<meta name="description" content="한국 기록을 찾고, 읽고, 결과물까지 만드는 기록관리 AI 도구 카탈로그. Claude 플러그인 1종과 원격 MCP 3종(korea-archive-mcp·archive-tools·archive-bm-tools)의 설치 명령을 한 번에 복사하고, 설치 없이 브라우저에서 직접 호출하는 실시간 체험·실시간 상태·도구 45종 탐색·1클릭 CLI 설치를 제공합니다.">
+<meta name="description" content="한국 기록을 찾고, 읽고, 결과물까지 만드는 기록관리 AI 도구 카탈로그. Claude 플러그인 1종과 원격 MCP 3종(korea-archive-mcp·archive-tools·archive-bm-tools)의 설치 명령을 한 번에 복사하고, 설치 없이 브라우저에서 직접 호출하는 실시간 체험·실시간 상태·도구 45종 탐색·1클릭 CLI 설치·기관별 워크플로 프리셋(.mcp.json·CLAUDE.md 번들)을 제공합니다.">
 <meta property="og:title" content="기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그">
 <meta property="og:description" content="43개 문서고 통합검색, 고문서 빈칸 추정, 법정 보존기간 — 설치 없이 브라우저에서 직접 호출해 보는 실시간 MCP 체험과 도구 45종 탐색·1클릭 CLI 설치.">
 <meta property="og:type" content="website">
@@ -304,12 +304,71 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
 .instrow pre{margin:0;padding:11px 12px;overflow:auto;max-height:140px}
 .instrow code{font-family:var(--mono);font-size:.76rem;color:#242a31;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0;line-height:1.6}
 
+/* role presets */
+.presets{background:#f5f2ea;border-top:0;margin-top:0}
+.presets .sect code,.presets .fine code,.pcard code,.padd code{font-family:var(--mono);font-size:.85em;background:#eae5da;padding:2px 6px;border-radius:5px;color:#242a31}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.ptab{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:13px 14px;cursor:pointer;font-family:inherit;box-shadow:var(--shadow);min-width:0;transition:border-color .15s,box-shadow .15s}
+.ptab:hover{border-color:#cfc7b7}
+.ptab[aria-selected="true"]{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(31,78,121,.08)}
+.ptab .pn{font-size:.68rem;font-weight:800;letter-spacing:.07em;color:var(--accent-2);text-transform:uppercase}
+.ptab b{font-size:.93rem;color:var(--ink);line-height:1.35}
+.ptab .ps{font-size:.74rem;color:var(--muted);line-height:1.4}
+.ptab .pst{font-size:.69rem;font-weight:800;color:var(--green);margin-top:3px}
+.pcard{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.phead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.pkick{font-size:.71rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-2)}
+.phead h3{font-family:var(--serif);font-size:1.3rem;line-height:1.42;color:var(--ink);font-weight:800;margin:6px 0 8px;letter-spacing:-.01em}
+.phead p{font-size:.92rem;color:var(--body);max-width:660px}
+.pmeta{display:flex;gap:6px;flex-wrap:wrap}
+.pmeta span{background:#f7f5f0;border:1px solid var(--line-soft);border-radius:999px;padding:5px 11px;font-size:.75rem;color:var(--body);white-space:nowrap}
+.pmeta b{color:var(--ink)}
+.pcombo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.psrv{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fbfaf7;display:flex;flex-direction:column;gap:3px;min-width:0}
+.psrv b{font-family:var(--mono);font-size:.79rem;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.psrv span{font-size:.76rem;color:var(--muted);line-height:1.45}
+.psrv em{font-style:normal;font-size:.67rem;font-weight:800;color:var(--accent);background:var(--blue-bg);border-radius:5px;padding:2px 6px;align-self:flex-start;margin-top:3px}
+.padd{margin-top:10px;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.6}
+.pdl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.pdl .btn{display:inline-flex;align-items:center;gap:7px}
+.pdl .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.pdl .btn.primary:hover{background:#19405f;border-color:#19405f}
+.pdlnote{font-size:.77rem;color:var(--muted);line-height:1.6;flex:1 1 100%;min-width:0}
+.pchains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;align-items:start}
+.pchain{border:1px solid var(--line);border-radius:13px;background:#fbfaf7;padding:15px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pchain header{display:flex;flex-direction:column;gap:4px}
+.pchain .cn{font-size:.67rem;font-weight:800;letter-spacing:.07em;color:var(--accent);text-transform:uppercase}
+.pchain h4{font-size:.97rem;color:var(--ink);font-weight:800;line-height:1.4}
+.pchain .cdesc{font-size:.78rem;color:var(--muted);line-height:1.5}
+.psteps{list-style:none;display:flex;flex-direction:column;gap:9px}
+.pstep{background:#fff;border:1px solid var(--line-soft);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pshead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.psnum{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;background:var(--ink);color:#fff;font-size:.66rem;font-weight:800;flex:none}
+.pshead b{font-size:.82rem;color:var(--ink)}
+.pshead .pstools{font-family:var(--mono);font-size:.64rem;color:#5b5140;background:#f2eee5;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.psprompt{font-size:.82rem;line-height:1.62;color:var(--body);background:#fcfbf7;border-left:2px solid var(--accent-2);border-radius:0 6px 6px 0;padding:6px 9px;overflow-wrap:anywhere}
+.psacts{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.psout{font-size:.72rem;color:var(--muted);line-height:1.5;flex:1 1 140px}
+.pchain>.mini{align-self:flex-start}
+.pmd{margin-top:18px;border:1px solid var(--line);border-radius:11px;background:#fbfaf7;overflow:hidden}
+.pmd summary{padding:11px 14px;font-size:.82rem;font-weight:800;color:var(--accent);cursor:pointer;background:#f6f4ef;list-style:none}
+.pmd summary::-webkit-details-marker{display:none}
+.pmd summary::before{content:"▸";margin-right:6px;color:var(--muted)}
+.pmd[open] summary::before{content:"▾"}
+.pmd pre{margin:0;padding:14px;max-height:420px;overflow:auto;background:#fff}
+.pmd code{font-family:var(--mono);font-size:.74rem;line-height:1.7;color:#242a31;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0}
+
 /* footer */
 footer.site{border-top:1px solid var(--line);padding:30px 0 44px;font-size:.86rem;color:var(--muted)}
 footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
 
+@media (max-width:1040px){
+  .pchains{grid-template-columns:1fr 1fr}
+}
 @media (max-width:900px){
   .livegrid{grid-template-columns:1fr}
+  .ptabs{grid-template-columns:1fr 1fr}
+  .pcombo{grid-template-columns:1fr}
 }
 @media (max-width:820px){
   .picks{grid-template-columns:1fr}
@@ -356,6 +415,14 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
   .card h3{font-size:1.12rem}
   .snippet pre{font-size:.76rem}
   section.band{padding:40px 0}
+  .pcard{padding:16px;border-radius:13px}
+  .phead h3{font-size:1.14rem}
+  .ptab{padding:11px 12px}
+  .ptab b{font-size:.85rem}
+  .pchains{grid-template-columns:1fr}
+  .pdl .btn{flex:1 1 100%;justify-content:center}
+  .pmd pre{max-height:320px}
+  .pmd code{font-size:.68rem}
 }
 @media (max-width:900px){
   .pgwrap,.installer .inst{grid-template-columns:1fr}
@@ -393,7 +460,8 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
     <nav class="top" aria-label="주요 메뉴">
       <a href="#catalog">카탈로그</a>
       <a href="#playground">실시간 체험</a>
-      <a href="#studio">상태·설정</a>
+      <a href="#studio" class="hide-sm">상태·설정</a>
+      <a href="#presets">기관별 워크플로</a>
       <a href="#how" class="hide-sm">설치 3단계</a>
       <a href="guide.html">연동 가이드</a>
       <a href="plugin-guide.html" class="hide-sm">플러그인 소개</a>
@@ -412,6 +480,7 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
         <span>정식 플러그인 <b>1</b></span>
         <span>연동 원격 MCP <b>3</b></span>
         <span>설치 없이 <b>실시간 체험</b></span>
+        <span>기관별 프리셋 <b>4</b></span>
         <span>전문 스킬 <b>11종</b></span>
         <span>검색 채널 <b>43</b></span>
         <span>무료 · MIT</span>
@@ -551,7 +620,18 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
           <div class="outbox"><div class="fname" id="instfname">.mcp.json</div><pre><code id="instfile"></code></pre></div>
         </div>
       </div>
-      <p class="fine">설정 파일을 통째로 조립하려면 위 <a href="#generator">설정 조립대</a>를, 이미 쓰는 클라이언트에 붙이기만 하려면 이 명령을 쓰세요. 기관 PC에서 외부 주소가 막혀 있으면 <a href="guide.html#offline">오프라인 설치</a>를 보세요.</p>
+      <p class="fine">설정 파일을 통째로 조립하려면 위 <a href="#generator">설정 조립대</a>를, 이미 쓰는 클라이언트에 붙이기만 하려면 이 명령을 쓰세요. 기관·역할 단위로 서버와 프롬프트를 한 번에 받으려면 <a href="#presets">기관별 워크플로 프리셋</a>을 보세요. 기관 PC에서 외부 주소가 막혀 있으면 <a href="guide.html#offline">오프라인 설치</a>를 보세요.</p>
+    </div>
+  </section>
+
+  <section class="band presets" id="presets">
+    <div class="wrap">
+      <div class="kicker">🎯 Role Presets · 1-Click Bundle</div>
+      <h2>기관·역할을 고르면, 붙일 서버와 프롬프트가 나옵니다</h2>
+      <p class="sect">네 갈래 중 하나를 고르면 <b>최적 MCP 조합</b>, <b>단계별 프롬프트 체인 3종</b>, 그리고 그대로 쓰는 <code>.mcp.json</code>·<code>CLAUDE.md</code>가 만들어집니다. 두 파일은 <b>이 브라우저 안에서만</b> 생성되고 어디로도 전송되지 않습니다. 각 프롬프트는 복사해 바로 붙여 넣을 수 있습니다.</p>
+      <div class="ptabs" id="ptabs" role="tablist" aria-label="기관·역할 선택 — 프리셋 4종"></div>
+      <div class="pcard" id="ppanel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+      <p class="fine">내려받는 <code>CLAUDE.md</code>는 범용 지침입니다. 기관 내규·개인정보 규정이 있으면 그 조항을 파일 위에 덧붙여 우선 적용하세요. 프롬프트의 ‘우리 기관’·‘○○동’은 실제 명칭으로 바꿔 씁니다.</p>
     </div>
   </section>
 
@@ -881,5 +961,6 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-
 </script>
 <script src="mcp-studio.js" defer></script>
 <script src="live-playground.js" defer></script>
+<script src="workflow-presets.js" defer></script>
 </body>
 </html>
