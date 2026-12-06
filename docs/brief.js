@@ -176,7 +176,7 @@
       b.push("<table class=\"grp\">" + g + "</table>");
     }
     b.push("<ul>" +
-      "<li><b>전 도구 읽기 전용</b> — " + totalTools + " / " + totalTools + "종 readOnlyHint=true, 쓰기·삭제·변경 권한 없음(2026-12-05 tools/list 실응답 확인).</li>" +
+      "<li><b>전 도구 읽기 전용</b> — " + totalTools + " / " + totalTools + "종 readOnlyHint=true, 쓰기·삭제·변경 권한 없음(2026-12-06 tools/list 실응답 확인).</li>" +
       "<li><b>보내는 것</b> — 검색어·문서 ID 등 질의 값뿐. 기록물 원문·대장 파일·기관 계정·API 키는 보내지 않으며, 연결 " + servers.length + "개 도메인 모두 HTTPS입니다.</li>" +
       "<li><b>만드는 곳</b> — 이 브리핑·설정 파일·점검표·패키지가 모두 브라우저에서 만들어집니다(외부 전송 0B). 남은 " + sec.count + "항목의 판정란은 첨부 점검표에서 ☑로 바꿔 붙입니다.</li>" +
       "</ul>");
@@ -275,7 +275,7 @@
       b.push("<table class=\"grp\">" + g + "</table>");
     }
     b.push("<ul>" +
-      "<li><b>All tools read-only</b> — " + totalTools + " of " + totalTools + " answer readOnlyHint=true, with no write, delete or update rights (tools/list, 2026-12-05).</li>" +
+      "<li><b>All tools read-only</b> — " + totalTools + " of " + totalTools + " answer readOnlyHint=true, with no write, delete or update rights (tools/list, 2026-12-06).</li>" +
       "<li><b>What leaves the site</b> — only query values such as search terms and document IDs; record images, ledgers, accounts and API keys are never sent. All " + servers.length + " endpoints are HTTPS.</li>" +
       "<li><b>Where documents are made</b> — this brief, the configuration files, the checklist and the package are built inside the browser (0 B sent out). The remaining " + sec.count + " items are ticked in the attached checklist.</li>" +
       "</ul>");
