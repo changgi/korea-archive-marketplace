@@ -48,10 +48,8 @@ KST = timezone(timedelta(hours=9))
 DESKTOP = (1920, 1080)
 MOBILE = (390, 844)
 
-UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-)
+# 이 저장소는 브라우저 위장 UA를 금지한다(CLAUDE.md 접근 원칙). 감사는 Playwright 기본 UA로 돌린다.
+UA = None
 
 # 헤드리스 환경에서만 생기는 잡음 — 점수에서 제외하고 리포트에만 남긴다.
 IGNORE_PATTERNS = [
@@ -586,14 +584,16 @@ def fetch_css_text(context, sheets) -> tuple[str, int]:
 # ──────────────────────────────────────────────────────────────────────────────
 
 def audit_viewport(browser, url: str, width: int, height: int, args, label: str) -> dict:
-    context = browser.new_context(
+    ctx_opts = dict(
         viewport={"width": width, "height": height},
         device_scale_factor=1,
         locale="ko-KR",
         reduced_motion="no-preference",
-        user_agent=args.user_agent or UA,
         ignore_https_errors=True,
     )
+    if args.user_agent or UA:
+        ctx_opts["user_agent"] = args.user_agent or UA
+    context = browser.new_context(**ctx_opts)
     page = context.new_page()
     page.set_default_timeout(args.timeout * 1000)
 
