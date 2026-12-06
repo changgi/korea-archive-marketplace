@@ -3,6 +3,14 @@
 (function () {
   "use strict";
 
+  /* 화면 언어 — CSV 열 이름·파일명·안내문도 같은 언어를 따른다 */
+  function isEn() { return !!(window.KAM_I18N && window.KAM_I18N.isEn && window.KAM_I18N.isEn()); }
+  function tr(s) {
+    if (!isEn()) { return s; }
+    var d = window.KAM_EN || {};
+    return d[s] != null ? d[s] : s;
+  }
+
   var SERVERS = [
  {
   "id": "kam",
@@ -1033,61 +1041,61 @@
 
   /* ---------- 분포 요약 바 · 보안 점검표 CSV ---------- */
   var GROUPS = [
-    { id: "search", label: "검색·발굴", color: "#1f4e79", hint: "문서고 검색·채굴" },
-    { id: "doc", label: "고문서 판독", color: "#6d4b8f", hint: "판독·번역·빈칸 추정" },
-    { id: "hold", label: "소장처·자료관", color: "#1f7a45", hint: "소장처·문서 목록" },
-    { id: "right", label: "권리·활용", color: "#b0561b", hint: "권리 판정·수집·보고서" },
-    { id: "ret", label: "보존기간·이관", color: "#0e7490", hint: "법정 보존·이관 계산" },
-    { id: "meta", label: "안내·상태", color: "#5f6672", hint: "현황·점검" }
+    { id: "search", label: "검색·발굴", label_en: "Search · discovery", color: "#1f4e79", hint: "문서고 검색·채굴", hint_en: "Archive search and mining" },
+    { id: "doc", label: "고문서 판독", label_en: "Document reading", color: "#6d4b8f", hint: "판독·번역·빈칸 추정", hint_en: "Reading, translation, lacuna estimation" },
+    { id: "hold", label: "소장처·자료관", label_en: "Holdings · collections", color: "#1f7a45", hint: "소장처·문서 목록", hint_en: "Holders and document lists" },
+    { id: "right", label: "권리·활용", label_en: "Rights · reuse", color: "#b0561b", hint: "권리 판정·수집·보고서", hint_en: "Rights, collection, reports" },
+    { id: "ret", label: "보존기간·이관", label_en: "Retention · transfer", color: "#0e7490", hint: "법정 보존·이관 계산", hint_en: "Statutory retention and transfer" },
+    { id: "meta", label: "안내·상태", label_en: "About · status", color: "#5f6672", hint: "현황·점검", hint_en: "Status and checks" }
   ];
   var SRV_COLOR = { kam: "#1f4e79", at: "#8a5a14", bm: "#1f7a45" };
   /* 기능군·활용 시나리오는 45종 도구를 사람이 읽고 묶은 값입니다. */
   var TOOL_META = {
-    "kam/tna_search": { g: "search", u: "영국 문서고에서 임진강·장진호 등 한국 관련 기록 찾기" },
-    "kam/tna_adjacent_mine": { g: "search", u: "확인된 TNA 참조번호 주변의 미발굴 파일 캐내기" },
-    "kam/nara_search": { g: "search", u: "미국 NARA에서 6·25 기록을 기록군 단위로 찾기" },
-    "kam/ia_search": { g: "search", u: "archive.org에서 옛 간행물·사진 찾기" },
-    "kam/gallica_search": { g: "search", u: "프랑스 Gallica에서 19세기 한국 자료 찾기" },
-    "kam/europeana_search": { g: "search", u: "유럽 58개국 통합 검색으로 사진·지도 찾기" },
-    "kam/query_bank": { g: "meta", u: "발굴 키워드 원장과 검증 대기열 점검" },
-    "kam/judge_rights": { g: "right", u: "찾은 기록의 권리 등급(A~D)·공공누리 판정" },
-    "kam/report_template": { g: "right", u: "매거진급 발굴 보고서 초안 만들기" },
-    "kam/nedb_search": { g: "search", u: "한국사DB에서 조문·등록류 원문 확인" },
-    "kam/archives_search": { g: "search", u: "국가기록원 OpenAPI로 공식 기록 찾기" },
-    "kam/nlk_search": { g: "search", u: "국립중앙도서관 소장자료·고신문 찾기" },
-    "kam/seoul_archives_search": { g: "search", u: "서울기록원 기록 단위 검색·상세 판독" },
-    "kam/warmemo_search": { g: "search", u: "전쟁기념관 아카이브 분류별 자료 찾기" },
-    "kam/koreanwar_search": { g: "search", u: "6·25 아카이브 5.5만 건 사건·부대별 검색" },
-    "kam/koreanwar_item": { g: "search", u: "찾은 6·25 자료의 상세·인접 기록 확인" },
-    "kam/foia_search": { g: "search", u: "정보공개 청구·공개 기록으로 행정 이슈 확인" },
-    "kam/scrape_plan": { g: "right", u: "대상 사이트 robots.txt 확인 후 수집 계획 세우기" },
-    "kam/cross_search": { g: "search", u: "여러 문서고를 한 질의로 검색해 중복 병합" },
-    "kam/source_profile": { g: "hold", u: "기관별 자료·이용 구조 프로파일 정리" },
-    "at/curation_search": { g: "doc", u: "고문서 200편에서 인물·유형·연대로 문서 찾기" },
-    "at/curation_item": { g: "doc", u: "문서 한 건의 판독·번역·해제 전문 읽기" },
-    "at/curation_episode": { g: "doc", u: "한 편의 구성과 전시·수업 산출물 확인" },
-    "at/curation_people": { g: "doc", u: "인물 258명이 등장하는 문서·편 찾기" },
-    "at/curation_timeline": { g: "doc", u: "연도 범위로 그 시대 문서를 시간순으로 보기" },
-    "at/curation_quotes": { g: "doc", u: "인용할 원문 문장과 현대어 풀이 찾기" },
-    "at/doc_type": { g: "doc", u: "낯선 고문서 유형의 뜻과 읽는 법 확인" },
-    "at/curation_lacuna": { g: "doc", u: "훼손 빈칸(□)의 추정 후보와 근거 확인" },
-    "at/curation_stats": { g: "meta", u: "데이터 규모·분포·지문(SHA-256) 확인" },
-    "at/aks_catalog": { g: "hold", u: "한국고문서자료관 소장처 173곳 보기" },
-    "at/aks_find": { g: "hold", u: "소장처 이름으로 자료관 찾기" },
-    "at/aks_manifest": { g: "hold", u: "소장처 안 문서 목록 실시간 확인" },
-    "at/health": { g: "meta", u: "archive-tools 버전·데이터 상태 점검" },
-    "bm/retention_search": { g: "ret", u: "업무 문서의 법정 보존기간 찾기" },
-    "bm/retention_row": { g: "ret", u: "그 조항의 원문 문장·기산·의무자 확인" },
-    "bm/retention_law": { g: "ret", u: "법령 하나의 보존기간을 조문 순서로 보기" },
-    "bm/retention_compare": { g: "ret", u: "기관 기준표를 법정 최소와 대조" },
-    "bm/retention_delegation": { g: "ret", u: "법률→시행령→시행규칙 위임 사슬 추적" },
-    "bm/retention_history": { g: "ret", u: "생산 당시 판본의 보존기간 확인" },
-    "bm/transfer_schedule": { g: "ret", u: "기록물철 이관 기한·경과조치 계산" },
-    "bm/bm_batch_judge": { g: "ret", u: "50건까지 이관·평가심의·보류 일괄 판정" },
-    "bm/standard_lookup": { g: "ret", u: "표준·지침·KS·해외표준 근거 찾기" },
-    "bm/skill_catalog": { g: "meta", u: "기록관리 스킬 45종·시나리오 8종 안내" },
-    "bm/bm_stats": { g: "meta", u: "보존기간 데이터 규모·지문 확인" },
-    "bm/health": { g: "meta", u: "archive-bm-tools 상태 점검" }
+    "kam/tna_search": { g: "search", u: "영국 문서고에서 임진강·장진호 등 한국 관련 기록 찾기", u_en: "Find Korea-related records in the UK archives — Imjin River, Chosin Reservoir and more" },
+    "kam/tna_adjacent_mine": { g: "search", u: "확인된 TNA 참조번호 주변의 미발굴 파일 캐내기", u_en: "Dredge undiscovered files around a verified TNA reference" },
+    "kam/nara_search": { g: "search", u: "미국 NARA에서 6·25 기록을 기록군 단위로 찾기", u_en: "Find Korean War records in NARA by record group" },
+    "kam/ia_search": { g: "search", u: "archive.org에서 옛 간행물·사진 찾기", u_en: "Find old publications and photographs on archive.org" },
+    "kam/gallica_search": { g: "search", u: "프랑스 Gallica에서 19세기 한국 자료 찾기", u_en: "Find 19th-century Korea material in Gallica, France" },
+    "kam/europeana_search": { g: "search", u: "유럽 58개국 통합 검색으로 사진·지도 찾기", u_en: "Find photographs and maps through a 58-country European search" },
+    "kam/query_bank": { g: "meta", u: "발굴 키워드 원장과 검증 대기열 점검", u_en: "Check the discovery keyword ledger and the verification queue" },
+    "kam/judge_rights": { g: "right", u: "찾은 기록의 권리 등급(A~D)·공공누리 판정", u_en: "Judge the rights grade (A–D) and KOGL type of a record found" },
+    "kam/report_template": { g: "right", u: "매거진급 발굴 보고서 초안 만들기", u_en: "Draft a magazine-grade discovery report" },
+    "kam/nedb_search": { g: "search", u: "한국사DB에서 조문·등록류 원문 확인", u_en: "Check articles and registers in the Korean History Database" },
+    "kam/archives_search": { g: "search", u: "국가기록원 OpenAPI로 공식 기록 찾기", u_en: "Find official records through the National Archives OpenAPI" },
+    "kam/nlk_search": { g: "search", u: "국립중앙도서관 소장자료·고신문 찾기", u_en: "Find National Library of Korea holdings and old newspapers" },
+    "kam/seoul_archives_search": { g: "search", u: "서울기록원 기록 단위 검색·상세 판독", u_en: "Search Seoul Metropolitan Archives record units and read details" },
+    "kam/warmemo_search": { g: "search", u: "전쟁기념관 아카이브 분류별 자료 찾기", u_en: "Find War Memorial of Korea archive material by category" },
+    "kam/koreanwar_search": { g: "search", u: "6·25 아카이브 5.5만 건 사건·부대별 검색", u_en: "Search 55,000 Korean War Archives items by event and unit" },
+    "kam/koreanwar_item": { g: "search", u: "찾은 6·25 자료의 상세·인접 기록 확인", u_en: "Inspect one Korean War item and its adjacent records" },
+    "kam/foia_search": { g: "search", u: "정보공개 청구·공개 기록으로 행정 이슈 확인", u_en: "Check administrative issues in disclosed and requested records" },
+    "kam/scrape_plan": { g: "right", u: "대상 사이트 robots.txt 확인 후 수집 계획 세우기", u_en: "Check a site's robots.txt and plan collection" },
+    "kam/cross_search": { g: "search", u: "여러 문서고를 한 질의로 검색해 중복 병합", u_en: "Search several archives with one query and merge duplicates" },
+    "kam/source_profile": { g: "hold", u: "기관별 자료·이용 구조 프로파일 정리", u_en: "Profile an institution's holdings and access structure" },
+    "at/curation_search": { g: "doc", u: "고문서 200편에서 인물·유형·연대로 문서 찾기", u_en: "Find documents across 200 episodes by person, type and year" },
+    "at/curation_item": { g: "doc", u: "문서 한 건의 판독·번역·해제 전문 읽기", u_en: "Read one document's transcription, translation and commentary" },
+    "at/curation_episode": { g: "doc", u: "한 편의 구성과 전시·수업 산출물 확인", u_en: "Review an episode's structure and its exhibition and classroom outputs" },
+    "at/curation_people": { g: "doc", u: "인물 258명이 등장하는 문서·편 찾기", u_en: "Find the documents and episodes of 258 people" },
+    "at/curation_timeline": { g: "doc", u: "연도 범위로 그 시대 문서를 시간순으로 보기", u_en: "See documents of an era in time order by year range" },
+    "at/curation_quotes": { g: "doc", u: "인용할 원문 문장과 현대어 풀이 찾기", u_en: "Find a line to quote with its modern-Korean gloss" },
+    "at/doc_type": { g: "doc", u: "낯선 고문서 유형의 뜻과 읽는 법 확인", u_en: "Check what an unfamiliar document type means and how to read it" },
+    "at/curation_lacuna": { g: "doc", u: "훼손 빈칸(□)의 추정 후보와 근거 확인", u_en: "Review lacuna (□) candidates with their evidence" },
+    "at/curation_stats": { g: "meta", u: "데이터 규모·분포·지문(SHA-256) 확인", u_en: "Check data size, distribution and fingerprint (SHA-256)" },
+    "at/aks_catalog": { g: "hold", u: "한국고문서자료관 소장처 173곳 보기", u_en: "Browse the 173 holding institutions of the Korean Classical Documents Centre" },
+    "at/aks_find": { g: "hold", u: "소장처 이름으로 자료관 찾기", u_en: "Find a holding institution by name" },
+    "at/aks_manifest": { g: "hold", u: "소장처 안 문서 목록 실시간 확인", u_en: "Read the document list inside a holding institution live" },
+    "at/health": { g: "meta", u: "archive-tools 버전·데이터 상태 점검", u_en: "Check archive-tools version and data status" },
+    "bm/retention_search": { g: "ret", u: "업무 문서의 법정 보존기간 찾기", u_en: "Find the statutory retention period for a business document" },
+    "bm/retention_row": { g: "ret", u: "그 조항의 원문 문장·기산·의무자 확인", u_en: "Check that article's source sentence, starting point and responsible party" },
+    "bm/retention_law": { g: "ret", u: "법령 하나의 보존기간을 조문 순서로 보기", u_en: "See one law's retention periods in article order" },
+    "bm/retention_compare": { g: "ret", u: "기관 기준표를 법정 최소와 대조", u_en: "Compare an institutional schedule against the statutory minimum" },
+    "bm/retention_delegation": { g: "ret", u: "법률→시행령→시행규칙 위임 사슬 추적", u_en: "Trace the act to decree to rule delegation chain" },
+    "bm/retention_history": { g: "ret", u: "생산 당시 판본의 보존기간 확인", u_en: "Check the retention period in force when the record was created" },
+    "bm/transfer_schedule": { g: "ret", u: "기록물철 이관 기한·경과조치 계산", u_en: "Calculate a file's transfer deadline and transitional measures" },
+    "bm/bm_batch_judge": { g: "ret", u: "50건까지 이관·평가심의·보류 일괄 판정", u_en: "Judge up to 50 records as transfer, appraisal or hold" },
+    "bm/standard_lookup": { g: "ret", u: "표준·지침·KS·해외표준 근거 찾기", u_en: "Find evidence in standards, guidelines, KS and international standards" },
+    "bm/skill_catalog": { g: "meta", u: "기록관리 스킬 45종·시나리오 8종 안내", u_en: "Browse 45 records-management skills and 8 scenarios" },
+    "bm/bm_stats": { g: "meta", u: "보존기간 데이터 규모·지문 확인", u_en: "Check retention data size and fingerprint" },
+    "bm/health": { g: "meta", u: "archive-bm-tools 상태 점검", u_en: "Check archive-bm-tools status" }
   };
 
   function metaOf(t) { return TOOL_META[t.s + "/" + t.name] || { g: "meta", u: "" }; }
@@ -1256,22 +1264,28 @@
       return { date: d.getFullYear() + "-" + mm + "-" + dd, time: "" };
     }
   }
+  /* 11열 보안 점검표 — 화면 언어에 맞춰 열 이름·값을 바꾼다 */
   function csvRows(list) {
-    var rows = [["번호", "도구명", "서버", "기능군", "읽기전용", "외부 실시간 조회", "상태 변경", "필수 입력", "하는 일", "활용 시나리오", "점검 메모"]];
+    var en = isEn();
+    var rows = [en
+      ? ["No.", "Tool", "Server", "Function group", "Read-only", "Live external query", "State change", "Required input", "What it does", "Typical use", "Check note"]
+      : ["번호", "도구명", "서버", "기능군", "읽기전용", "외부 실시간 조회", "상태 변경", "필수 입력", "하는 일", "활용 시나리오", "점검 메모"]];
     list.forEach(function (t, i) {
       var m = metaOf(t);
       var open = isOpenWorld(t);
+      var g = groupOf(m.g);
       rows.push([
         i + 1,
         t.name,
         byId(t.s) ? byId(t.s).name : t.s,
-        groupOf(m.g).label,
-        "읽기 전용",
-        open ? "openWorldHint=true (외부 조회)" : "openWorldHint=false (내장 데이터)",
-        "없음",
+        en ? (g.label_en || g.label) : g.label,
+        en ? "Read-only" : "읽기 전용",
+        en ? (open ? "openWorldHint=true (external query)" : "openWorldHint=false (built-in data)")
+           : (open ? "openWorldHint=true (외부 조회)" : "openWorldHint=false (내장 데이터)"),
+        en ? "None" : "없음",
         t.req.length ? t.req.join(" · ") : "—",
-        t.sum,
-        m.u,
+        en ? (window.KAM_EN && window.KAM_EN[t.sum] ? window.KAM_EN[t.sum] : t.sum) : t.sum,
+        en ? (m.u_en || m.u) : m.u,
         "readOnlyHint=true · destructiveHint=false"
       ]);
     });
@@ -1287,7 +1301,9 @@
       var t = kstParts();
       var text = buildCsv(list);
       var blob = new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" });
-      var name = "korea-archive-tools-보안점검표_" + t.date + "_" + list.length + "종.csv";
+      var name = isEn()
+        ? "korea-archive-tools-security-checklist_" + t.date + "_" + list.length + "tools.csv"
+        : "korea-archive-tools-보안점검표_" + t.date + "_" + list.length + "종.csv";
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
@@ -1300,7 +1316,9 @@
       var st = $("dlCsvStatus");
       if (st) {
         st.setAttribute("data-keep", "1");
-        st.textContent = "CSV 생성 완료 — " + list.length + "종 · UTF-8 BOM · 외부 전송 0건";
+        st.textContent = isEn()
+          ? "CSV created — " + list.length + " tools · UTF-8 BOM · 0 external transfers"
+          : "CSV 생성 완료 — " + list.length + "종 · UTF-8 BOM · 외부 전송 0건";
       }
     });
   }
@@ -1336,4 +1354,19 @@
 
   renderChips();
   renderTools();
+
+  /* ── 다른 모듈(도입 패키지 .zip)이 같은 자료·엔진을 쓰도록 내보낸다 ── */
+  window.KAM_TOOLS = {
+    list: TOOLS,
+    meta: TOOL_META,
+    groups: GROUPS,
+    servers: SERVERS,
+    groupOf: groupOf,
+    metaOf: metaOf,
+    isOpenWorld: isOpenWorld,
+    csvRows: csvRows,
+    csvCell: csvCell,
+    stamp: kstParts,
+    isEn: isEn
+  };
 })();

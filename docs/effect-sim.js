@@ -641,6 +641,26 @@
     return "기록관리AI_도입효과_보안심의_" + sizeById(state.size).short + "_" + t.iso + ".doc";
   }
 
+  /* ── 다른 모듈(도입 패키지 .zip)이 현재 입력값 그대로 문서를 만들도록 공개 ── */
+  window.KAM_SAVINGS = {
+    build: function () { return buildDoc(); },
+    fileName: function () { return fileName(); },
+    state: function () { return { size: state.size, n: state.n, org: state.org, owner: state.owner }; },
+    numbers: function () {
+      var s = sizeById(state.size);
+      var c = calc(s, state.n);
+      var rec = recommend(s, state.n);
+      return {
+        sizeId: s.id, sizeName: s.name, sizeSub: s.sub, n: state.n, org: state.org, owner: state.owner,
+        mq: c.mq, aq: c.aq, per: c.per, rate: c.rate, year: c.year, first: c.first, netMonth: c.netMonth,
+        days: c.days, fte: c.fte, manualYear: c.manualYear, aiYear: c.aiYear, overhead: s.overhead, learn: s.learn,
+        servers: rec.ids.map(function (id) { return { id: id, name: SERV[id].name, url: SERV[id].url, tools: SERV[id].tools, role: SERV[id].role, sub: SERV[id].sub }; }),
+        securityCount: SEC_COUNT
+      };
+    },
+    fmt: { hm: hm, f1: f1, f2: f2, num: num }
+  };
+
   if (dlBtn) {
     dlBtn.addEventListener("click", function () {
       var xml = buildDoc();

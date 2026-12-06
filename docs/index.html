@@ -9,6 +9,9 @@
 <meta property="og:description" content="43개 문서고 통합검색, 고문서 빈칸 추정, 법정 보존기간 — 설치 없이 브라우저에서 직접 호출하는 실시간 MCP 체험 · 도구 45종 탐색 · 월 처리 건수로 보는 도입 절감 시뮬레이터.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<script>/* 언어 부트스트랩 — 영어가 저장되어 있으면 첫 페인트 전에 감춘다(번역 뒤 i18n.js가 해제) */
+(function(){try{var d=document.documentElement;var q=new URLSearchParams(location.search).get("lang");var l=(q==="en"||q==="ko")?q:localStorage.getItem("kam.lang");if(l==="en"){d.lang="en";d.className+=" en-pending";var s=document.createElement("style");s.textContent="html.en-pending body{visibility:hidden}";document.head.appendChild(s);window.setTimeout(function(){d.classList.remove("en-pending");},3000);}}catch(e){}})();
+</script>
 <style>
 :root{
   --paper:#fbfaf7; --card:#ffffff; --ink:#1a1d22; --body:#3b4049; --muted:#5b6472;
@@ -541,7 +544,8 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
   .sim-basis td:nth-child(4){color:var(--muted);margin-top:2px}
   .sim-basis td:nth-child(2)::before{content:"수작업 ";color:var(--muted);font-weight:700}
   .sim-basis td:nth-child(3)::before{content:"→ 도구 사용 후 ";color:var(--muted);font-weight:700}
-  .sim-goto{margin-left:0;flex:1 1 100%}
+  .sim-goto{margin-left:0;flex:1 1 100%;min-width:0}
+  .sim-goto a{white-space:normal;overflow-wrap:anywhere}
 }
 
 /* footer — 3열(서비스·자료/출처·정보) */
@@ -889,6 +893,7 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
           </div>
           <div class="sim-dl">
             <button class="btn" type="button" id="simdoc">📑 도입 효과·보안 심의 체크리스트(.doc)</button>
+            <button class="btn primary" type="button" id="simzip" title="README·도구 목록·보안 점검표·검토서·절감 문서를 한 번에">📦 도입 검토 패키지(.zip)</button>
             <span class="sim-status" id="simstatus" aria-live="polite">A4 공문서형 · UTF-8 BOM · WordprocessingML · 결재란 포함. 계산 결과와 보안 점검 29개 항목이 함께 들어갑니다.</span>
           </div>
         </div>
@@ -1288,5 +1293,8 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
 <script src="workflow-presets.js" defer></script>
 <script src="intro-report.js" defer></script>
 <script src="effect-sim.js" defer></script>
+<script src="adopt-package.js" defer></script>
+<script src="i18n.ko-en.js" defer></script>
+<script src="i18n.js" defer></script>
 </body>
 </html>

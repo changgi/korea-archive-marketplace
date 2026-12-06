@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Korea Archive 플러그인 — 한국 기록을 찾고, 읽고, 결과물까지</title>
 <meta name="description" content="43개 문서고·채널에서 한국 기록을 찾아 원문·출처·권리를 정리하고 보고서·카드뉴스·논문 각주까지 만드는 무료 Claude 플러그인.">
+<script>/* 언어 부트스트랩 — 영어가 저장되어 있으면 첫 페인트 전에 감춘다(번역 뒤 i18n.js가 해제) */
+(function(){try{var d=document.documentElement;var q=new URLSearchParams(location.search).get("lang");var l=(q==="en"||q==="ko")?q:localStorage.getItem("kam.lang");if(l==="en"){d.lang="en";d.className+=" en-pending";var s=document.createElement("style");s.textContent="html.en-pending body{visibility:hidden}";document.head.appendChild(s);window.setTimeout(function(){d.classList.remove("en-pending");},3000);}}catch(e){}})();
+</script>
 <style>
 :root{
   --paper:#fbfaf7; --card:#ffffff; --ink:#1c1f24; --body:#3a3f47; --muted:#5b6472; --line:#e6e2d9;
@@ -417,5 +420,7 @@ footer .fbase b{color:var(--body);font-weight:700}
   </div>
 </footer>
 
+<script src="i18n.ko-en.js" defer></script>
+<script src="i18n.js" defer></script>
 </body>
 </html>
