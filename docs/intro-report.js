@@ -5,6 +5,8 @@
 (function () {
   "use strict";
 
+  function isEn() { return !!(window.KAM_I18N && window.KAM_I18N.isEn && window.KAM_I18N.isEn()); }
+
   var K = window.KAM_PRESETS;
   var state = { org: "", owner: "" };
   var box = null;
@@ -170,6 +172,7 @@
 
   /* ───────────────────────── 문서 내용 ───────────────────────── */
   var FILE_NAME = { nara: "국가기록원", local: "지방기록관", heritage: "박물관도서관", dev: "개발자" };
+  var FILE_NAME_EN = { nara: "NationalArchives", local: "LocalArchive", heritage: "MuseumLibrary", dev: "Developer" };
   var PRINCIPLE = {
     nara: "영구보존 기록의 원문은 고쳐 쓰지 않는다 — 판독은 원문·교감·가설의 층으로 나누고, 처분·폐기·공개 결정은 담당자 결재로 남긴다.",
     local: "기관 기록물관리기준표가 법정 최소보다 짧으면 그 항목이 최우선 개정 대상이다 — 미달 항목은 근거 조문과 함께 표로 남긴다.",
@@ -194,6 +197,31 @@
       return s.m.url.replace(/^https:\/\//, "").replace(/\/api\/mcp.*$/, "");
     });
     var b = [];
+
+    /* English summary — 영문 화면에서 내려받았을 때 국제 독자를 위해 맨 앞에 붙인다 */
+    if (isEn()) {
+      b.push(para("English summary", { size: 24, b: true, font: FONT_HEAD, color: C_HEAD, before: 180, after: 90, line: 250 }));
+      b.push(para("This adoption review was generated in the browser by the Korea Archive AI Marketplace. " +
+        "It records the servers, tools and workflows an institution would attach, the read-only and local-processing principles, " +
+        "a security and privacy checklist with signature block, and the items a responsible officer must confirm. " +
+        "The sections below are written in Korean, the filing language of Korean public institutions.",
+        { size: 20, after: 100, line: 300 }));
+      b.push(table([2600, CONTENT_W - 2600], [
+        ["Institution", orgShown],
+        ["Contact", ownerShown],
+        ["Preset", "Preset " + p.no + " " + p.en_name + " (" + p.en_sub + ")"],
+        ["Servers", svs.length + " remote MCP servers, " + totalTools + " tools, all read-only"],
+        ["Workflows", chainCount + " prompt chains (" + stepCount + " steps)"],
+        ["Domains", domains.join(", ")],
+        ["Checklist", "Section 5 (adoption) and section 3.2 (institution confirmation)"]
+      ], { head: true }));
+      b.push(para("Principles: the tools only read, judge and calculate; no institutional account, password or API key is sent, " +
+        "and no internal document is uploaded; this document and the configuration files are produced inside the browser " +
+        "(0 bytes sent externally); rights, disposal and disclosure decisions remain with the responsible officer.",
+        { size: 19, after: 120, line: 290 }));
+      b.push(para("", { rule: true, ruleSz: 8, after: 160, line: 200 }));
+    }
+
 
     /* 머리 */
     b.push(para("문서번호: ________-도입검토-____-___          작성일: " + t.dot,
@@ -372,6 +400,7 @@
 
   function fileName(p) {
     var t = kstParts();
+    if (isEn()) { return "institution-adoption-review_" + (FILE_NAME_EN[p.id] || p.id) + "_" + t.iso + ".doc"; }
     return "기관도입검토서_" + (FILE_NAME[p.id] || p.name) + "_" + t.iso + ".doc";
   }
 

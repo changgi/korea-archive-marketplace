@@ -792,7 +792,7 @@ window.KAM_RULES = [
   [/^([\d,\.]+)시간$/u, "$1 h"],
   [/^([\d,\.]+)분$/u, "$1 min"],
   [/^([\d,\.]+)명$/u, "$1 people"],
-  [/^조회 (\d+) → (\d+)분 · 분류 (\d+) → (\d+)분$/u, "Search $1 → $2 min · classify $3 → $4 min"],
+  [/^조회 (\d+) → (\d+)분 · 분류 (\d+) → (\d+)분$/u, "Search $1→$2 min · classify $3→$4 min"],
   [/^수작업 ([\d,\.]+)분 → ([\d,\.]+)분 · ([\d\.]+)%$/u, "Manual $1 min → $2 min · $3%"],
   [/^1년차 ([\d,\.]+)시간 · 학습 (\d+)시간 차감$/u, "Year 1 $1 h · after $2 h of learning"],
   [/^근무 ([\d,\.]+)일분\(1일 8시간\)$/u, "$1 working days (8-hour days)"],

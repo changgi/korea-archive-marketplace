@@ -10,6 +10,8 @@
 (function () {
   "use strict";
 
+  function isEn() { return !!(window.KAM_I18N && window.KAM_I18N.isEn && window.KAM_I18N.isEn()); }
+
   /* ───────────────────────── 서버·규모 기준값 ───────────────────────── */
   var SERV = {
     kam: { name: "korea-archive-mcp", url: "https://korea.archives.ai.kr/api/mcp", tools: 20,
@@ -34,14 +36,17 @@
      도구 사용 후 시간에는 사람이 하는 검수(대조·출처 확인·수정)를 포함한다. */
   var SIZES = [
     { id: "small", name: "소규모 기록관", short: "소규모", sub: "1~3명 · 연 1만 건 미만",
+      en_name: "Small archive", en_short: "small", en_sub: "1-3 staff · under 10,000 records a year",
       q: [12, 5], c: [7, 3], overhead: 1, learn: 6, servers: ["kam", "bm"],
       note: "기관 안에서 도는 조회가 많아 대조 범위가 좁고, 조회보다 분류·정리에 시간이 붙는 규모다.",
       why: "조회는 통합검색 하나로 충분하고 분류는 법정 보존기간 기준표 대조가 핵심이다. 소장 고문서가 없으면 archive-tools는 뒤로 미룬다." },
     { id: "mid", name: "중규모 기록관", short: "중규모", sub: "4~10명 · 부서 단위 기록관리",
+      en_name: "Mid-sized archive", en_short: "mid", en_sub: "4-10 staff · records management at department level",
       q: [15, 6], c: [9, 4], overhead: 2, learn: 8, servers: ["kam", "bm", "at"],
       note: "처리과·기관 사이 이동이 잦아 소장처 확인이 여러 번 필요하고, 기준표 대조도 건마다 붙는다.",
       why: "조회·권리(kam)와 보존기간·이관(bm)이 기본이고, 소장 고문서 판독 수요까지 생기는 규모라 세 서버를 모두 붙인다." },
     { id: "large", name: "대규모 기록관", short: "대규모", sub: "11명 이상 · 영구기록물관리기관",
+      en_name: "Large archive", en_short: "large", en_sub: "11+ staff · permanent records institution",
       q: [18, 7], c: [10, 5], overhead: 3, learn: 12, servers: ["kam", "bm", "at"],
       note: "영구보존을 전제하므로 소장처·권리·원문 대조가 겹겹으로 붙고, 분류 항목이 많아 검수 시간이 더 든다.",
       why: "발굴 단계에서 43채널·권리 등급(kam)이 먼저 서고, 처분·이관은 bm, 소장 고문서는 at이 맡는다. 세 서버를 이 순서로 붙인다." }
@@ -453,6 +458,32 @@
     var domains = svs.map(function (m) { return m.url.replace(/^https:\/\//, "").replace(/\/api\/mcp.*$/, ""); });
     var b = [];
 
+    /* English summary — 영문 화면에서 내려받았을 때 국제 독자를 위해 맨 앞에 붙인다 */
+    if (isEn()) {
+      b.push(para("English summary", { size: 24, b: true, font: FONT_HEAD, color: C_HEAD, before: 180, after: 90, line: 250 }));
+      b.push(para("This document was generated in the browser by the Korea Archive AI Marketplace adoption simulator. " +
+        "It compares working time before and after adopting read-only remote MCP servers for records retrieval and classification. " +
+        "The sections below are written in Korean, the filing language of Korean public institutions.", { size: 20, after: 100, line: 300 }));
+      b.push(table([2600, CONTENT_W - 2600], [
+        ["Institution", orgShown],
+        ["Contact", ownerShown],
+        ["Institution size", s.en_name + " (" + s.en_sub + ")"],
+        ["Monthly volume", num(state.n) + " records (retrieval and classification)"],
+        ["Time per record", c.mq + " min manual to " + c.aq + " min with tools (" + c.per + " min saved, " + f1(c.rate * 100) + "%)"],
+        ["Net saving", hm(c.netMonth) + " h a month, " + hm(c.year) + " h a year (year 1: " + hm(c.first) + " h)"],
+        ["Full-time equivalent", f2(c.fte) + " people (based on " + num(FTE_HOURS) + " h a year)"],
+        ["Recommended servers", svs.map(function (m) { return m.name + " (" + m.tools + ")"; }).join(", ")],
+        ["Security checklist", SEC_COUNT + " items in section 6, each with an accept / improve / not applicable box"]
+      ], { head: true }));
+      b.push(para("Principles: all tools are read-only; no institutional account, password or API key is sent to the servers; " +
+        "this document and the configuration files are produced inside the browser (0 bytes sent externally); " +
+        "disposal, disclosure and appraisal decisions remain with the responsible officer; " +
+        "the minutes per record are assumptions to be replaced with a measured sample after a 4-8 week pilot.",
+        { size: 19, after: 120, line: 290 }));
+      b.push(para("", { rule: true, ruleSz: 8, after: 160, line: 200 }));
+    }
+
+
     /* 머리 */
     b.push(para("문서번호: ________-효과심의-____-___          작성일: " + t.dot,
       { size: 16, color: C_MUTED, align: "right", after: 120, line: 240 }));
@@ -638,6 +669,7 @@
 
   function fileName() {
     var t = kstParts();
+    if (isEn()) { return "adoption-effect-security-review_" + (sizeById(state.size).en_short || "mid") + "_" + t.iso + ".doc"; }
     return "기록관리AI_도입효과_보안심의_" + sizeById(state.size).short + "_" + t.iso + ".doc";
   }
 
