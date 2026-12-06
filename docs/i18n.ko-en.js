@@ -489,7 +489,7 @@ window.KAM_EN_FRAG = {
 "600건": "600",
 "1,000건": "1,000",
 "3,000건": "3,000",
-"📑 도입 효과·보안 심의 체크리스트(.doc)": "📑 Adoption effect &amp; security review checklist (.doc)",
+"📑 도입 효과·보안 심의 체크리스트(.doc)": "📑 Adoption effect & security review checklist (.doc)",
 "A4 공문서형 · UTF-8 BOM · WordprocessingML · 결재란 포함. 계산 결과와 보안 점검 29개 항목이 함께 들어갑니다.": "A4 official-document format · UTF-8 BOM · WordprocessingML · signature block included. The calculated results and all 29 security items go into the document.",
 "연간 순절감 시간": "Net hours saved a year",
 "시간": "hours",
