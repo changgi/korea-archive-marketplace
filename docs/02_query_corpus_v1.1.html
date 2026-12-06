@@ -53,7 +53,13 @@ main{max-width:1080px;margin:0 auto;padding:26px 20px 80px}
 .steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:25px;height:25px;border-radius:8px;background:var(--navy);color:var(--gold);font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center}
 footer{background:var(--navy);color:#9fb2d4;text-align:center;padding:28px 20px;font-size:12.5px;margin-top:44px}
 footer b{color:var(--gold)}
+@media (max-width:640px){
+  .tbl{font-size:12px;table-layout:fixed;width:100%}
+  .tbl th{white-space:normal}
+  .tbl th,.tbl td{padding:7px 7px;overflow-wrap:anywhere}
+}
 @media print{nav{display:none}.sec{box-shadow:none;break-inside:avoid-page}body{background:#fff}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>

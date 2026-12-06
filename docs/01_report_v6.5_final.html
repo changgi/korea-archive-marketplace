@@ -151,6 +151,12 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
 
 @media(max-width:640px){
   .sec{padding:24px 18px}
+  .tbl{font-size:12.5px;table-layout:fixed;width:100%}
+  .tbl th{white-space:normal}
+  .tbl th,.tbl td{overflow-wrap:anywhere}
+  .sec p,.sec li,.card{overflow-wrap:anywhere}
+  .grid.cols-2,.grid.cols-3{grid-template-columns:1fr}
+  .tbl th,.tbl td{padding:7px 8px}
   .kv li b{display:block;min-width:0}
   .tl-item{flex-direction:column;gap:2px}
 }
@@ -159,6 +165,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
   .sec{box-shadow:none;break-inside:avoid-page}
   body{background:#fff}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>

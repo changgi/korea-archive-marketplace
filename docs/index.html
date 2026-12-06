@@ -472,6 +472,14 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
 #simdoc:hover{background:#19405f;border-color:#19405f}
 .sim-status{font-size:15px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
 .sim-status b{color:var(--ink)}
+.briefbox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:13px 16px;margin-top:16px;box-shadow:var(--shadow)}
+.briefbox .bico{font-size:1.45rem;line-height:1;align-self:start;margin-top:2px}
+.briefbox .btx{min-width:0}
+.briefbox .bh{margin:0 0 3px;font-size:.95rem;font-weight:800;color:var(--ink);line-height:1.4}
+.briefbox .bs{margin:0;font-size:15px;color:var(--body);line-height:1.6}
+.briefbox .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#simbrief{background:var(--accent);border-color:var(--accent);color:#fff}
+#simbrief:hover{background:#19405f;border-color:#19405f}
 .sim-out{display:flex;flex-direction:column;gap:14px;min-width:0}
 .sim-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .sim-kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -526,6 +534,9 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
 @media (max-width:720px){
   .sim-form{padding:14px}
   .sim-kpi b{font-size:1.34rem}
+  .briefbox{grid-template-columns:auto minmax(0,1fr);padding:13px 14px;gap:4px 11px}
+  .briefbox .btn{grid-column:1/-1;width:100%;margin-top:6px}
+  .briefbox .bico{font-size:1.25rem}
   .sim-size{min-height:52px}
   .sim-chip{min-height:44px;padding:9px 14px;font-size:.84rem}
   .sim-in input,.sim-fld input{min-height:44px}
@@ -868,7 +879,7 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
     <div class="wrap">
       <div class="kicker">🧮 도입 효과 · Before / After</div>
       <h2>월 처리 건수를 넣으면, 줄어드는 시간이 나옵니다</h2>
-      <p class="sect">기관 규모와 월간 <b>기록물 조회·분류 건수</b>를 고르면 수작업 대비 예상 절감 시간과 그 <b>산출 근거·한계</b>, 지금 규모에 맞는 <b>추천 MCP 조합</b>이 그 자리에서 계산됩니다. 같은 입력으로 <b>도입 효과·보안 심의 체크리스트(.doc)</b>를 내려받아 결재에 붙이세요. 계산도 문서 생성도 <b>이 브라우저 안에서만</b> 일어납니다(외부 전송 0건).</p>
+      <p class="sect">기관 규모와 월간 <b>기록물 조회·분류 건수</b>를 고르면 수작업 대비 예상 절감 시간과 그 <b>산출 근거·한계</b>, 지금 규모에 맞는 <b>추천 MCP 조합</b>이 그 자리에서 계산됩니다. 같은 입력으로 <b>도입 효과·보안 심의 체크리스트(.doc)</b>를 내려받아 결재에 붙이세요. 결재용으로는 아래 <b>A4 1장 요약 브리핑(.doc)</b>이 한 장으로 정리합니다. 계산도 문서 생성도 <b>이 브라우저 안에서만</b> 일어납니다(외부 전송 0건).</p>
       <div class="sim">
         <div class="sim-form">
           <fieldset class="sim-fs">
@@ -899,6 +910,15 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
         </div>
         <div class="sim-out" id="simout" aria-live="polite"></div>
       </div>
+      <div class="briefbox" role="group" aria-labelledby="briefh">
+        <span class="bico" aria-hidden="true">📄</span>
+        <div class="btx">
+          <p class="bh" id="briefh">A4 1장 도입·절감 요약 브리핑 (.doc) — 결재·품의용</p>
+          <p class="bs">지금 넣은 규모·건수와 보안 점검 29항목을 그대로 옮겨, 결론·절감 산출·도입 구성·보안 요약·한계·다음 조치·결재란을 A4 한 장에 담습니다. UTF-8 BOM · Word/한글 호환 · A4 1쪽 · 외부 전송 0B.</p>
+        </div>
+        <button class="btn" type="button" id="simbrief">📄 브리핑 내려받기</button>
+      </div>
+      <p class="sim-status" id="briefstatus" aria-live="polite">보고서 위에 얹는 1장 요약 — 기관명·담당자를 넣으면 머리와 결재란에도 그대로 들어갑니다.</p>
       <p class="fine">건당 소요 시간은 업무를 조회·분류 두 단계로 나눠 잡은 <b>가정값</b>이며 실측값이 아닙니다. 계산은 조회·분류만 세고, 결재·이관·처분 심의 시간은 넣지 않았습니다. 4~8주 시범 운영에서 20건 표본으로 실측해 바꿔 쓰는 것을 권합니다.</p>
     </div>
   </section>
@@ -1293,6 +1313,7 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
 <script src="workflow-presets.js" defer></script>
 <script src="intro-report.js" defer></script>
 <script src="effect-sim.js" defer></script>
+<script src="brief.js" defer></script>
 <script src="adopt-package.js" defer></script>
 <script src="i18n.ko-en.js" defer></script>
 <script src="i18n.js" defer></script>

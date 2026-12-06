@@ -15,11 +15,11 @@
   /* ───────────────────────── 서버·규모 기준값 ───────────────────────── */
   var SERV = {
     kam: { name: "korea-archive-mcp", url: "https://korea.archives.ai.kr/api/mcp", tools: 20,
-           sub: "43채널 통합검색 · 권리 판정", role: "발굴 · 소장처 확인 · 권리 등급" },
+           sub: "43채널 통합검색 · 권리 판정", sub_en: "43-channel federated search · rights", role: "발굴 · 소장처 확인 · 권리 등급" },
     bm: { name: "archive-bm-tools", url: "https://archive-bm-tools-mcp.vercel.app/api/mcp", tools: 12,
-          sub: "법정 보존기간 10,084 · 이관 계산", role: "분류 기준 대조 · 보존기간·이관 판단" },
+          sub: "법정 보존기간 10,084 · 이관 계산", sub_en: "10,084 statutory retention rules · transfers", role: "분류 기준 대조 · 보존기간·이관 판단" },
     at: { name: "archive-tools", url: "https://archive-tools.archives.ai.kr/api/mcp", tools: 13,
-          sub: "고문서 200편 · 빈칸(□) 추정", role: "고문서 판독 · 빈칸 후보 · 전시" }
+          sub: "고문서 200편 · 빈칸(□) 추정", sub_en: "200 classical documents · lacuna (□) estimates", role: "고문서 판독 · 빈칸 후보 · 전시" }
   };
   var K = window.KAM_PRESETS;
   if (K && K.SERV) {
@@ -683,11 +683,20 @@
       var c = calc(s, state.n);
       var rec = recommend(s, state.n);
       return {
-        sizeId: s.id, sizeName: s.name, sizeSub: s.sub, n: state.n, org: state.org, owner: state.owner,
+        sizeId: s.id, sizeName: s.name, sizeSub: s.sub, sizeEn: s.en_name, sizeEnSub: s.en_sub,
+        n: state.n, org: state.org, owner: state.owner,
         mq: c.mq, aq: c.aq, per: c.per, rate: c.rate, year: c.year, first: c.first, netMonth: c.netMonth,
         days: c.days, fte: c.fte, manualYear: c.manualYear, aiYear: c.aiYear, overhead: s.overhead, learn: s.learn,
-        servers: rec.ids.map(function (id) { return { id: id, name: SERV[id].name, url: SERV[id].url, tools: SERV[id].tools, role: SERV[id].role, sub: SERV[id].sub }; }),
+        gMonth: c.gMonth, q: s.q.slice(), c: s.c.slice(),
+        servers: rec.ids.map(function (id) { return { id: id, name: SERV[id].name, url: SERV[id].url, tools: SERV[id].tools, role: SERV[id].role, sub: SERV[id].sub, subEn: SERV[id].sub_en }; }),
         securityCount: SEC_COUNT
+      };
+    },
+    /* A4 1장 브리핑(brief.js)이 점검표 구성을 그대로 인용할 수 있게 연다 */
+    security: function () {
+      return {
+        count: SEC_COUNT,
+        groups: SECURITY.map(function (g) { return { name: g.group, n: g.items.length }; })
       };
     },
     fmt: { hm: hm, f1: f1, f2: f2, num: num }

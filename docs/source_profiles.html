@@ -30,9 +30,15 @@ tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 92%,var(--ink));}
 a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
 .inst{border:1px solid var(--line);border-radius:12px;padding:6px 20px 18px;margin:22px 0;background:var(--card);}
 .layer{margin:6px 0 4px;}
-dl.grid{display:grid;grid-template-columns:130px 1fr;gap:4px 14px;margin:6px 0;font-size:13.6px;}
+dl.grid{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 14px;margin:6px 0;font-size:13.6px;}
 dl.grid dt{color:var(--accent);font-weight:600;}
-dl.grid dd{margin:0;}
+dl.grid dd{margin:0;min-width:0;overflow-wrap:anywhere;}
+@media (max-width:640px){dl.grid{grid-template-columns:1fr;gap:2px 0}dl.grid dt{margin-top:6px}
+  table{table-layout:fixed;width:100%}
+  th{white-space:normal}
+  th,td{overflow-wrap:anywhere;padding-left:6px;padding-right:6px}
+  .inst{padding:6px 12px 14px}
+}
 code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:12.5px;font-family:Consolas,Menlo,monospace;}
 .chips{margin:6px 0;}
 .chip{display:inline-block;background:var(--code);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px 3px;}
@@ -52,6 +58,7 @@ details.verify summary{cursor:pointer;color:var(--sub);}
 details.verify ul{padding-left:18px;}
 footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);}
 .overflow{overflow-x:auto;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head>
 <body><div class="wrap">
 <header>

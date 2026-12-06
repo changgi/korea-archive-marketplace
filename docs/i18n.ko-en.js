@@ -125,7 +125,7 @@ window.KAM_EN = {
 "터미널에 한 줄씩 붙이세요. 모든 프로젝트에서 쓰려면 끝에 --scope user를 더합니다. 파일로 두려면 .mcp.json을 프로젝트 루트에 내려받으세요.": "Paste them into the terminal one line at a time. To use them in every project, add --scope user at the end. To keep them as a file, download .mcp.json into the project root.",
 "설정 파일을 통째로 조립하려면 위 설정 조립대를, 이미 쓰는 클라이언트에 붙이기만 하려면 이 명령을 쓰세요. 기관·역할 단위로 서버와 프롬프트를 한 번에 받으려면 기관별 워크플로 프리셋을 보세요. 기관 PC에서 외부 주소가 막혀 있으면 오프라인 설치를 보세요.": "To assemble the whole configuration file, use the <a href=\"#generator\">configuration workbench</a> above; to attach it to a client you already use, use this command. To get servers and prompts together by institution and role, see the <a href=\"#presets\">institution workflow presets</a>. If external addresses are blocked on a work PC, see <a href=\"guide.html#offline\">offline installation</a>.",
 "월 처리 건수를 넣으면, 줄어드는 시간이 나옵니다": "Enter a monthly volume and the hours you save appear",
-"기관 규모와 월간 기록물 조회·분류 건수를 고르면 수작업 대비 예상 절감 시간과 그 산출 근거·한계, 지금 규모에 맞는 추천 MCP 조합이 그 자리에서 계산됩니다. 같은 입력으로 도입 효과·보안 심의 체크리스트(.doc)를 내려받아 결재에 붙이세요. 계산도 문서 생성도 이 브라우저 안에서만 일어납니다(외부 전송 0건).": "Choose the institution size and the monthly <b>retrieval and classification volume</b>, and the expected saving against manual work, its <b>basis and limits</b>, and the <b>recommended MCP combination</b> for that size are calculated on the spot. Download the <b>adoption effect and security review checklist (.doc)</b> with the same inputs for your approval file. Both the calculation and the document are produced <b>inside this browser</b> (0 bytes sent externally).",
+"기관 규모와 월간 기록물 조회·분류 건수를 고르면 수작업 대비 예상 절감 시간과 그 산출 근거·한계, 지금 규모에 맞는 추천 MCP 조합이 그 자리에서 계산됩니다. 같은 입력으로 도입 효과·보안 심의 체크리스트(.doc)를 내려받아 결재에 붙이세요. 결재용으로는 아래 A4 1장 요약 브리핑(.doc)이 한 장으로 정리합니다. 계산도 문서 생성도 이 브라우저 안에서만 일어납니다(외부 전송 0건).": "Choose the institution size and the monthly <b>retrieval and classification volume</b>, and the expected saving against manual work, its <b>basis and limits</b>, and the <b>recommended MCP combination</b> for that size are calculated on the spot. Download the <b>adoption effect and security review checklist (.doc)</b> with the same inputs for your approval file; the <b>one-page A4 summary brief (.doc)</b> below condenses it for approval. Both the calculation and the document are produced <b>inside this browser</b> (0 bytes sent externally).",
 "1 · 기관 규모": "1 · Institution size",
 "2 · 월간 기록물 조회·분류 건수": "2 · Monthly retrieval and classification volume",
 "1건 = 기록 1건을 찾아 소장처·권리를 확인하고 주제·기능으로 분류하는 일. 검색어 입력 횟수가 아니라 이 단위로 셉니다.": "1 record = finding one record, checking its holder and rights, and classifying it by subject and function. Counts use this unit, not the number of search queries.",
@@ -365,7 +365,10 @@ window.KAM_EN = {
 "🌏 문서고 30곳": "🌏 <b>30</b> archives",
 "🧰 전문 스킬 11종": "🧰 <b>11</b> specialist skills",
 "🤝 6·25전쟁 아카이브센터 협약": "🤝 Korean War Archives Centre <b>partner</b>",
-"연동 원격 MCP 3": "Remote MCP <b>3</b>"
+"연동 원격 MCP 3": "Remote MCP <b>3</b>",
+"A4 1장 도입·절감 요약 브리핑 (.doc) — 결재·품의용": "One-page A4 adoption and savings brief (.doc) — for approval",
+"지금 넣은 규모·건수와 보안 점검 29항목을 그대로 옮겨, 결론·절감 산출·도입 구성·보안 요약·한계·다음 조치·결재란을 A4 한 장에 담습니다. UTF-8 BOM · Word/한글 호환 · A4 1쪽 · 외부 전송 0B.": "Carries the size and volume entered above and the 29 security items onto one A4 sheet: bottom line, the saving and its calculation, the stack, security summary, limits, next steps and an approval box. UTF-8 BOM · opens in Word and Hangul · one A4 page · 0 B sent out.",
+"보고서 위에 얹는 1장 요약 — 기관명·담당자를 넣으면 머리와 결재란에도 그대로 들어갑니다.": "A one-page summary to sit on top of the full report — the institution and contact you enter go into the header and the approval box."
 };
 window.KAM_EN_FRAG = {
 "카탈로그로 바로 가기": "Skip to catalog",
@@ -686,6 +689,7 @@ window.KAM_EN_FRAG = {
 "새 창에서 열기": "Open in a new window",
 "📦 도입 검토 패키지(.zip)": "📦 Adoption review package (.zip)",
 "📦 도입 검토 패키지": "Adoption review package",
+"📄 브리핑 내려받기": "📄 Download the A4 brief",
 "README·도구 목록·보안 점검표·검토서·절감 문서를 한 번에": "README, tool list, security checklist, review document and savings report in one download"
 };
 window.KAM_EN_ATTR = {
