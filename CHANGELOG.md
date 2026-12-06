@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.2 — foia 확정 0 표지 실측 · 기관 순간 오류를 파서 회귀와 분리 (2026-12-07, korea-archive-mcp #532)
+
+- **foia(서울정보소통광장) 확정 0 표지 실측**: 무의미 질의(zqxjvwkpq·qxzvbnmwpl) 응답의 결과 목록 자리에 `<div class="table-list-wrap"><ul><li>등록된 문서가 없습니다.</li></ul></div>`가 있고, 결과가 있는 질의(청계천)에는 그 문구가 없다(두 망에서 같은 응답). Route `zeroOr`·Python `_zero_or` 표지를 이 문구로 확정 — 표지가 사라지면 '판독 불가'로 실패한다(부재를 지어내지 않음). 연결 실패는 '서울정보소통광장 일시 조회 불가 — 외부 기관 점검·회선 … 0건 아님'으로 적는다. `ledger_merge.py` COVERAGE_STRICT에 foia 추가(별도 korea-archive-mcp 커밋). 골든 `foia-no-false-result`를 '채널별 [foia:0]'을 요구하는 error 케이스로 승격.
+- **미국 NARA 일시 오류 구분**(Node·Python 패리티): 429·5xx·연결 끊김·시간 초과·HTML 오류페이지는 늦춰 2회 더 시도하고, 그래도 안 되면 '미국 NARA 일시 조회 불가 — 외부 기관 점검·과부하(…) · 0건 아님'으로 이름 붙인다. JSON인데 hits가 없거나 총 건수 0 표기 없이 결과가 비면 재시도 없이 '판독 불가'(기관 API 개편은 우리가 고칠 몫). 타임아웃 6s — 교차검색 12s 타임박스 안에서 제 사유로 실패한다.
+- 교차검색 타임박스 사유도 '일시 조회 불가: 응답 지연 … 0건 아님'으로. KARDA·매니페스트·IIIF 형식 응답 끝에 조회 실패 채널 사유를 붙였다(종전엔 '채널별 [nara:—]'만 남았다). 골든 실행기는 실패 케이스를 한 번 더 호출하고, NARA 의존 5종은 기관 무응답을 정직히 밝힌 경우만 ⛔로 센다.
+
 ## v4.5 — 스미스소니언·DPLA 채널 (2026-12-01, 사용자 키 발급)
 
 - cross_search `smithsonian`(api.si.edu Open Access, 서버 SI_API_KEY)·`dpla`(api.dp.la, 서버 DPLA_API_KEY). 키는 저장소에 넣지 않고 환경변수로만 — 미설정이면 '미설정'과 대체 검색 주소 표시. 실측(키 있음): 'Korean War Chosin' → 스미스소니언 도서관 구술사, DPLA 해병 만화가·위생병 인터뷰. DPLA의 NARA 기록은 sameAs(NAID)로 nara 결과와 병합, IIIF 매니페스트가 있으면 iiif로. health 키 상태에 두 키, 안내 43개·README·프로파일·원장 설정, 골든 2건, Node·Python 패리티.

@@ -2468,9 +2468,32 @@ def _c_nara(q, n):
     if not key:  # v3.33 키 없음을 확정 0으로 보고하던 결함(Node 패리티)
         raise RuntimeError("NARA_API_KEY 미설정 — 0건이 아니라 조회 불가")
     q = _ko_en(q) or q
-    data = http_json("https://catalog.archives.gov/api/v2/records/search?" + qs({"q": q, "limit": n, "page": 1}),
-                     headers={"x-api-key": key})
-    hits = (((data.get("body") or {}).get("hits") or {}).get("hits")) or []
+    # v5.2 Node 패리티 — 기관의 '순간' 오류를 파서 회귀와 가른다: ① 늦춰 1~2회 다시 시도(우회 아님 — 같은 요청)
+    #   ② 그래도 안 되면 '일시 조회 불가' 표지 ③ 응답이 JSON인데 구조가 다르면(hits 없음) 재시도 없이 '판독 불가'(기관 API 개편은 우리가 고칠 몫)
+    #   2026-12-06 22:39Z 골든에서 NARA 순간 무응답으로 karda-same-record·csv-ledger-columns가 코드 회귀 없이 실패했다.
+    url = "https://catalog.archives.gov/api/v2/records/search?" + qs({"q": q, "limit": n, "page": 1})
+    data, e0 = None, None
+    for k in range(3):
+        try:
+            data = http_json(url, headers={"x-api-key": key})
+            break
+        except Exception as e:  # noqa: BLE001
+            e0, m = e, str(e)
+            if re.search(r"HTTP Error 40[134]|HTTP Error 410", m):
+                raise RuntimeError(f"미국 NARA 접근 거부·주소 오류({m[:80]} — 기관 카탈로그 확인 · 우회하지 않음)")
+            if k < 2:
+                import time as _t
+                _t.sleep(0.7 * (k + 1))
+    if data is None:
+        raise RuntimeError(f"미국 NARA 일시 조회 불가 — 외부 기관 점검·과부하({str(e0)[:90]}) · 0건 아님 · 잠시 후 재시도")
+    hl = (data.get("body") or {}).get("hits") or {}
+    hits = hl.get("hits")
+    if not isinstance(hits, list):
+        raise RuntimeError("미국 NARA 응답 구조 판독 불가(hits 없음 — 기관 API 개편 의심)")
+    tot = hl.get("total")
+    tot = tot if isinstance(tot, int) else ((tot or {}).get("value") if isinstance(tot, dict) else None)
+    if not hits and tot != 0:  # v2.47 확정 0 원칙(총 건수 0 표기 없이는 0건이라 하지 않는다)
+        raise RuntimeError(f"미국 NARA 총 건수 표기 없이 결과 0(hits.total {tot}) — 확정 0 아님")
     out = []
     for h in hits:
         rec = (h.get("_source") or {}).get("record") or {}
@@ -4718,7 +4741,7 @@ def _c_foia(q, n):
         b = _http_text("https://opengov.seoul.go.kr/sanction/list?searchKeyword=" + _up.quote(q), 6)
     except Exception as e:
         _, msg = _open_go_status(q)
-        raise RuntimeError(f"서울정보소통광장 연결 실패({e})" + (f" · {msg}" if msg else "") + " → foia_search로 청구 경로 안내")
+        raise RuntimeError(f"서울정보소통광장 일시 조회 불가 — 외부 기관 점검·회선(연결 실패: {e}) · 0건 아님" + (f" · {msg}" if msg else "") + " · 잠시 후 재시도 → foia_search로 청구 경로 안내")  # v5.2 Node 패리티 — 일시 조회 불가 표지로 이름 붙인다(0건으로 읽지 않게)
     seen, out = set(), []
     for m in re.finditer(r'<a[^>]+href="(/sanction/\d+)"[^>]*>(.*?)</a>', b, re.S):
         t = re.sub(r"^제목\s*:\s*", "", _clean(m.group(2)))
@@ -4727,7 +4750,8 @@ def _c_foia(q, n):
             out.append({"title": t, "date": "", "id": "", "url": "https://opengov.seoul.go.kr" + m.group(1)})
         if len(out) >= n:
             break
-    return _zero_or(out, b, r"검색\s*결과가 없습니다|검색된 (결과|문서)가 없습니다|조회된 (결과|자료|문서)가 없습니다|총\s*0\s*건", "서울정보소통광장")  # v3.45 Node 패리티(표지 미실측 — 복구 대비)
+    # v5.2 확정 0 표지 실측 확정(2026-12-07, 무의미 질의 zqxjvwkpq·qxzvbnmwpl) — 결과 목록 자리에 '<li>등록된 문서가 없습니다.</li>'. 결과가 있는 질의(청계천)에는 없다. Node 패리티
+    return _zero_or(out, b, r"등록된\s*문서가\s*없습니다|검색\s*결과가 없습니다|검색된 (결과|문서)가 없습니다|조회된 (결과|자료|문서)가 없습니다|총\s*0\s*건", "서울정보소통광장")
 
 
 def _c_gallery(q, n):
