@@ -14,7 +14,7 @@
   --shadow:0 1px 3px rgba(15,32,68,.07),0 6px 18px rgba(15,32,68,.06);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:124px}
 body{font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px}
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -75,7 +75,7 @@ main{max-width:1080px;margin:0 auto;padding:26px 20px 80px}
 
 /* ===== Badges ===== */
 .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;line-height:1.5}
-.b-top{background:var(--gold-l);color:#8a6a1e;border:1px solid #e2cf9a}
+.b-top{background:var(--gold-l);color:#75560e;border:1px solid #e2cf9a}
 .b-high{background:var(--blue-l);color:#1f5a99;border:1px solid #bcd6f0}
 .b-mid{background:#eef1f5;color:#5a6472;border:1px solid #d8dee8}
 .b-free{background:var(--green-l);color:#1f6b4a;border:1px solid #b9e0cd}
@@ -101,7 +101,7 @@ main{max-width:1080px;margin:0 auto;padding:26px 20px 80px}
 .arch[data-tier="1"]{border-color:#e2cf9a;box-shadow:0 0 0 1px #efe3c2}
 .arch-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 18px;background:#f8f9fc;border-bottom:1px solid var(--line);cursor:default}
 .arch[data-tier="1"] .arch-head{background:linear-gradient(90deg,#fdf8ec,#f8f9fc)}
-.arch-no{font-weight:900;color:var(--gold);font-size:14px;min-width:34px}
+.arch-no{font-weight:900;color:#7a5a10;font-size:14px;min-width:34px}
 .arch-head h4{font-size:15px;font-weight:700;color:var(--navy);flex:1;min-width:200px}
 .arch-head h4 .en{display:block;font-size:12px;font-weight:400;color:var(--sub)}
 .arch-body{padding:14px 18px 16px}
@@ -136,7 +136,7 @@ main{max-width:1080px;margin:0 auto;padding:26px 20px 80px}
 .stat .l{font-size:12px;color:var(--sub)}
 
 /* ===== Search ===== */
-.search-wrap{position:sticky;top:52px;z-index:90;max-width:1080px;margin:20px auto -6px;padding:0 20px}
+.search-wrap{position:sticky;top:62px;z-index:90;max-width:1080px;margin:20px auto -6px;padding:0 20px}
 .search-box{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow)}
 .search-box input{flex:1;border:none;outline:none;font-size:14.5px;font-family:inherit;background:transparent}
 .search-box .cnt{font-size:12.5px;color:var(--sub);white-space:nowrap}
@@ -144,6 +144,26 @@ main{max-width:1080px;margin:0 auto;padding:26px 20px 80px}
 /* ===== Footer / misc ===== */
 footer{background:var(--navy);color:#9fb2d4;text-align:center;padding:34px 20px;font-size:13px;margin-top:50px}
 footer b{color:var(--gold)}
+/* ===== 디자인 17선 보정 (2026-12-06): 본문 16px · 44px 터치 · 푸터 3열 · 모션 ===== */
+p,li,dd,td,blockquote,figcaption{font-size:16px!important}
+.nav-in a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:14px;font-weight:500;transition:background-color .18s ease,color .18s ease}
+a{transition:color .18s ease,background-color .18s ease}
+a{transition:color .18s ease,background-color .18s ease}
+.note a,.sig a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;vertical-align:middle}
+.note-gold a{color:#2a63a6}
+.search-box input{min-height:44px}
+footer.site{text-align:left;padding:40px 20px 26px}
+footer.site .fin{max-width:1080px;margin:0 auto}
+footer.site .fcols{display:flex;flex-wrap:wrap;gap:24px 44px;margin-bottom:16px}
+footer.site .fcol{flex:1 1 200px;min-width:180px}
+footer.site .ftitle{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#e6cf96;font-weight:700;margin:0 0 4px}
+footer.site .fcol a{display:flex;align-items:center;min-height:44px;min-width:44px;color:#c9d5ea;font-size:15px;transition:color .18s ease}
+footer.site .fcol a:hover{color:#fff;text-decoration:none}
+footer.site .fnote{color:#aebdd8;font-size:14px;line-height:1.65;margin:6px 0 0}
+footer.site .fbase{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;color:#9db0d0;font-size:13.5px}
+footer.site .fbase b{color:#e2e9f6}
+@media(max-width:640px){footer.site .fcols{gap:8px 0}footer.site .fcol{flex:1 1 100%}footer.site .fbase{flex-direction:column;text-align:left}}
+
 #topBtn{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);border:none;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s}
 #topBtn.show{opacity:1;pointer-events:auto}
 .lnk{font-weight:700}
@@ -165,7 +185,9 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
   .sec{box-shadow:none;break-inside:avoid-page}
   body{background:#fff}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* 모바일: 데이터 표는 밀도 유지(본문 16px 유지, 표만 축소) */
+@media(max-width:640px){.search-wrap{position:static}.tscroll{overflow-x:auto}.tscroll table{min-width:640px}td,th{font-size:13.5px!important}}
 </style>
 </head>
 <body>
@@ -273,7 +295,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
     <div class="stat"><span class="n">8</span><span class="l">연구 주제 경로</span></div>
     <div class="stat"><span class="n">8+</span><span class="l">핵심 학술자료</span></div>
   </div>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>구분</th><th>내용</th><th>수량</th></tr></thead>
     <tbody>
       <tr><td>온라인 스트리밍</td><td>NARA 카탈로그·archive.org 직접 시청</td><td>5건</td></tr>
@@ -284,7 +306,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
       <tr><td>111-ADC 카드 카탈로그</td><td>전체 제목 (한국 섹션 미특정)</td><td>15,000개</td></tr>
       <tr><td>전체 카드 카탈로그</td><td>Motion Picture Branch 보유</td><td>7,500,000장</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section class="sec" id="method">
@@ -332,7 +354,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
   </ul>
 
   <h3 class="sub-title">📊 세션별 조사 이력 (세션 1~37) <span class="en">Session Log</span></h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>세션</th><th>조사 내용</th></tr></thead>
     <tbody>
       <tr><td>세션 1-2</td><td>NARA 카탈로그 검색, RG 분석, NAID 식별</td></tr>
@@ -362,7 +384,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
       <tr><td>세션 35</td><td>실행 로드맵, 예산, 최종 보고서</td></tr>
       <tr><td>세션 36-37</td><td>v5/v6 통합 보고서 병합, 검증 및 최종 편집</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="note note-blue"><b>💡 방법론적 의의</b> 본 연구의 방법론 — AI 기반 체계적 아카이브 서베이, 다국어 검색 전략, 디지털 아카이브 교차 검증 — 은 <b>기록관리학(Records Management)</b> 분야에서 디지털 시대의 국제 아카이브 조사 방법론의 새로운 모델을 제시합니다.</div>
 </section>
@@ -567,7 +589,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
     </div>
   </div>
 
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>NAID / 식별자</th><th>제목 (영/한)</th><th>내용</th><th>연도</th><th>RG</th><th>접근</th></tr></thead>
     <tbody>
       <tr>
@@ -763,7 +785,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
         <td><a href="https://archive.org/details/universal_newsreels">컬렉션 →</a></td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="note note-gold"><b>💡 A/V Geeks 프로젝트 주목!</b> Skip Elsheimer의 A/V Geeks 프로젝트가 <b>40,000+ NARA 영상을 archive.org에 업로드</b> 중입니다(2025~ 대량 업로드 진행). 매주 새로운 한국 관련 영상이 추가될 수 있으므로, <code>archive.org/details/avgeeks</code> 및 <a href="https://archive.org/search?query=111-ADC+Korea">archive.org에서 "111-ADC Korea" 검색</a>을 정기적으로 확인하세요.</div>
 </section>
@@ -854,7 +876,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
   </div>
 
   <h3 class="sub-title">📊 디지털화 진행 현황 (추정)</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>구분</th><th>진행률</th></tr></thead>
     <tbody>
       <tr><td>RG 111 텍스트 기록 디지털화</td><td>~15%</td></tr>
@@ -862,7 +884,7 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
       <tr><td>RG 242 한국 관련 영상 디지털화</td><td>~3%</td></tr>
       <tr><td>7.5M 카드 카탈로그 자동화</td><td>~1%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="note note-blue"><b>🇰🇷 국립중앙도서관 NARA 수집 현황 (2023년 말 기준)</b> — 총 <b>3,254,748 페이지</b> 수집 완료. 미 농무부(USDA), 외국경제청, 전시정보국(OWI) 문서. 일제강점기·한국전쟁 전후 기록. 북한 노획 문서(RG 242).</div>
 </section>
@@ -950,7 +972,7 @@ archive.org/details/universal_newsreels
   <p>1910~50년대 자료는 <b>당대 표기</b>로 색인되어 있어 현대 표기("Korea", "Seoul", "Busan")만으로는 상당량을 놓친다. 아래 ①표기 변형 사전 → ②시대·주제별 세트 → ③인물·부대 세트 → ④API·archive.org 문법 → ⑤다국어 세트를 순서대로 조합하면 검색 각도가 지명×시기×주체의 3차원으로 확장된다.</p>
 
   <p><b>① 표기 변형 사전 — 모든 쿼리의 기초 (일본식 로마자가 노획 필름·전전 자료의 열쇠)</b></p>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>대상</th><th>현대 표기</th><th>구 표기·변형 (반드시 OR로 병행)</th><th>주 사용 시기·맥락</th></tr></thead>
     <tbody>
       <tr><td>한국</td><td>Korea</td><td><b>Chosen · Tyosen · Corea</b> · Chosun · Choson</td><td>Chosen/Tyosen=일제기 일본식, Corea=구미 구식 표기</td></tr>
@@ -967,7 +989,7 @@ archive.org/details/universal_newsreels
       <tr><td>장진호</td><td>Jangjin</td><td><b>Chosin</b> · Changjin</td><td>Chosin Reservoir=미군 공식 표기</td></tr>
       <tr><td>조선총독부</td><td>—</td><td>Government-General of Chosen · Chosen Sotokufu</td><td>총독부 제작·홍보 영상</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p><b>② 시대·주제별 쿼리 세트 (catalog.archives.gov — Moving Images 필터 적용)</b></p>
   <pre class="code"># ━━━ SET A. 1910–1945 일제강점기·독립운동 ━━━
@@ -1072,7 +1094,7 @@ collection:prelinger AND korea
 title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null]  # 신규 업로드 감시</pre>
 
   <p><b>⑤ 다국어 검색어 세트 (각국 아카이브 — §11~17 카탈로그에 직접 투입)</b></p>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>언어(대상 아카이브)</th><th>검색어</th><th>비고</th></tr></thead>
     <tbody>
       <tr><td>일본어 (JACAR·NHK)</td><td>朝鮮 · 京城 · 朝鮮総督府 · 引揚げ(귀환) · 日本ニュース 朝鮮</td><td>引揚げ=일본인 송환 — 해방 직후 한반도 영상 다수 동반</td></tr>
@@ -1084,7 +1106,7 @@ title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null] 
       <tr><td>스페인어 (콜롬비아 참전)</td><td>Corea · Batallón Colombia</td><td>참전국 자국 보도</td></tr>
       <tr><td>스웨덴/노르웨이어 (NNSC·병원)</td><td>Korea (filmarkivet.se) · NORMASH</td><td>의료지원국 영상</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p><b>⑥ 오탐(False Positive) 필터링 규칙</b></p>
   <ul>
@@ -1096,7 +1118,7 @@ title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null] 
   </ul>
 
   <p><b>⑦ 커버리지 매트릭스 — 누락 점검표 (분기 1회 전수 실행)</b></p>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>축</th><th>점검 방법</th><th>완료 기준</th></tr></thead>
     <tbody>
       <tr><td><b>지명 축</b> (13개 표기군)</td><td>①표의 모든 변형을 NARA·archive.org에 각 1회 실행</td><td>표기군별 검색 로그 존재</td></tr>
@@ -1105,7 +1127,7 @@ title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null] 
       <tr><td><b>소스 축</b></td><td>동일 쿼리를 NARA→archive.org→각국 아카이브 순 3중 투입</td><td>소스별 히트 수 비교 기록</td></tr>
       <tr><td><b>검색 로그</b></td><td>시트 필드: 쿼리 원문·소스·실행일·히트 수·신규 등록 수·비고</td><td>재현 가능성 확보(§29-③ 진본성 원칙의 검색 버전)</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <div class="note note-gold"><b>💡 발굴 우선 조합 Top 5</b> (비용 0·수확 확률 최상) — ① <code>identifier:111-adc*</code> archive.org 전수 스캔(A/V Geeks 업로드분) ② <code>("Chosen" OR "Keijo") newsreel</code> NARA(노획 필름) ③ <code>recordGroupNumber=242</code> API 전수 스캔 ④ <code>collection:universal_newsreels AND (korea OR seoul)</code> ⑤ 引揚げ+朝鮮 JACAR 교차 검색.</div>
 
   <h3 class="sub-title">📋 영상 수집 5단계 절차</h3>
@@ -1120,7 +1142,7 @@ title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null] 
   <div class="note note-blue"><b>📍 현지 방문 정보</b> — National Archives at College Park(Archives II), 8601 Adelphi Road, College Park, MD 20740. Motion Picture Research Room: 4층. ☎ 1-866-272-6272 · <a href="mailto:mopix@nara.gov">mopix@nara.gov</a></div>
 
   <h3 class="sub-title">💰 영상 복제 비용 (참고)</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>항목</th><th>비용(USD)</th><th>비고</th></tr></thead>
     <tbody>
       <tr><td>이미 디지털화된 영상 다운로드</td><td><b>무료</b></td><td>카탈로그에서 직접 다운로드</td></tr>
@@ -1129,7 +1151,7 @@ title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null] 
       <tr><td>고해상도 마스터 복제</td><td>$65~150/릴</td><td>보존용 고품질</td></tr>
       <tr><td>FOIA 요청 수수료</td><td>$25~250</td><td>기밀해제 요청시</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="note note-gold"><b>💡 A/V Geeks 프로젝트 주목!</b> 2025년부터 A/V Geeks가 NARA 111-ADC 시리즈를 archive.org에 체계적으로 업로드 중입니다. 40,000+ NARA 영상 업로드 목표. 매주 새로운 영상이 추가되므로, 정기적으로 <a href="https://archive.org/search?query=111-ADC+Korea">archive.org에서 "111-ADC Korea"</a> 검색을 실행하여 새 업로드를 확인하세요.</div>
 
@@ -1156,7 +1178,7 @@ title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null] 
   </ul>
 
   <h3 class="sub-title">✅ 발굴 실행 체크리스트 (10단계)</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>단계</th><th>작업</th><th>도구/위치</th><th>상태</th></tr></thead>
     <tbody>
       <tr><td>1</td><td>catalog.archives.gov에서 "Korea" + Moving Images 검색</td><td>웹 브라우저</td><td>🔲 대기</td></tr>
@@ -1170,7 +1192,7 @@ title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null] 
       <tr><td>9</td><td>RG 331 Box 5062 영화 정책 기록 FOIA/열람 요청</td><td>이메일/방문</td><td>🔲 대기</td></tr>
       <tr><td>10</td><td>Archives II 4층 Motion Picture Research Room 방문 예약</td><td>전화/이메일</td><td>🔲 대기</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="note note-green"><b>💡 최우선 작업 (원격 실행 가능)</b>
     <ul>
@@ -2801,4 +2823,43 @@ title:(korea OR korean) AND mediatype:movies AND addeddate:[2026-07-01 TO null] 
       <p class="sec-sub">30개 아카이브 · 대통령 도서관·아이비리그 특별컬렉션·구술사 재단·냉전 연구소</p>
     </div>
   </div>
-  <p>대분류 4는 30개 대학·연구기관 아카이브를 다룬다. 대부분 미국 소재로 UCLA·LOC·Hoover Institution·MacArthur Memorial·Truman/Eisenhower 대통령도서관 등 정치·외교 문서 중심 기관, 예일·컬럼비아·조지타운·코넬·하버
+  <p>대분류 4는 30개 대학·연구기관 아카이브를 다룬다. 대부분 미국 소재로 UCLA·LOC·Hoover Institution·MacArthur Memorial·Truman/Eisenhower 대통령도서관 등 정치·외교 문서 중심 기관, 예일·컬럼비아·조지타운·코넬·하버드 …
+      </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="fin">
+    <div class="fcols">
+      <div class="fcol">
+        <p class="ftitle">서비스</p>
+        <a href="index.html">도구 카탈로그</a>
+        <a href="guide.html">설치·연동 가이드</a>
+        <a href="plugin-guide.html">플러그인 소개</a>
+      </div>
+      <div class="fcol">
+        <p class="ftitle">자료 · 출처</p>
+        <a href="source_profiles.html">기관 프로파일 43곳</a>
+        <a href="02_query_corpus_v1.1.html">쿼리 코퍼스 v1.1</a>
+        <a href="https://github.com/changgi/korea-archive-marketplace/blob/main/CHANGELOG.md">변경 이력</a>
+        <a href="https://github.com/changgi/korea-archive-marketplace">GitHub 저장소</a>
+        <p class="fnote">출처 — 미국 NARA·영국 TNA·인터넷 아카이브 등 각 기관의 공개 카탈로그·API, 국가기록원 공개 기록물·서식, 법령정보센터 공공기록물법·시행령. 방법론: 송창기 (2026), 국가기록원.</p>
+      </div>
+      <div class="fcol">
+        <p class="ftitle">정보</p>
+        <p class="fnote">만든 사람 — <b>송창기</b> · 국가기록원 기록관리교육센터(인공지능)</p>
+        <p class="fnote">문의 — warpies@gmail.com</p>
+        <p class="fnote">이용 — 플러그인 무료 · 코드 MIT · 문서 CC BY 4.0</p>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>© 2026 송창기 · Korea Archive Project</span>
+      <span><b>v1.13.0</b> · 최종 갱신 2026-12-06 · 국가기록원의 공식 서비스가 아닌, 개인이 만든 업무 보조 도구입니다.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

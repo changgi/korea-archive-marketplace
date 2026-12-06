@@ -47,19 +47,40 @@ main{max-width:1080px;margin:0 auto;padding:26px 20px 80px}
 .note-gold{background:var(--gold-l);border-color:#e2cf9a}
 .note-red{background:var(--red-l);border-color:#eec3c8}
 .note-blue{background:var(--blue-l);border-color:#bcd6f0}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--gold-l);color:#8a6a1e;border:1px solid #e2cf9a}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--gold-l);color:#75560e;border:1px solid #e2cf9a}
 .steps{counter-reset:st;list-style:none;margin:12px 0}
 .steps li{counter-increment:st;position:relative;padding:11px 15px 11px 50px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;font-size:13.5px}
 .steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:25px;height:25px;border-radius:8px;background:var(--navy);color:var(--gold);font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center}
 footer{background:var(--navy);color:#9fb2d4;text-align:center;padding:28px 20px;font-size:12.5px;margin-top:44px}
 footer b{color:var(--gold)}
+/* ===== 디자인 17선 보정 (2026-12-06): 본문 16px · 44px 터치 · 푸터 3열 · 모션 ===== */
+p,li,dd,td,blockquote,figcaption{font-size:16px!important}
+.nav-in a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:14px;font-weight:500;transition:background-color .18s ease,color .18s ease}
+a{transition:color .18s ease,background-color .18s ease}
+a{transition:color .18s ease,background-color .18s ease}
+.note a,.sig a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;vertical-align:middle}
+.search-box input{min-height:44px}
+footer.site{text-align:left;padding:40px 20px 26px}
+footer.site .fin{max-width:1080px;margin:0 auto}
+footer.site .fcols{display:flex;flex-wrap:wrap;gap:24px 44px;margin-bottom:16px}
+footer.site .fcol{flex:1 1 200px;min-width:180px}
+footer.site .ftitle{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#e6cf96;font-weight:700;margin:0 0 4px}
+footer.site .fcol a{display:flex;align-items:center;min-height:44px;min-width:44px;color:#c9d5ea;font-size:15px;transition:color .18s ease}
+footer.site .fcol a:hover{color:#fff;text-decoration:none}
+footer.site .fnote{color:#aebdd8;font-size:14px;line-height:1.65;margin:6px 0 0}
+footer.site .fbase{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;color:#9db0d0;font-size:13.5px}
+footer.site .fbase b{color:#e2e9f6}
+@media(max-width:640px){footer.site .fcols{gap:8px 0}footer.site .fcol{flex:1 1 100%}footer.site .fbase{flex-direction:column;text-align:left}}
+
 @media (max-width:640px){
   .tbl{font-size:12px;table-layout:fixed;width:100%}
   .tbl th{white-space:normal}
   .tbl th,.tbl td{padding:7px 7px;overflow-wrap:anywhere}
 }
 @media print{nav{display:none}.sec{box-shadow:none;break-inside:avoid-page}body{background:#fff}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* 모바일: 데이터 표는 밀도 유지(본문 16px 유지, 표만 축소) */
+@media(max-width:640px){.tscroll{overflow-x:auto}.tscroll table{min-width:680px}td,th{font-size:13.5px!important}}
 </style>
 </head>
 <body>
@@ -116,7 +137,7 @@ footer b{color:var(--gold)}
     <li><b>⑤ 전 쿼리 로그</b> — 실행일·소스·히트 수·신규 등록 수를 §12 로그 서식에 기록. 로그 없는 검색은 재현 불가이므로 '수행 안 한 것'으로 간주.</li>
   </ul>
   <h3>권장 실행 시퀀스 (총 6주 배분 예)</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>주차</th><th>투입 세트</th><th>목적</th></tr></thead>
     <tbody>
       <tr><td>1주</td><td>§09 RG·식별자 전수 스캔 + §10 archive.org 컬렉션 스캔</td><td>키워드 무관 모수 확보 (색인 누락 회피)</td></tr>
@@ -126,7 +147,7 @@ footer b{color:var(--gold)}
       <tr><td>5주</td><td>§06 부대·참전국 (해당국 아카이브 교차) + §07 뉴스릴 시리즈</td><td>주체 축 + 시리즈 축</td></tr>
       <tr><td>6주</td><td>§08 주제별 + §11 다국어 (JACAR·Bundesarchiv·INA 등)</td><td>비군사 사료 + 비영어권 발굴</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <div class="note note-gold"><b>💡 표기 규약</b> — 아래 쿼리에서 <code>( OR )</code>는 카탈로그의 불리언 지원 시 그대로, 미지원 시 괄호 안 각 항을 개별 실행. <code>..</code>은 연도 범위(지원 카탈로그: NARA 고급검색의 date range로 대체). 따옴표는 정확 구문.</div>
 </section>
 
@@ -140,7 +161,7 @@ footer b{color:var(--gold)}
   </div>
   <div class="note note-red"><b>⚠️ 왜 결정적인가</b> — 1945년 이전 자료는 거의 전부 일본식 로마자(Keijo, Jinsen…)로, 한국전쟁기 자료는 미군식(Taegu, Inchon…)으로 색인되어 있다. 현대 표기(Seoul, Busan, Daegu)만 쓰면 <b>전전(戰前) 자료의 대부분과 전시 자료의 상당수를 구조적으로 놓친다.</b> 일본식 표기는 참고용 병행 검색어이며, 히트 시 반드시 내용으로 재확인할 것.</div>
   <h3>남한 주요 도시</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>지명</th><th>현대</th><th>미군식(1945–60)</th><th>일제기 일본식</th><th>구식·기타</th></tr></thead>
     <tbody>
       <tr><td>서울</td><td>Seoul</td><td>Seoul</td><td><b>Keijo</b></td><td>Kyongsong · Gyeongseong · Hanyang</td></tr>
@@ -167,9 +188,9 @@ footer b{color:var(--gold)}
       <tr><td>오산</td><td>Osan</td><td><b>Osan</b></td><td>—</td><td>Task Force Smith</td></tr>
       <tr><td>평택</td><td>Pyeongtaek</td><td>Pyongtaek</td><td>Heitaku(참고)</td><td>—</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <h3>북한 주요 도시 (해방 직후 소련군·한국전쟁 북진 자료)</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>지명</th><th>현대</th><th>미군식</th><th>일제기 일본식</th><th>비고</th></tr></thead>
     <tbody>
       <tr><td>평양</td><td>Pyongyang</td><td>Pyongyang</td><td><b>Heijo</b></td><td>Pyeng Yang(선교사 문헌)</td></tr>
@@ -185,9 +206,9 @@ footer b{color:var(--gold)}
       <tr><td>개성</td><td>Kaesong</td><td><b>Kaesong</b></td><td>Kaijo</td><td>정전회담 초기 장소</td></tr>
       <tr><td>나남(청진)</td><td>Ranam</td><td>Ranam</td><td><b>Ranan</b></td><td>일본군 19사단 주둔지 — 전전 군사영상</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <h3>강·산·지형 (전투 색인의 실제 키)</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>지형</th><th>검색 표기</th><th>맥락</th></tr></thead>
     <tbody>
       <tr><td>압록강</td><td><b>Yalu (River)</b> · Amnok</td><td>1950 북진·중공군 개입·수풍댐</td></tr>
@@ -203,7 +224,7 @@ footer b{color:var(--gold)}
       <tr><td>38선</td><td><b>38th parallel</b> · thirty-eighth parallel</td><td>분단 표준 색인어</td></tr>
       <tr><td>휴전선 고지</td><td>§04 전투명 참조 (Heartbreak·Pork Chop…)</td><td>1951–53 고지전은 지명 아닌 <b>별명</b>으로 색인</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <div class="code"># 지명 사전 일괄 실행 쿼리 (NARA·archive.org 공용 — 표기군 단위)
 (Seoul OR Keijo OR Kyongsong) film
 (Inchon OR Incheon OR Jinsen OR Chemulpo)
@@ -456,7 +477,7 @@ Korea "April revolution" OR "student revolution" 1960      # 4.19
       <p class="sec-sub">영상은 사건명·작전명·고지 별명으로 색인된다 — 60+ 검색 키 총정리</p>
     </div>
   </div>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>연도</th><th>사건·전투</th><th>핵심 검색 키 (그대로 투입)</th></tr></thead>
     <tbody>
       <tr><td>1919</td><td>3.1 운동</td><td>"March First" · Mansei · Samil 1919</td></tr>
@@ -491,7 +512,7 @@ Korea "April revolution" OR "student revolution" 1960      # 4.19
       <tr><td>1954</td><td>제네바 회담·먼로 위문</td><td>"Geneva Conference" Korea · "Marilyn Monroe" Korea</td></tr>
       <tr><td>1960</td><td>4.19 혁명</td><td>Korea (student OR April) (revolution OR uprising) 1960 · Rhee resign</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section class="sec" id="people">
@@ -823,7 +844,7 @@ q=Keijo&typeOfMaterials=Moving%20Images</pre>
       <p class="sec-sub">같은 쿼리도 플랫폼 문법에 맞춰야 작동한다</p>
     </div>
   </div>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>플랫폼</th><th>문법·필터</th><th>투입 예</th></tr></thead>
     <tbody>
       <tr><td><b>NARA Catalog</b><br>catalog.archives.gov</td><td>고급검색: Type of Materials=Moving Images · Date range · Record Group 필터. 불리언 OR/AND 지원</td><td><code>("Chosen" OR "Keijo") newsreel</code> + RG 242 필터</td></tr>
@@ -835,7 +856,7 @@ q=Keijo&typeOfMaterials=Moving%20Images</pre>
       <tr><td><b>JACAR</b></td><td>일본어 키워드 필수(§11) · 자료군(외무성·방위성) 필터 · 연대 지정</td><td><code>朝鮮 映画</code> · <code>京城</code> + 1930~1945</td></tr>
       <tr><td><b>British Pathé / IWM / Getty / AP</b></td><td>사이트 내 검색은 단순 키워드 — 표기 변형을 개별 투입. IWM은 컬렉션 필터(Film) 사용</td><td>Korea → Korean War → Keijo → Chosen 순 반복</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <pre class="code"># ━━━ 구글 사이트 한정 검색 (카탈로그 자체 검색이 빈약한 아카이브 보완) ━━━
 site:catalog.archives.gov "Keijo"
 site:archive.org "111-adc" korea
@@ -855,7 +876,7 @@ site:kmdb.or.kr 해방 뉴스</pre>
       <p class="sec-sub">비영어권 아카이브는 자국어 키워드 없이는 열리지 않는다 — 언어별 완전 세트</p>
     </div>
   </div>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>언어 (대상 아카이브)</th><th>핵심 키워드 세트</th></tr></thead>
     <tbody>
       <tr><td><b>일본어</b><br>(JACAR·NHK·국립영화아카이브)</td><td>朝鮮(조선) · 京城(경성) · 平壌 · 釜山 · 仁川 · 朝鮮総督府(총독부) · 日本ニュース 朝鮮 · 朝鮮軍(주둔군) · 志願兵(지원병) · 徴用(징용) · 引揚げ(귀환) · 復員(복원) · 朝鮮博覧会 · 金剛山 · 三一運動 · 朝鮮戦争(한국전쟁) · 板門店 · 三十八度線</td></tr>
@@ -869,7 +890,7 @@ site:kmdb.or.kr 해방 뉴스</pre>
       <tr><td><b>터키어</b> (TRT·국방부)</td><td>Kore(한국) · Kore Savaşı(한국전쟁) · Kore Tugayı(한국여단) · Kunuri(군우리 — 터키의 상징 전투) · şehit(전사자)</td></tr>
       <tr><td><b>스웨덴·노르웨이·덴마크어</b></td><td>Korea · Koreakriget(스웨덴) · Koreakrigen(노르웨이) · NORMASH · Jutlandia(덴마크 병원선) · fältsjukhus Pusan(부산 야전병원)</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <div class="note note-gold"><b>💡 번역 검색의 순서</b> — ① 자국어 '한국전쟁' 단어로 광역 검색 → ② 자국 부대명(터키여단, 프랑스대대…)으로 정밀 검색 → ③ 자국의 상징 전투(터키=Kunuri, 영국=Imjin, 호주·캐나다=Kapyong, 콜롬비아=Old Baldy)로 최종 확인. 참전국은 예외 없이 자국의 상징 전투 영상을 자국 아카이브에 보존하고 있다.</div>
 </section>
 
@@ -882,7 +903,7 @@ site:kmdb.or.kr 해방 뉴스</pre>
     </div>
   </div>
   <h3>전수 커버리지 선언 조건 (7축 완주)</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>축</th><th>세트</th><th>규모</th><th>완주 판정</th></tr></thead>
     <tbody>
       <tr><td>1. 지리</td><td>§02 지명 사전</td><td>40+ 표기군 · 표기 100+</td><td>표기군별 로그 존재 × 소스 3곳</td></tr>
@@ -893,7 +914,7 @@ site:kmdb.or.kr 해방 뉴스</pre>
       <tr><td>6. 시리즈·주제</td><td>§07~08</td><td>시리즈 25+ · 주제 12군</td><td>시리즈 히트 시 호 목록 전수화</td></tr>
       <tr><td>7. 구조</td><td>§09 RG·식별자</td><td>RG 12 · 프리픽스 15+</td><td>RG별 전수 스캔 CSV 보관</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <h3>검색 로그 표준 서식 (스프레드시트 열)</h3>
   <pre class="code">log_id | 실행일 | 축(1~7) | 쿼리 원문 | 소스(NARA/IA/기타) | 히트 수 | 신규 등록 수 | 재실행 예정일 | 비고
 Q-0001 | 2026-07-08 | 1 | (Seoul OR Keijo OR Kyongsong) film | NARA | 214 | 12 | 2026-10-08 | Keijo 히트 41건 전전 자료
@@ -920,18 +941,18 @@ Q-0002 | 2026-07-08 | 1 | 동일 | archive.org | 88 | 7 | 2026-10-08 | avgeeks �
 
   <h3>📐 1. 이론적 기초 — 구조적 부정합(Structural Mismatch) 3차원</h3>
   <p>논문의 핵심 명제: 해외 아카이브의 한국 기록이 미발굴로 남는 것은 <b>단일 키워드 검색과 기록의 원 분류 논리 사이의 구조적 부정합</b> 때문이다. 부정합은 3개 차원으로 분해되며, 본 코퍼스의 각 섹션이 각 차원에 대응한다:</p>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>부정합 차원</th><th>내용 (논문 §3.3.1)</th><th>본 코퍼스 대응</th></tr></thead>
     <tbody>
       <tr><td><b>언어적 (linguistic)</b></td><td>표기 변이 — Corea/Chosen/Fusan, 인명 로마자 변형, 구식 표기</td><td>§02 지명 사전 · §05 인물 변형 · §11 다국어</td></tr>
       <tr><td><b>분류학적 (taxonomic)</b></td><td>기관의 분류 체계(RG·시리즈·부처 코드) 속에 '한국'이 숨어 있음</td><td>§09 RG·식별자 스캔 · 본 섹션 RG 교차·TNA 코드</td></tr>
       <tr><td><b>기술 관행적 (descriptive)</b></td><td>당대 카탈로그 어휘로 기술 — 사건 별명·작전명·외교 정형구</td><td>§04 사건·전투 · §07 뉴스릴 · 본 섹션 G-17/G-18</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <div class="note note-blue"><b>ℹ️ 검증된 성능 (논문 §5, 인용 역추적 준거 n=43)</b> — 이 프레임워크는 Recall <b>93.0%</b>(Wilson 95% CI 81.4–97.6), Precision <b>93.3%</b>(78.7–98.2), <b>F1=0.931</b>로 실증되었고, 단순 키워드 검색 대비 <b>약 2.3배</b>의 기록을 추가 수집했으며, TNA 19차 반복 개선에서 <b>미탐색 시리즈 214개</b>를 자동 발견(승격률 93.0%)했다. 본 코퍼스의 쿼리는 이 검증된 체계와 아래 크로스워크로 정합된다.</div>
 
   <h3>🧩 2. 계층 구조 — 44그룹 1,943항목과 본 코퍼스의 크로스워크</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>논문 계층</th><th>규모</th><th>내용</th><th>본 코퍼스 크로스워크</th></tr></thead>
     <tbody>
       <tr><td>공통 22그룹 (G-01~22)</td><td>403 (중복 제거)</td><td>아카이브 중립 어휘층</td><td>아래 3절 대조표</td></tr>
@@ -941,10 +962,10 @@ Q-0002 | 2026-07-08 | 1 | 동일 | archive.org | 88 | 7 | 2026-10-08 | avgeeks �
       <tr><td>운영 학습분</td><td>119</td><td>수집 과정에서 학습된 키워드(별도 공개 예정)</td><td>§12 '신규 키 편입' 규칙과 동일 사상</td></tr>
       <tr><td><b>합계</b></td><td><b>1,943</b></td><td>403+136+63=정적 602 → +1,222 → +119</td><td>—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>📚 3. 공통 22그룹 (G-01~G-22) — 본 코퍼스 미포함분 신규 편입</h3>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>그룹</th><th>내용 (규모)</th><th>본 코퍼스 대응</th><th>신규 편입 키워드 (본 코퍼스에 없던 것)</th></tr></thead>
     <tbody>
       <tr><td>G-01 핵심 직접</td><td>Core Terms (16)</td><td>§02</td><td><b>"Hermit Kingdom" · "Land of Morning Calm"</b> — 구미 문헌의 한국 별칭</td></tr>
@@ -961,11 +982,11 @@ Q-0002 | 2026-07-08 | 1 | 동일 | archive.org | 88 | 7 | 2026-10-08 | avgeeks �
       <tr><td><b>G-19 Corea 복합어</b></td><td>Archaic Compounds (12)</td><td><b>신규 개념</b></td><td>"Corean treaty" · "Corean king" · "Corean customs" · "Coree" — 1900년 전후 문서 전용</td></tr>
       <tr><td>G-20~22 시각·조약·국제기구</td><td>Visual·Treaties·IntlOrg (33)</td><td>§08·§03</td><td>"aerial photograph Korea" · "Treaty of Ganghwa"(강화도조약) · "Portsmouth Treaty Korea" · <b>UNCACK·UNCMAC</b>(민사지원사령부·군사정전위)</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>🎯 4. NARA 28 RG × 키워드 교차 매핑 (63 결합 쿼리 — Phase 9 정밀도 회복)</h3>
   <p>원리: RG 전수 스캔(§09)이 재현율을 확보한 뒤, <b>RG 필터 × 차등 배정 키워드</b>의 결합 쿼리로 정밀도 90%+를 회복한다(논문 그림 3). 본 보고서 §03의 12개 영상 RG를 넘어 <b>문서·사진 RG까지 28개</b>로 확장:</p>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>RG</th><th>기관</th><th>교차 키워드</th></tr></thead>
     <tbody>
       <tr><td>59</td><td>국무부 일반 기록</td><td>Korea · Korean · <b>Corea</b> · Seoul</td></tr>
@@ -989,7 +1010,7 @@ Q-0002 | 2026-07-08 | 1 | 동일 | archive.org | 88 | 7 | 2026-10-08 | avgeeks �
       <tr><td>494 / 550</td><td>동남아 주둔군·태평양 육군</td><td>Korea · Korean</td></tr>
       <tr><td>556</td><td>원자력위원회 해외정보</td><td>Korea · Korean</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <pre class="code"># 실행 형태 (NARA API v2): RG 필터 × 배정 키워드 = 63개 결합 쿼리
 GET /records/search?recordGroupNumber=59&q=Corea      # 구한말 국무부 문서
 GET /records/search?recordGroupNumber=242&q=Chosen    # 노획 문서 일제기
@@ -999,7 +1020,7 @@ GET /records/search?recordGroupNumber=338&q=KMAG
 
   <h3>🇬🇧 5. TNA(영국 국립기록관) 14 전략 레이어 — 본 코퍼스의 신규 축</h3>
   <p>TNA Discovery는 <b>부처 문서코드(lettercode) × 어휘 조합</b>으로 검색해야 한다. 논문의 14개 레이어(직접 3 + 코드 6 + 간접 2 + 인용 2 + 시각 1)가 1,222건의 쿼리를 생성한다:</p>
-  <table class="tbl">
+  <div class="tscroll"><table class="tbl">
     <thead><tr><th>레이어</th><th>유형</th><th>전략</th><th>대표 쿼리</th></tr></thead>
     <tbody>
       <tr><td>T-01~03</td><td>direct</td><td>공통 G-01~G-10을 전문 검색에 투입 (Corea 지속 사용 보정)</td><td><code>Corea Japan</code> · <code>Corean treaty</code></td></tr>
@@ -1015,7 +1036,7 @@ GET /records/search?recordGroupNumber=338&q=KMAG
       <tr><td><b>T-13</b></td><td>citation</td><td><b>시리즈 인접 확장(Adaptive Mining)</b> — 검증 시드의 piece 번호 ±15 자동 순회 → 논문에서 미탐색 시리즈 214개 발견</td><td><code>FO 371/84038 ~ 84068 순회</code></td></tr>
       <tr><td>T-14</td><td>direct</td><td>시각·특수매체 — CN 3(사진)·WORK 10(한국전 기념물) + G-20</td><td><code>CN Korea</code> · <code>Korea maps</code></td></tr>
     </tbody>
-  </table>
+  </table></div>
   <pre class="code"># TNA 인용 역추적 시드 21건 (T-12 — 논문 동반 저장소 CITATION_SEEDS 그대로)
 # Farrar-Hockley, The British Part in the Korean War (1990/1995)
 FO 371/84053  FO 371/84057  FO 371/84076  FO 371/84097  FO 371/84130
@@ -1046,11 +1067,37 @@ FO 17/1659    FO 262/785    FO 46/533
 
 </main>
 
-<footer>
-  <b>한국 관련 영상자료 마스터 쿼리 코퍼스 v1.1</b> · 2026년 7월<br>
-  「글로벌 아카이브 종합 보고서」 §07 확장판 + 송창기(2026) 「AI 기반 발굴·의미 추출 방법론」(국가기록원) 및 korea-records-keywords v1.0.0(MIT) 통합 — 함께 사용하십시오.<br>
-  일본식 로마자 표기는 병행 검색용 참고 표기이며, 히트 자료는 반드시 내용으로 재확인하십시오.
+<footer class="site">
+  <div class="fin">
+    <div class="fcols">
+      <div class="fcol">
+        <p class="ftitle">서비스</p>
+        <a href="index.html">도구 카탈로그</a>
+        <a href="guide.html">설치·연동 가이드</a>
+        <a href="plugin-guide.html">플러그인 소개</a>
+      </div>
+      <div class="fcol">
+        <p class="ftitle">자료 · 출처</p>
+        <a href="source_profiles.html">기관 프로파일 43곳</a>
+        <a href="01_report_v6.5_final.html">종합 보고서 v6.5</a>
+        <a href="https://github.com/changgi/korea-archive-marketplace/blob/main/CHANGELOG.md">변경 이력</a>
+        <a href="https://github.com/changgi/korea-archive-marketplace">GitHub 저장소</a>
+        <p class="fnote">출처 — 「글로벌 아카이브 종합 보고서」 §07 확장판, 송창기(2026) 「AI 기반 발굴·의미 추출 방법론」(국가기록원), korea-records-keywords v1.0.0(MIT).</p>
+      </div>
+      <div class="fcol">
+        <p class="ftitle">정보</p>
+        <p class="fnote">만든 사람 — <b>송창기</b> · 국가기록원 기록관리교육센터(인공지능)</p>
+        <p class="fnote">문의 — warpies@gmail.com</p>
+        <p class="fnote">이용 — 플러그인 무료 · 코드 MIT · 문서 CC BY 4.0</p>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>© 2026 송창기 · Korea Archive Project</span>
+      <span><b>v1.13.0</b> · 최종 갱신 2026-12-06 · 국가기록원의 공식 서비스가 아닌, 개인이 만든 업무 보조 도구입니다.</span>
+    </div>
+  </div>
 </footer>
+  <p class="fnote" style="max-width:1080px;margin:12px auto 0;text-align:left">일본식 로마자 표기는 병행 검색용 참고 표기이며, 히트 자료는 반드시 내용으로 재확인하십시오.</p>
 
 </body>
 </html>
