@@ -1339,10 +1339,17 @@
   }
   if (toolrows) {
     toolrows.addEventListener("click", function (ev) {
-      var btn = ev.target.closest ? ev.target.closest(".tbtn") : null;
-      if (!btn) { return; }
-      var row = btn.closest("tr");
-      var detail = row ? row.nextElementSibling : null;
+      var t = ev.target;
+      var btn = t.closest ? t.closest(".tbtn") : null;
+      var row = btn ? btn.closest("tr") : null;
+      if (!row) {
+        /* 표 캡션의 약속대로 행 어디를 눌러도 펼쳐진다 — 안쪽 링크·입력은 그대로 둔다 */
+        if (t.closest && t.closest("a,select,input,textarea,summary")) { return; }
+        row = t.closest ? t.closest("tr.trow") : null;
+        if (row) { btn = row.querySelector(".tbtn"); }
+      }
+      if (!row || !btn) { return; }
+      var detail = row.nextElementSibling;
       if (!detail) { return; }
       var open = !detail.hidden;
       detail.hidden = open;

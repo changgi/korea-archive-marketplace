@@ -9,6 +9,8 @@
 <meta property="og:title" content="기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그">
 <meta property="og:description" content="43개 문서고 통합검색, 고문서 빈칸 추정, 법정 보존기간 — 설치 없이 브라우저에서 직접 호출하는 실시간 MCP 체험 · 도구 45종 탐색 · 월 처리 건수로 보는 도입 절감 시뮬레이터.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://korea-archive-marketplace.archives.ai.kr/">
+<link rel="canonical" href="https://korea-archive-marketplace.archives.ai.kr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
 <script>/* 언어 부트스트랩 — 영어가 저장되어 있으면 첫 페인트 전에 감춘다(번역 뒤 i18n.js가 해제) */
 (function(){try{var d=document.documentElement;var q=new URLSearchParams(location.search).get("lang");var l=(q==="en"||q==="ko")?q:localStorage.getItem("kam.lang");if(l==="en"){d.lang="en";d.className+=" en-pending";var s=document.createElement("style");s.textContent="html.en-pending body{visibility:hidden}";document.head.appendChild(s);window.setTimeout(function(){d.classList.remove("en-pending");},3000);}}catch(e){}})();
@@ -196,6 +198,7 @@ p.sect{max-width:760px;color:var(--body);font-size:.98rem}
 .srv.at{background:var(--accent-bg);color:var(--accent-2)}
 .srv.bm{background:var(--green-bg);color:var(--green)}
 .tooltable tr[hidden]{display:none!important}
+.tooltable tr.trow{cursor:pointer}
 .tdetail td{background:#faf8f3;padding:0;border-bottom:1px solid var(--line)}
 .tdetail .inner{padding:13px 14px;font-size:.84rem;color:var(--body);line-height:1.65}
 .tdetail .inner p{margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -1083,7 +1086,7 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
         <p class="ftitle">자료 · 출처</p>
         <a href="source_profiles.html">기관 프로파일 43곳</a>
         <a href="https://github.com/changgi/korea-archive-marketplace/blob/main/CHANGELOG.md">변경 이력</a>
-        <a href="https://changgi.github.io/korea-archive-mcp/">원격 서버 · 예제 15선</a>
+        <a href="https://korea-archive-mcp-web.archives.ai.kr/">원격 서버 · 예제 15선</a>
         <a href="https://github.com/changgi/korea-archive-marketplace">GitHub 저장소</a>
         <p class="fnote">출처 — 국가기록원 서식·준칙 표, 법령정보센터 공공기록물법·시행령, 각 기관 공개 API. 표는 공공저작물로 출처를 밝혀 씁니다. 방법론: 송창기 (2026), 국가기록원.</p>
       </div>
@@ -1092,7 +1095,7 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
         <p class="fnote">만든 사람 — <b>송창기</b> · 국가기록원 기록관리교육센터(인공지능)</p>
         <p class="fnote">문의 — warpies@gmail.com</p>
         <p class="fnote">이용 — 플러그인 무료 · 코드 MIT · 문서 CC BY 4.0</p>
-        <p class="fvers"><b>v1.13.0</b><span>최종 갱신 2026-12-06</span></p>
+        <p class="fvers"><b>v1.13.0</b><span>최종 갱신 2026-12-07</span></p>
       </div>
     </div>
     <div class="fbase">
@@ -1125,7 +1128,7 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
       metrics: ["43채널", "도구 20종", "프롬프트 6종", "Node"],
       snippetLabel: "커넥터 주소",
       snippet: "https://korea.archives.ai.kr/api/mcp",
-      links: [["실시간 상태판", "https://korea-archive-mcp.vercel.app/channels"], ["저장소", "https://github.com/changgi/korea-archive-mcp"], ["예제 15선", "https://changgi.github.io/korea-archive-mcp/examples.html"]],
+      links: [["실시간 상태판", "https://korea-archive-mcp.vercel.app/channels"], ["저장소", "https://github.com/changgi/korea-archive-mcp"], ["예제 15선", "https://korea-archive-mcp-web.archives.ai.kr/examples.html"]],
       req: "설정 → 커넥터 → 커스텀 커넥터 추가에 주소를 붙여 넣으면 끝 · 인증 없이 공개",
       keys: "korea archive mcp connector 커넥터 43 채널 통합검색 상태판 무설치"
     },
@@ -1158,7 +1161,7 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
       metrics: ["예제 15선", "탐방 30곳"],
       snippetLabel: "예시 질문",
       snippet: "장진호 전투 기록 찾아줘",
-      links: [["예제 15선", "https://changgi.github.io/korea-archive-mcp/examples.html"], ["30곳 탐방", "https://changgi.github.io/korea-archive-mcp/series.html"]],
+      links: [["예제 15선", "https://korea-archive-mcp-web.archives.ai.kr/examples.html"], ["30곳 탐방", "https://korea-archive-mcp-web.archives.ai.kr/series.html"]],
       req: "플러그인·커넥터를 설치한 뒤 그대로 따라 해 볼 수 있습니다",
       keys: "예제 예시 탐방 결과 사례 장진호 안중근 유관순"
     },
