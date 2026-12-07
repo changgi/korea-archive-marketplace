@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f6f9">
 <title>한국 광복·해방·한국전쟁 영상자료 글로벌 아카이브 종합 보고서 v6.3 [완전판 + 실행·원칙·운영·쿼리뱅크]</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
 <style>
@@ -188,6 +189,10 @@ mark{background:#ffe9a8;border-radius:3px;padding:0 2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* 모바일: 데이터 표는 밀도 유지(본문 16px 유지, 표만 축소) */
 @media(max-width:640px){.search-wrap{position:static}.tscroll{overflow-x:auto}.tscroll table{min-width:640px}td,th{font-size:13.5px!important}}
+
+/* ui-craft v1.2.1 E5·E7 — 키보드 포커스 표시 · 모바일 더블탭 지연 제거 */
+html,body{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
 </style>
 </head>
 <body>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf7">
 <title>설치 · 연동 가이드 — 기록관리 AI 마켓플레이스</title>
 <meta name="description" content="korea-archive 플러그인과 korea-archive-mcp·archive-tools·archive-bm-tools 원격 MCP를 Claude 데스크톱·Claude Code·웹 커넥터에 붙이는 방법, 요구 환경, 오프라인 설치, 문제 해결.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
@@ -105,6 +106,10 @@ footer.site .fbase b{color:var(--body);font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}}
 @media print{header.site,nav.top,.toc,.copy{display:none}section{break-inside:avoid}}
+
+/* ui-craft v1.2.1 E5·E7 — 키보드 포커스 표시 · 모바일 더블탭 지연 제거 */
+html,body{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
 </style>
 </head>
 <body>

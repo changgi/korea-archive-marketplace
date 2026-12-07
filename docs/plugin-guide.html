@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf7">
 <title>Korea Archive 플러그인 — 한국 기록을 찾고, 읽고, 결과물까지</title>
 <meta name="description" content="43개 문서고·채널에서 한국 기록을 찾아 원문·출처·권리를 정리하고 보고서·카드뉴스·논문 각주까지 만드는 무료 Claude 플러그인.">
 <script>/* 언어 부트스트랩 — 영어가 저장되어 있으면 첫 페인트 전에 감춘다(번역 뒤 i18n.js가 해제) */
@@ -185,6 +186,10 @@ footer .fbase b{color:var(--body);font-weight:700}
 .table td{padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}
 .table tr:last-child td{border-bottom:0}
 .table td:first-child{width:42%;font-weight:700;color:#123b78;background:var(--blue-bg)}
+
+/* ui-craft v1.2.1 E5·E7 — 키보드 포커스 표시 · 모바일 더블탭 지연 제거 */
+html,body{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -332,12 +337,12 @@ footer .fbase b{color:var(--body);font-weight:700}
     <h2>카드뉴스 — 8·15 광복 81주년 시리즈</h2>
     <p class="intro">전부 <b>저작권이 만료된 실물 기록</b>으로 만들었습니다. AI로 그린 장면은 없습니다.</p>
     <div class="gal">
-      <figure><img src="carousel/showcase_01_cover.png" alt="1945 개성, 미국 국립기록관리청 필름 장면을 쓴 표지" loading="lazy"><figcaption><b>표지</b> — 1945 개성, 미국 필름의 한 장면</figcaption></figure>
-      <figure><img src="carousel/showcase_02_pano.png" alt="필름 장면을 이어 붙인 파노라마" loading="lazy"><figcaption><b>파노라마</b> — 개성, 1945년 가을 필름 세 컷</figcaption></figure>
-      <figure><img src="carousel/showcase_03_map.png" alt="개성·경성·제주 세 도시의 1945년 촬영지 지도" loading="lazy"><figcaption><b>지도</b> — 세 도시(개성·경성·제주)의 1945년</figcaption></figure>
-      <figure><img src="carousel/showcase_04_stack.png" alt="서울을 찍은 필름 네 롤의 기록 목록" loading="lazy"><figcaption><b>기록 목록</b> — 아직 수장고에 있는 서울 필름 네 롤</figcaption></figure>
-      <figure><img src="carousel/showcase_05_person.png" alt="유관순 인물 카드" loading="lazy"><figcaption><b>인물</b> — 유관순</figcaption></figure>
-      <figure><img src="carousel/showcase_06_document.png" alt="관보 제1호 문서 판독" loading="lazy"><figcaption><b>문서 읽기</b> — 관보 제1호</figcaption></figure>
+      <figure><img width="1080" height="1080" src="carousel/showcase_01_cover.png" alt="1945 개성, 미국 국립기록관리청 필름 장면을 쓴 표지" loading="lazy"><figcaption><b>표지</b> — 1945 개성, 미국 필름의 한 장면</figcaption></figure>
+      <figure><img width="1080" height="1080" src="carousel/showcase_02_pano.png" alt="필름 장면을 이어 붙인 파노라마" loading="lazy"><figcaption><b>파노라마</b> — 개성, 1945년 가을 필름 세 컷</figcaption></figure>
+      <figure><img width="1080" height="1080" src="carousel/showcase_03_map.png" alt="개성·경성·제주 세 도시의 1945년 촬영지 지도" loading="lazy"><figcaption><b>지도</b> — 세 도시(개성·경성·제주)의 1945년</figcaption></figure>
+      <figure><img width="1080" height="1080" src="carousel/showcase_04_stack.png" alt="서울을 찍은 필름 네 롤의 기록 목록" loading="lazy"><figcaption><b>기록 목록</b> — 아직 수장고에 있는 서울 필름 네 롤</figcaption></figure>
+      <figure><img width="1080" height="1080" src="carousel/showcase_05_person.png" alt="유관순 인물 카드" loading="lazy"><figcaption><b>인물</b> — 유관순</figcaption></figure>
+      <figure><img width="1080" height="1080" src="carousel/showcase_06_document.png" alt="관보 제1호 문서 판독" loading="lazy"><figcaption><b>문서 읽기</b> — 관보 제1호</figcaption></figure>
     </div>
     <p class="alt" style="margin-top:28px">더 보기: <a href="https://korea-archive-mcp.vercel.app/examples/hanriver.html">한강의 배 보고서</a> ·
     <a href="https://korea-archive-mcp.vercel.app/examples/joseon-deck.html">강연 자료 403장</a> ·
