@@ -817,3 +817,6 @@ window.KAM_RULES = [
   [/^(.+)님$/u, "$1"],
   [/^· ([\d,]+ms) · protocol ([\w\-.]+) · 도구$/u, "· $1 · protocol $2 · tools"],
 ];
+
+/* 2026-12-08 — 푸터의 '최종 갱신' 표기. 자동 생성 사전에 없어 영문판에 한글로 남던 줄. */
+window.KAM_RULES.push([/^최종 갱신 (\d{4}-\d{2}-\d{2})$/u, "Last updated $1"]);

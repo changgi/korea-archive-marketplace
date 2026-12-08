@@ -11,7 +11,16 @@
   try { q = new URLSearchParams(location.search).get("lang"); } catch (e) { q = null; }
   var stored = null;
   try { stored = localStorage.getItem(LS); } catch (e) { stored = null; }
-  var lang = (q === "en" || q === "ko") ? q : (stored === "en" ? "en" : "ko");
+  /* 처음 온 사람의 언어 — ①주소 ?lang ②이 사이트에서 고른 값 ③시간대·브라우저 언어 */
+  function autoLang() {
+    try {
+      var tz = "";
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var nl = String(navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase();
+      return (tz === "Asia/Seoul" || nl.indexOf("ko") === 0) ? "ko" : "en";
+    } catch (e) { return "ko"; }
+  }
+  var lang = (q === "en" || q === "ko") ? q : ((stored === "en" || stored === "ko") ? stored : autoLang());
 
   var EN = window.KAM_EN || {};
   var FRAG = window.KAM_EN_FRAG || {};
