@@ -31,8 +31,8 @@ html,body{touch-action:manipulation}
   --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 img,svg{max-width:100%}
@@ -719,6 +719,21 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.pgload .dot{animation:none}}
 @media print{header.site,nav.top,.controls,.copy{display:none}.card{break-inside:avoid;box-shadow:none}}
+/* 🔗 G1 허브 연계 — ?q= 로 넘어온 검색어를 3도구(법령 챗봇·보존기간·NARA)로 잇는다 */
+.xhand{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0;padding:12px 14px;
+  border:1px dashed var(--line);border-radius:var(--radius);background:var(--card)}
+.xhand .xhand-k{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:baseline;font-size:.86rem;font-weight:600;color:var(--muted)}
+.xhand .xhand-q{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.xhand a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px;border:1px solid var(--line);
+  border-radius:999px;background:var(--paper);color:var(--ink);font-size:.86rem;font-weight:700;text-decoration:none;
+  transition:border-color .18s,background-color .18s,color .18s}
+.xhand a:hover,.xhand a:focus-visible{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);text-decoration:none}
+.xhand[hidden]{display:none!important}
+.xhand .en{display:none}
+html[lang="en"] .xhand .ko{display:none}
+html[lang="en"] .xhand .en{display:inline}
+@media (max-width:640px){.xhand{padding:10px 12px}.xhand a{font-size:.82rem;padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){.xhand a{transition:none}}
 </style>
 
 <!-- P0 공유·검색 보강 (2026-12-08): OG 이미지·canonical -->
@@ -794,6 +809,12 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
   <section class="catalog" id="catalog">
     <div class="wrap">
       <div class="grid" id="grid"></div>
+      <div class="xhand" id="xhand" hidden>
+        <span class="xhand-k">🔗 <span class="ko">이 검색어로 이어서 분석</span><span class="en">Continue with this query</span> <b class="xhand-q" id="xq"></b></span>
+        <a id="xlaw" href="https://archives-law-chatbot.onrender.com/" target="_blank" rel="noopener"><span class="ko">⚖️ 법령·조문 챗봇</span><span class="en">⚖️ Law &amp; statute chatbot</span> <span aria-hidden="true">↗</span></a>
+        <a id="xbm" href="https://archive-bm-tools-web.archives.ai.kr/promo/" target="_blank" rel="noopener"><span class="ko">⏱️ 보존기간 판정</span><span class="en">⏱️ Retention check</span> <span aria-hidden="true">↗</span></a>
+        <a id="xnara" href="https://nara-ai-project.archives.ai.kr/" target="_blank" rel="noopener"><span class="ko">🏛️ NARA 사례 검색</span><span class="en">🏛️ NARA case search</span> <span aria-hidden="true">↗</span></a>
+      </div>
       <div class="empty" id="empty">
         <b>해당하는 항목이 없습니다</b>
         다른 낱말로 찾아보시거나 <button class="chip" type="button" id="reset" style="margin-top:12px">전체 보기</button>
@@ -1276,6 +1297,7 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
       ? shown + "개 항목" + (q ? ' · "' + state.q.trim() + '"' : "")
       : "전체 " + ITEMS.length + "개 항목";
     clearBtn.hidden = q.length === 0;
+    syncHandoff();
   }
 
   chips.forEach(function (chip) {
@@ -1338,6 +1360,34 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
     }
   });
 
+  /* ── 🔗 G1 허브 연계 ───────────────────────────────────────────────────────
+     계약: ?q=<검색어> — 3도구(법령 챗봇 · 보존기간 판정기 · NARA-AI)는 같은 ?q= 를 받는다.
+     값은 화면에 textContent 로만 쓰고 href 는 encodeURIComponent 로 만든다. 없거나 깨져도 카탈로그는 그대로다. */
+  var HANDOFF = { law: "https://archives-law-chatbot.onrender.com/",
+                  bm: "https://archive-bm-tools-web.archives.ai.kr/promo/",
+                  nara: "https://nara-ai-project.archives.ai.kr/" };
+  var xhBar = document.getElementById("xhand");
+  var xhQ = document.getElementById("xq");
+  function handoffHref(base, q) { return base + (base.indexOf("?") >= 0 ? "&" : "?") + "q=" + encodeURIComponent(q); }
+  function syncHandoff() {
+    var q = state.q.trim();
+    if (!xhBar) { return; }
+    xhBar.hidden = !q;
+    if (!q) { return; }
+    if (xhQ) { xhQ.textContent = "\u201c" + q + "\u201d"; }
+    [["xlaw", "law"], ["xbm", "bm"], ["xnara", "nara"]].forEach(function (p) {
+      var a = document.getElementById(p[0]);
+      if (a) { a.href = handoffHref(HANDOFF[p[1]], q); }
+    });
+  }
+
+  /* ?q= — 다른 기록관리 도구에서 넘어온 검색어로 바로 검색한다 (없으면 아무 일도 없다) */
+  try {
+    var inQ = (new URLSearchParams(location.search).get("q") || "")
+      .replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+    if (inQ) { state.q = inQ; input.value = inQ; }
+  } catch (e) { /* 옛 브라우저·잘못된 URL: 그냥 기본 화면 */ }
+
   apply();
 })();
 </script>
@@ -1350,5 +1400,6 @@ p.sim-hint,p.sim-status,p.sim-barnote,p.sim-formula,p.sim-why,p.sim-limits li,
 <script src="adopt-package.js" defer></script>
 <script src="i18n.ko-en.js" defer></script>
 <script src="i18n.js" defer></script>
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
 </body>
 </html>
