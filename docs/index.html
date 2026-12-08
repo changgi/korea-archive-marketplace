@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script id="lang-boot">/* KO/EN — 접속 환경(시간대+브라우저 언어) 자동 판별, 첫 페인트 전에 확정한다. 영어면 번역이 끝날 때까지 본문을 감춰 국문 깜빡임을 남기지 않는다. */
+(function(){try{var K=['kam.lang'],m=location.search.match(/[?&]lang=(en|ko)\b/),q=m?m[1]:'',s='';try{for(var i=0;i<K.length;i++){var v=(localStorage.getItem(K[i])||'').toLowerCase();if(v==='en'||v==='ko'){s=v;break}}}catch(e){}var L=q||s||(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(tz==='Asia/Seoul'||nl.indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();var r=document.documentElement;r.setAttribute('lang',L);r.setAttribute('data-lang',L);if(!q&&L==='en'){try{var u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}}if(L==='en'){r.setAttribute('data-en-pending','');var st=document.createElement('style');st.id='lang-gate';st.textContent='html[data-en-pending]{background:#fbfaf7}html[data-en-pending] body{visibility:hidden}';(document.head||r).appendChild(st);var done=false;function rel(){if(done)return;done=true;r.removeAttribute('data-en-pending')}function probe(){if(done)return;r.removeAttribute('data-en-pending');var ok=false;try{var b=document.body,a=b?(b.innerText||'').match(/[A-Za-z\uac00-\ud7af]/g)||[]:[];if(a.length){var k=0;for(var i=0;i<a.length;i++){if(/[\uac00-\ud7af]/.test(a[i]))k++}ok=(k/a.length)<0.05}}catch(e){}if(ok){done=true}else{r.setAttribute('data-en-pending','')}}function start(){if(done)return;var T=[0,80,180,320,520,800,1200];for(var i=0;i<T.length;i++)setTimeout(probe,T[i]);setTimeout(rel,1600)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0)});else setTimeout(start,0)}}catch(e){try{document.documentElement.removeAttribute('data-en-pending')}catch(e2){}}})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbfaf7">
 <title>기록관리 AI 마켓플레이스 — 플러그인·MCP 카탈로그</title>
@@ -13,9 +16,6 @@
 <link rel="canonical" href="https://korea-archive-marketplace.archives.ai.kr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
-<script>/* 언어 부트스트랩 — 영어가 저장되어 있으면 첫 페인트 전에 감춘다(번역 뒤 i18n.js가 해제) */
-(function(){try{var d=document.documentElement;var q=new URLSearchParams(location.search).get("lang");var l=(q==="en"||q==="ko")?q:localStorage.getItem("kam.lang");if(l==="en"){d.lang="en";d.className+=" en-pending";var s=document.createElement("style");s.textContent="html.en-pending body{visibility:hidden}";document.head.appendChild(s);window.setTimeout(function(){d.classList.remove("en-pending");},3000);}}catch(e){}})();
-</script>
 <style>
 html,body{touch-action:manipulation}
 
