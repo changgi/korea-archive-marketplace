@@ -754,8 +754,8 @@
       "</div>" +
       '<div class="pcombo">' + badges + "</div>" + addHtml +
       '<div class="pdl">' +
-        '<button class="btn primary" type="button" data-dl="mcp">📦 .mcp.json 내려받기</button>' +
-        '<button class="btn ghost" type="button" data-dl="md">📋 CLAUDE.md 워크플로 지침 내려받기</button>' +
+        '<button class="btn primary" type="button" data-dl="mcp">.mcp.json 내려받기</button>' +
+        '<button class="btn ghost" type="button" data-dl="md">CLAUDE.md 워크플로 지침 내려받기</button>' +
         '<button class="mini js-copy" type="button" data-copy="' + esc(installCmd(p)) + '">설치 명령 복사</button>' +
         '<span class="pdlnote" id="pdlnote">내려받은 <code>.mcp.json</code>과 <code>CLAUDE.md</code>를 프로젝트 루트에 두고 Claude Code를 다시 열면 이 지침이 적용됩니다. 브라우저가 파일명 앞의 점을 떼고 <code>mcp.json</code>으로 저장하면 이름을 <code>.mcp.json</code>으로 바꿔 주세요. 파일이 필요 없으면 <b>설치 명령 복사</b>로 바로 붙여도 됩니다.</span>' +
       "</div>" +

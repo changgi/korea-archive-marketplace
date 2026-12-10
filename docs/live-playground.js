@@ -1,4 +1,4 @@
-/* 기록관리 AI 마켓플레이스 — ⚡ 실시간 MCP 체험(Live Playground) · ⌨️ 1클릭 CLI 설치
+/* 기록관리 AI 마켓플레이스 — 실시간 MCP 체험(Live Playground) · 1클릭 CLI 설치
    라이브 호출: archive-tools 원격 MCP https://archive-tools.archives.ai.kr/api/mcp (CORS 허용)
    아래 SNAPSHOT은 브라우저 호출이 막혔을 때만 쓰는 실서버 실측 응답입니다. */
 (function () {
@@ -507,7 +507,7 @@
   window.setTimeout(function () { if (!current) { run(CALLS[0], null, { auto: true }); } }, 700);
 
   /* =====================================================================
-     ⌨️ 1클릭 CLI 설치 — claude mcp add · npx · .mcp.json
+     1클릭 CLI 설치 — claude mcp add · npx · .mcp.json
      ===================================================================== */
   var SERVERS = [
     { id: "kam", name: "korea-archive-mcp", url: "https://korea.archives.ai.kr/api/mcp", sub: "43개 문서고 통합검색 · 권리 판정", tools: 20 },
@@ -593,7 +593,7 @@
       idlBtn.setAttribute("href", idl);
       idlBtn.setAttribute("download", file);
       idlBtn.removeAttribute("aria-disabled");
-      idlBtn.textContent = "⬇ " + file;
+      idlBtn.textContent = file;
     }
   }
 

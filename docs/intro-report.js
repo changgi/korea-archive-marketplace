@@ -415,7 +415,7 @@
     var totalTools = p.servers.reduce(function (n, s) { return n + K.SERV[s.id].tools; }, 0);
     return '' +
       '<div class="pdoc-h">' +
-        '<h4 id="pdoc-h">📑 기관 도입 검토서·보안 점검표 <span>.doc</span></h4>' +
+        '<h4 id="pdoc-h">기관 도입 검토서·보안 점검표 <span>.doc</span></h4>' +
         '<p>내부 도입 보고·품의에 그대로 붙이는 <b>A4 공문서형</b> 문서를 지금 고른 프리셋(' + esc(p.no + " " + p.name) + ')에 맞춰 만듭니다. ' +
         '서버 ' + p.servers.length + '개·도구 ' + totalTools + '종, 읽기 전용·로컬 처리 원칙, 프롬프트 체인 ' + p.chains.length + '종 요약, 도입 체크리스트 ☐, 결재란까지 담깁니다.</p>' +
       '</div>' +
@@ -424,8 +424,8 @@
           'placeholder="예: 국가기록원 공공기록관리과" value="' + esc(state.org) + '"></label>' +
         '<label for="pdowner"><span class="lb">담당자 <i>선택</i></span><input id="pdowner" type="text" maxlength="40" ' +
           'placeholder="예: 홍길동 주무관" value="' + esc(state.owner) + '"></label>' +
-        '<button class="btn primary" type="button" id="pddl">📑 도입 검토서(.doc) 내려받기</button>' +
-        '<button class="btn" type="button" id="pdzip" title="README·도구 45종 목록·보안 점검표 11열·검토서·절감 문서를 한 번에">📦 도입 검토 패키지(.zip)</button>' +
+        '<button class="btn primary" type="button" id="pddl">도입 검토서(.doc) 내려받기</button>' +
+        '<button class="btn" type="button" id="pdzip" title="README·도구 45종 목록·보안 점검표 11열·검토서·절감 문서를 한 번에">도입 검토 패키지(.zip)</button>' +
       '</div>' +
       '<p class="pdoc-note" id="pdstatus">두 칸을 채우면 문서 머리·결재란에 반영됩니다. 파일은 <b>이 브라우저 안에서만</b> 만들어지고 어디로도 전송되지 않습니다(외부 전송 0건) — UTF-8 BOM · WordprocessingML · A4.</p>';
   }

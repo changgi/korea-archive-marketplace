@@ -2,6 +2,19 @@
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f8fa">
 <title>국내외 아카이브 구조 분석 — 자료·이용·활용구조</title>
+<meta name="description" content="국내외 43개 문서고의 자료구조·이용구조·활용구조와 교차검증 조합, 키워드셋을 한 장에 정리한 프로파일.">
+<link rel="canonical" href="https://korea-archive-marketplace.archives.ai.kr/source_profiles.html">
+<meta property="og:title" content="국내외 아카이브 구조 분석 — 자료·이용·활용구조">
+<meta property="og:description" content="국내외 43개 문서고의 자료구조·이용구조·활용구조와 교차검증 조합, 키워드셋을 한 장에 정리한 프로파일.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://korea-archive-marketplace.archives.ai.kr/source_profiles.html">
+<meta property="og:image" content="https://korea-archive-marketplace.archives.ai.kr/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="국내외 아카이브 구조 분석 — 자료·이용·활용구조">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
 :root{--ink:#1a1d23;--sub:#5a6070;--line:#e3e5ea;--bg:#f7f8fa;--accent:#8a3033;--soft:#f7eeee;--card:#fff;--code:#eef0f4;}
 @media (prefers-color-scheme:dark){:root{--ink:#e6e8ee;--sub:#9aa1b2;--line:#2b2f3a;--bg:#14161b;--accent:#e0888b;--soft:#241b1c;--card:#1b1e25;--code:#20242e;}}
@@ -9,6 +22,7 @@
 :root[data-theme=light]{--ink:#1a1d23;--sub:#5a6070;--line:#e3e5ea;--bg:#f7f8fa;--accent:#8a3033;--soft:#f7eeee;--card:#fff;--code:#eef0f4;}
 *{box-sizing:border-box;}
 body{margin:0;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;}
+html,body{overflow-x:clip}
 .wrap{max-width:1080px;margin:0 auto;padding:40px 22px 90px;}
 header{border-bottom:3px solid var(--accent);padding-bottom:20px;margin-bottom:28px;}
 h1{font-size:26px;margin:0 0 8px;}
@@ -18,10 +32,10 @@ h2 .en{font-size:14px;color:var(--sub);font-weight:400;}
 h3{font-size:16px;margin:18px 0 8px;color:var(--accent);}
 h4{font-size:14px;margin:16px 0 6px;}
 .muted{color:var(--sub);font-weight:400;font-size:.86em;}
-.intro{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;}
+.intro{background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin:18px 0;}
 .intro h3{margin-top:0;color:var(--accent);}
 .mism{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px;}
-.mism div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;}
+.mism div{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:13.5px;}
 .mism b{color:var(--accent);}
 table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.5px;margin:12px 0;border:1px solid var(--line);}
 th{background:#2d3340;color:#fff;padding:9px 11px;text-align:left;white-space:nowrap;font-weight:600;}
@@ -29,7 +43,7 @@ th{background:#2d3340;color:#fff;padding:9px 11px;text-align:left;white-space:no
 td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:top;}
 tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 92%,var(--ink));}
 a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
-.inst{border:1px solid var(--line);border-radius:12px;padding:6px 20px 18px;margin:22px 0;background:var(--card);}
+.inst{border:1px solid var(--line);border-radius:3px;padding:6px 20px 18px;margin:22px 0;background:var(--card);}
 .layer{margin:6px 0 4px;}
 dl.grid{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 14px;margin:6px 0;font-size:13.6px;}
 dl.grid dt{color:var(--accent);font-weight:600;}
@@ -40,18 +54,18 @@ dl.grid dd{margin:0;min-width:0;overflow-wrap:anywhere;}
   th,td{overflow-wrap:anywhere;padding-left:6px;padding-right:6px}
   .inst{padding:6px 12px 14px}
 }
-code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:12.5px;font-family:Consolas,Menlo,monospace;}
+code{background:var(--code);padding:1px 6px;border-radius:3px;font-size:12.5px;font-family:Consolas,Menlo,monospace;}
 .chips{margin:6px 0;}
-.chip{display:inline-block;background:var(--code);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px 3px;}
+.chip{display:inline-block;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:2px 10px;font-size:12px;margin:2px 3px;}
 .chip.ok{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600;}
 .chip b{color:var(--accent);}
-.hit{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 6px;font-size:11px;margin:0 8px 0 1px;vertical-align:middle;}
+.hit{display:inline-block;background:var(--accent);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;margin:0 8px 0 1px;vertical-align:middle;}
 .dom{border-top:1px dashed var(--line);margin-top:14px;padding-top:8px;}
 table.cm code{font-size:11.5px;}
 ul.notes,ul.combos{margin:6px 0;padding-left:20px;font-size:13.3px;}
 ul.notes li,ul.combos li{margin:4px 0;}
 .combo-h{font-weight:600;color:var(--accent);margin:12px 0 2px;font-size:13.6px;}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;vertical-align:middle;}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:3px;vertical-align:middle;}
 .b-ok{background:#e6f2e6;color:#2c6e2f;border:1px solid #bcd9bd;}
 .b-warn{background:#fff3df;color:#7a5510;border:1px solid #ead9b0;}
 details.verify{margin:10px 0 2px;font-size:13px;}
@@ -69,12 +83,12 @@ a{transition:color .18s ease}
 @media(min-width:641px){table th:nth-child(2),table td:nth-child(2){white-space:nowrap}}
 .docbar{position:sticky;top:0;z-index:60;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(15,20,30,.05)}
 .docbar-in{max-width:1080px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:thin}
-.docbar a{flex-shrink:0;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 12px;border:1px solid transparent;border-radius:9px;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.docbar a{flex-shrink:0;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 12px;border:1px solid transparent;border-radius:3px;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
 .docbar a:hover{background:var(--soft);border-color:var(--line);color:var(--accent);text-decoration:none}
 .docbar a[aria-current=page]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
 .fnav{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
-.fnav a{display:flex;align-items:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;transition:border-color .18s ease,color .18s ease}
+.fnav a{display:flex;align-items:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;transition:border-color .18s ease,color .18s ease}
 .fnav a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 .fmeta{margin:10px 0 6px;font-size:15px;color:var(--sub)}
 .fmeta b{color:var(--ink)}
@@ -86,8 +100,9 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 /* ui-craft v1.2.1 E5·E7 — 키보드 포커스 표시 · 모바일 더블탭 지연 제거 */
 html,body{touch-action:manipulation}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
-</style><link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f4e79'/%3E%3Crect x='13' y='20' width='6' height='26' fill='%23fbfaf7'/%3E%3Crect x='25' y='14' width='6' height='32' fill='%23e8c98a'/%3E%3Crect x='37' y='23' width='6' height='23' fill='%23fbfaf7'/%3E%3Crect x='45' y='30' width='6' height='16' fill='%23e8c98a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
 </head>
 <body>
 <nav class="docbar" aria-label="문서 이동"><div class="docbar-in"><a href="index.html">도구 카탈로그</a><a href="guide.html">연동 가이드</a><a href="plugin-guide.html">플러그인 소개</a><a href="source_profiles.html" aria-current="page">기관 프로파일</a><a href="01_report_v6.5_final.html">종합 보고서</a><a href="02_query_corpus_v1.1.html">쿼리 코퍼스</a></div></nav>

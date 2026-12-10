@@ -3,13 +3,27 @@
 <head>
 <meta charset="utf-8">
 <script id="lang-boot">/* KO/EN — 접속 환경(시간대+브라우저 언어) 자동 판별, 첫 페인트 전에 확정한다. 영어면 번역이 끝날 때까지 본문을 감춰 국문 깜빡임을 남기지 않는다. */
-(function(){try{var K=['kam.lang'],m=location.search.match(/[?&]lang=(en|ko)\b/),q=m?m[1]:'',s='';try{for(var i=0;i<K.length;i++){var v=(localStorage.getItem(K[i])||'').toLowerCase();if(v==='en'||v==='ko'){s=v;break}}}catch(e){}var L=q||s||(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(tz==='Asia/Seoul'||nl.indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();var r=document.documentElement;r.setAttribute('lang',L);r.setAttribute('data-lang',L);if(!q&&L==='en'){try{var u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}}if(L==='en'){r.setAttribute('data-en-pending','');var st=document.createElement('style');st.id='lang-gate';st.textContent='html[data-en-pending]{background:#fbfaf7}html[data-en-pending] body{visibility:hidden}';(document.head||r).appendChild(st);var done=false;function rel(){if(done)return;done=true;r.removeAttribute('data-en-pending')}function probe(){if(done)return;r.removeAttribute('data-en-pending');var ok=false;try{var b=document.body,a=b?(b.innerText||'').match(/[A-Za-z\uac00-\ud7af]/g)||[]:[];if(a.length){var k=0;for(var i=0;i<a.length;i++){if(/[\uac00-\ud7af]/.test(a[i]))k++}ok=(k/a.length)<0.05}}catch(e){}if(ok){done=true}else{r.setAttribute('data-en-pending','')}}function start(){if(done)return;var T=[0,80,180,320,520,800,1200];for(var i=0;i<T.length;i++)setTimeout(probe,T[i]);setTimeout(rel,1600)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0)});else setTimeout(start,0)}}catch(e){try{document.documentElement.removeAttribute('data-en-pending')}catch(e2){}}})();</script>
+(function(){try{var K=['kam.lang'],m=location.search.match(/[?&]lang=(en|ko)\b/),q=m?m[1]:'',s='';try{for(var i=0;i<K.length;i++){var v=(localStorage.getItem(K[i])||'').toLowerCase();if(v==='en'||v==='ko'){s=v;break}}}catch(e){}var L=q||s||(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(tz==='Asia/Seoul'||nl.indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();var r=document.documentElement;r.setAttribute('lang',L);r.setAttribute('data-lang',L);if(!q&&L==='en'){try{var u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}}if(L==='en'){r.setAttribute('data-en-pending','');var st=document.createElement('style');st.id='lang-gate';st.textContent='html[data-en-pending]{background:#fbfaf7}html[data-en-pending] body{visibility:hidden}
+html,body{overflow-x:clip}';(document.head||r).appendChild(st);var done=false;function rel(){if(done)return;done=true;r.removeAttribute('data-en-pending')}function probe(){if(done)return;r.removeAttribute('data-en-pending');var ok=false;try{var b=document.body,a=b?(b.innerText||'').match(/[A-Za-z\uac00-\ud7af]/g)||[]:[];if(a.length){var k=0;for(var i=0;i<a.length;i++){if(/[\uac00-\ud7af]/.test(a[i]))k++}ok=(k/a.length)<0.05}}catch(e){}if(ok){done=true}else{r.setAttribute('data-en-pending','')}}function start(){if(done)return;var T=[0,80,180,320,520,800,1200];for(var i=0;i<T.length;i++)setTimeout(probe,T[i]);setTimeout(rel,1600)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0)});else setTimeout(start,0)}}catch(e){try{document.documentElement.removeAttribute('data-en-pending')}catch(e2){}}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbfaf7">
 <title>설치 · 연동 가이드 — 기록관리 AI 마켓플레이스</title>
 <meta name="description" content="korea-archive 플러그인과 korea-archive-mcp·archive-tools·archive-bm-tools 원격 MCP를 Claude 데스크톱·Claude Code·웹 커넥터에 붙이는 방법, 요구 환경, 오프라인 설치, 문제 해결.">
+<link rel="canonical" href="https://korea-archive-marketplace.archives.ai.kr/guide.html">
+<meta property="og:title" content="설치 · 연동 가이드 — 기록관리 AI 마켓플레이스">
+<meta property="og:description" content="korea-archive 플러그인과 원격 MCP 3종을 Claude 데스크톱·Claude Code·웹 커넥터에 붙이는 방법, 요구 환경, 오프라인 설치, 문제 해결.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://korea-archive-marketplace.archives.ai.kr/guide.html">
+<meta property="og:image" content="https://korea-archive-marketplace.archives.ai.kr/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="설치 · 연동 가이드 — 기록관리 AI 마켓플레이스">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
 <style>
 :root{
@@ -17,9 +31,9 @@
   --line:#e7e2d8; --line-soft:#f0ece4; --accent:#1f4e79; --accent-2:#8a5a14;
   --blue-bg:#eaf0f7; --accent-bg:#f3eee2; --green:#1f7a45; --green-bg:#e6f4ea;
   --serif:'Noto Serif KR','AppleMyungjo','Nanum Myeongjo',serif;
-  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --sans:'Noto Sans KR','Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
   --mono:'SFMono-Regular','D2Coding',Consolas,'Liberation Mono',monospace;
-  --shadow:0 1px 2px rgba(26,29,34,.04),0 8px 24px rgba(26,29,34,.05);
+  --shadow:none;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -27,11 +41,11 @@ body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size
 a{color:var(--accent)}
 .wrap{max-width:980px;margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-9999px;display:inline-flex;align-items:center;min-height:44px}
-.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;z-index:100}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border:2px solid var(--accent);border-radius:3px;z-index:100}
 header.site{position:sticky;top:0;z-index:30;background:#fbfaf7;border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px;max-width:1120px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:1rem;white-space:nowrap;text-decoration:none}
-.brand .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:15px}
+.brand .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:3px;background:var(--accent);color:#fff;font-size:15px}
 nav.top{display:flex;align-items:center;gap:20px;font-size:.93rem;overflow-x:auto;scrollbar-width:none}
 nav.top::-webkit-scrollbar{display:none}
 nav.top a{color:var(--body);white-space:nowrap;text-decoration:none;transition:color .16s ease}
@@ -42,7 +56,7 @@ nav.top a:hover{color:var(--accent-2)}
 h1{font-family:var(--serif);color:var(--ink);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.3;font-weight:900;margin:12px 0 12px;letter-spacing:-.02em}
 .hero p{max-width:700px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.toc a{font-size:.9rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;text-decoration:none;color:var(--body);transition:border-color .16s ease,background-color .16s ease,color .16s ease}
+.toc a{font-size:.9rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:7px 15px;text-decoration:none;color:var(--body);transition:border-color .16s ease,background-color .16s ease,color .16s ease}
 .toc a:hover{border-color:#cfc7b7;color:var(--ink)}
 
 section{padding:44px 0;border-bottom:1px solid var(--line-soft)}
@@ -52,41 +66,41 @@ p.sect{max-width:740px;margin-bottom:16px}
 h3{color:var(--ink);font-size:1.02rem;font-weight:800;margin:22px 0 8px}
 ul,ol{margin:0 0 14px 20px}
 li{margin:4px 0}
-table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden}
 th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
 th{background:#f7f5f0;color:var(--ink);font-size:.88rem;letter-spacing:.02em}
 tr:last-child td{border-bottom:0}
-code{font-family:var(--mono);font-size:.86em;background:#f4f1ea;padding:2px 6px;border-radius:5px;color:#242a31}
-.snippet{position:relative;background:#f6f4ef;border:1px solid var(--line);border-radius:10px;padding:12px 58px 12px 13px;margin:10px 0}
+code{font-family:var(--mono);font-size:.86em;background:#f4f1ea;padding:2px 6px;border-radius:3px;color:#242a31}
+.snippet{position:relative;background:#f6f4ef;border:1px solid var(--line);border-radius:3px;padding:12px 58px 12px 13px;margin:10px 0}
 .snippet pre{margin:0;font-family:var(--mono);font-size:.82rem;line-height:1.65;color:#242a31;white-space:pre-wrap;overflow-wrap:anywhere}
 .snippet .lbl{display:block;font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
-.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#fff;color:var(--accent);font-family:inherit;font-size:.8rem;font-weight:800;padding:7px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#fff;color:var(--accent);font-family:inherit;font-size:.8rem;font-weight:800;padding:7px 10px;border-radius:3px;cursor:pointer;white-space:nowrap;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 .copy:hover{background:var(--blue-bg)}
 .copy.done{background:var(--green-bg);border-color:#bfe3cb;color:var(--green)}
-.callout{background:var(--blue-bg);border:1px solid #d3e0ee;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0}
+.callout{background:var(--blue-bg);border:1px solid #d3e0ee;border-radius:3px;padding:14px 16px;font-size:.92rem;margin:14px 0}
 .callout.warn{background:#fdf4e7;border-color:#f0dcbd}
 .callout b{color:var(--ink)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.box{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px 18px;box-shadow:none;transition:transform .2s ease,box-shadow .2s ease}
 .box:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(26,29,34,.05),0 14px 32px rgba(26,29,34,.08)}
 .box h3{margin-top:0}
 .box ul{margin-bottom:0}
 /* footer — 3열(서비스 / 자료·출처 / 정보) */
 footer.site{padding:38px 0 40px;font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);background:linear-gradient(180deg,#f7f4ed 0%,#fbfaf7 100%)}
-footer.site .fgrid{display:grid;grid-template-columns:1.05fr 1.25fr 1fr;gap:28px 34px;align-items:start}
+footer.site .fgrid{display:grid;grid-template-columns:1fr 1.15fr 1fr 1.25fr;gap:28px 34px;align-items:start}
 footer.site .ftitle{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
 footer.site .fcol{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 footer.site .fcol a{display:inline-flex;align-items:center;min-height:34px;color:var(--body);font-weight:600;font-size:.9rem;padding:4px 0;text-decoration:none;transition:color .16s ease}
 footer.site .fcol a:hover{color:var(--accent);text-decoration:underline}
 footer.site .fnote{font-size:.88rem;color:var(--muted);line-height:1.65;margin-top:6px}
 footer.site .fnote b{color:var(--body)}
-footer.site .fvers{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-family:var(--mono);font-size:.78rem;color:var(--ink);letter-spacing:-.01em}
+footer.site .fvers{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 11px;border:1px solid var(--line);border-radius:3px;background:#fff;font-family:var(--mono);font-size:.78rem;color:var(--ink);letter-spacing:-.01em}
 footer.site .fvers b{color:var(--accent-2)}
 footer.site .fbase{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line-soft);margin-top:28px;padding-top:16px;font-size:.88rem;color:var(--muted)}
 footer.site .fbase b{color:var(--body);font-weight:700}
 @media (max-width:720px){
   body{font-size:16px}.wrap{padding:0 18px}header.site{background:#fbfaf7}header.site .wrap{height:58px;gap:10px}
-  .brand{font-size:.92rem;gap:8px}.brand .mark{width:26px;height:26px;border-radius:8px;font-size:13px}
+  .brand{font-size:.92rem;gap:8px}.brand .mark{width:26px;height:26px;border-radius:3px;font-size:13px}
   nav.top{gap:14px;font-size:.88rem}nav.top .hide-sm{display:none}
   .hero{padding:36px 0 24px}
   section{padding:34px 0}.snippet pre{font-size:.8rem}
@@ -102,7 +116,7 @@ footer.site .fbase b{color:var(--body);font-weight:700}
   footer.site .fcol:first-child{flex-direction:row;flex-wrap:wrap;gap:0 20px}
   footer.site .fcol:first-child .ftitle{flex:1 1 100%;margin-bottom:2px}
   footer.site .fcol a{min-height:44px;padding:6px 0}
-  footer.site .fvers{flex-wrap:wrap;gap:4px 8px;border-radius:12px;white-space:nowrap;margin-top:8px}
+  footer.site .fvers{flex-wrap:wrap;gap:4px 8px;border-radius:3px;white-space:nowrap;margin-top:8px}
   footer.site .fvers span{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}}
@@ -110,7 +124,7 @@ footer.site .fbase b{color:var(--body);font-weight:700}
 
 /* ui-craft v1.2.1 E5·E7 — 키보드 포커스 표시 · 모바일 더블탭 지연 제거 */
 html,body{touch-action:manipulation}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
 </style>
 </head>
 <body>
@@ -118,7 +132,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">📚</span>기록관리 AI 마켓플레이스</a>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" role="img"><rect x="1" y="4" width="2" height="8" fill="#fbfaf7"/><rect x="5" y="1.5" width="2" height="10.5" fill="#e8c98a"/><rect x="9" y="5" width="2" height="7" fill="#fbfaf7"/><rect x="13" y="7" width="2" height="5" fill="#e8c98a"/></svg></span>기록관리 AI 마켓플레이스</a>
     <nav class="top" aria-label="주요 메뉴">
       <a href="index.html">카탈로그</a>
       <a href="guide.html">연동 가이드</a>
@@ -152,7 +166,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <p class="sect">Claude 데스크톱·Claude Code를 쓴다면 두 줄, 웹·스마트폰만 쓴다면 주소 하나입니다.</p>
       <div class="two">
         <div class="box">
-          <h3>🧩 컴퓨터에서 (플러그인)</h3>
+          <h3>컴퓨터에서 (플러그인)</h3>
           <div class="snippet">
             <button class="copy" type="button" data-copy="/plugin marketplace add changgi/korea-archive-marketplace">복사</button>
             <pre><code>/plugin marketplace add changgi/korea-archive-marketplace</code></pre>
@@ -164,7 +178,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <p style="font-size:.9rem;margin:0">도구 20종 + 전문 스킬 11종이 함께 설치됩니다.</p>
         </div>
         <div class="box">
-          <h3>🔗 웹·스마트폰에서 (커넥터)</h3>
+          <h3>웹·스마트폰에서 (커넥터)</h3>
           <div class="snippet">
             <button class="copy" type="button" data-copy="https://korea.archives.ai.kr/api/mcp">복사</button>
             <pre><code>https://korea.archives.ai.kr/api/mcp</code></pre>
@@ -267,15 +281,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <p class="sect">기록관리 실무의 한 흐름을 그대로 따라갑니다. 같은 대화에서 이어지므로, 찾은 기록의 번호를 다음 단계에 그대로 넘길 수 있습니다.</p>
       <div class="two">
         <div class="box">
-          <h3>🔎 1. 발굴 — korea-archive-mcp</h3>
+          <h3>1. 발굴 — korea-archive-mcp</h3>
           <p style="font-size:.92rem">“장진호 전투 기록 찾아줘” → 43채널 동시 검색, 같은 기록이 두 곳 이상이면 교차 표시.</p>
         </div>
         <div class="box">
-          <h3>📖 2. 판독 — archive-tools</h3>
+          <h3>2. 판독 — archive-tools</h3>
           <p style="font-size:.92rem">“이 고문서 빈칸 추정해줘” → 근거·신뢰도가 붙은 가설 레이어. 원문은 그대로 둡니다.</p>
         </div>
         <div class="box">
-          <h3>⚖️ 3. 판단 — archive-bm-tools</h3>
+          <h3>3. 판단 — archive-bm-tools</h3>
           <p style="font-size:.92rem">“이 기록 보존기간과 법적 근거 확인해줘” → 법정 기간·위임 조문·기준표 미달 여부.</p>
         </div>
       </div>
@@ -354,6 +368,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <a href="plugin-guide.html">플러그인 소개</a>
       </div>
       <div class="fcol">
+        <p class="ftitle">기록관리 도구</p>
+        <a href="https://archive-tools.archives.ai.kr/">archive-tools · 고문서 빈칸 추정</a>
+        <a href="https://korea.archives.ai.kr/?lang=en">korea-archive-mcp · 43채널 상태판</a>
+        <a href="https://archive-bm-tools-web.archives.ai.kr/promo/">archive-bm-tools · 보존기간 판정</a>
+        <a href="https://changgi.archives.ai.kr/architecture.html?lang=en">세 하네스 구조 도판</a>
+        <a href="https://changgi.archives.ai.kr/hub/?lang=en">포트폴리오 218점 전시장</a>
+      </div>
+      <div class="fcol">
         <p class="ftitle">자료 · 출처</p>
         <a href="source_profiles.html">기관 프로파일 43곳</a>
         <a href="https://github.com/changgi/korea-archive-marketplace/blob/main/CHANGELOG.md">변경 이력</a>
@@ -406,6 +428,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </script>
 <script src="i18n.ko-en.js" defer></script>
 <script src="i18n.js" defer></script>
-<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
+<script src="assets/hub-nav.js" data-group="g1" defer></script>
 </body>
 </html>

@@ -28,6 +28,30 @@
   var RULES = window.KAM_RULES || [];
   var META = window.KAM_EN_META || {};
 
+  /* 2026-12-11 에디토리얼 — 장식 이모지를 화면에서 걷어냈다. i18n.ko-en.js 는 자동 생성이라
+     키·값에 남은 이모지를 읽는 시점에 같은 규칙으로 지운다(재생성해도 되살아나지 않게). */
+  var DECOR = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF]|[\uFE0F\u200D]/gu;
+  function plain(s) {
+    return String(s == null ? "" : s).replace(DECOR, "").replace(/\s+/g, " ").trim();
+  }
+  function normalizeMap(m) {
+    var o = {};
+    Object.keys(m).forEach(function (k) { o[plain(k)] = plain(m[k]); });
+    return o;
+  }
+  EN = normalizeMap(EN); FRAG = normalizeMap(FRAG); ATTR = normalizeMap(ATTR);
+
+  /* 손으로 관리하는 사전 — 에디토리얼 푸터의 새 문장처럼 자동 생성 사전에 없는 것만. */
+  var EXTRA = {
+    "기록관리 도구": "Recordkeeping tools",
+    "archive-tools · 고문서 빈칸 추정": "archive-tools · lacuna estimation",
+    "korea-archive-mcp · 43채널 상태판": "korea-archive-mcp · 43-channel status board",
+    "archive-bm-tools · 보존기간 판정": "archive-bm-tools · retention periods",
+    "세 하네스 구조 도판": "Three-harness structure plate",
+    "포트폴리오 218점 전시장": "Portfolio exhibition, 218 works"
+  };
+  Object.keys(EXTRA).forEach(function (k) { EN[plain(k)] = plain(EXTRA[k]); });
+
   var REPL = { P: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, LI: 1, TD: 1, TH: 1, CAPTION: 1,
     SUMMARY: 1, LABEL: 1, DT: 1, DD: 1, BLOCKQUOTE: 1, FIGCAPTION: 1, LEGEND: 1, OPTION: 1 };
   var SKIP_TAG = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, KBD: 1, SAMP: 1, TEXTAREA: 1, SVG: 1 };
@@ -39,7 +63,7 @@
   var recAttr = [];   /* {el, attr, ko} */
 
   var ENG = /[가-힣]/;
-  var ko = function (s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); };
+  var ko = function (s) { return plain(s); };
 
   window.KAM_I18N = {
     lang: lang,
@@ -237,7 +261,7 @@
       "background:#fff;border:1px solid #e7e2d8;border-radius:999px;padding:1px;line-height:1}" +
       ".lang-sw span{color:#9aa1ab;font-size:11px;padding:0 1px}" +
       ".lang-sw button{min-width:44px;min-height:44px;border:0;background:transparent;font:inherit;" +
-      "font-size:.78rem;font-weight:800;letter-spacing:.06em;color:#5b6472;border-radius:999px;cursor:pointer}" +
+      "font-size:.78rem;font-weight:800;letter-spacing:.06em;color:#5b6472;border-radius:2px;cursor:pointer}" +
       ".lang-sw button:hover{color:#1f4e79}" +
       ".lang-sw button[aria-pressed='true']{background:#1f4e79;color:#fff}" +
       ".lang-sw button:focus-visible{outline:2px solid #1f4e79;outline-offset:2px}" +
