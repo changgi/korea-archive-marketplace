@@ -258,7 +258,7 @@
     var s = document.createElement("style");
     s.textContent =
       ".lang-sw{display:inline-flex;align-items:center;gap:0;margin-left:auto;flex:0 0 auto;" +
-      "background:#fff;border:1px solid #e7e2d8;border-radius:999px;padding:1px;line-height:1}" +
+      "background:#fff;border:1px solid #e7e2d8;border-radius:2px;padding:1px;line-height:1}" +
       ".lang-sw span{color:#9aa1ab;font-size:11px;padding:0 1px}" +
       ".lang-sw button{min-width:44px;min-height:44px;border:0;background:transparent;font:inherit;" +
       "font-size:.78rem;font-weight:800;letter-spacing:.06em;color:#5b6472;border-radius:2px;cursor:pointer}" +
