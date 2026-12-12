@@ -98,6 +98,15 @@
     var cell = window.KAM_TOOLS ? window.KAM_TOOLS.csvCell : function (v) { return String(v); };
     return cells.map(cell).join(",");
   }
+  /* ZIP 엔트리 이름 — 영문 패키지에 한국어 파일명이 남지 않도록 언어별로 만든다 */
+  function entryNames() {
+    return isEn()
+      ? { readme: "00-README.txt", tools: "01-all-tools.csv", sec: "02-security-checklist-11-columns.csv",
+          review: "03-adoption-review.doc", sim: "04-savings-simulation.doc" }
+      : { readme: "00-README.txt", tools: "01-45도구-전체목록.csv", sec: "02-보안심의-점검표-11열.csv",
+          review: "03-기관-도입-검토서.doc", sim: "04-도입-절감-시뮬레이션.doc" };
+  }
+
   function toolListCsv() {
     var K = window.KAM_TOOLS;
     if (!K) { return ""; }
@@ -144,15 +153,16 @@
       lines.push("   savings simulation behind it. All files were produced locally; nothing was uploaded.");
       lines.push("");
       lines.push("2. Contents");
-      lines.push("   00-README.txt                    this file");
-      lines.push("   01-45도구-전체목록.csv           all 45 tools, 7 columns, UTF-8 BOM (opens in Excel)");
-      lines.push("   02-보안심의-점검표-11열.csv      security checklist, 11 columns, UTF-8 BOM");
-      lines.push("   03-기관-도입-검토서.doc          adoption review (WordprocessingML, A4, UTF-8 BOM)");
-      lines.push("   04-도입-절감-시뮬레이션.doc      savings simulation with the inputs used (same format)");
+      var N = entryNames();
+      lines.push("   " + N.readme + "          this file");
+      lines.push("   " + N.tools + "      every tool the three servers advertise, 7 columns, UTF-8 BOM (opens in Excel)");
+      lines.push("   " + N.sec + "  security checklist, 11 columns, UTF-8 BOM");
+      lines.push("   " + N.review + "          adoption review (WordprocessingML, A4, UTF-8 BOM)");
+      lines.push("   " + N.sim + "      savings simulation with the inputs used (same format)");
       lines.push("");
       lines.push("3. Simulation conditions used for 04");
       if (numbers) {
-        lines.push("   Institution size: " + numbers.sizeName + " (" + numbers.sizeSub + ")");
+        lines.push("   Institution size: " + (numbers.sizeEn || numbers.sizeName) + " (" + (numbers.sizeEnSub || numbers.sizeSub) + ")");
         lines.push("   Monthly volume: " + num(numbers.n) + " records (retrieval and classification)");
         lines.push("   Manual time per record: " + numbers.mq + " min · with tools: " + numbers.aq + " min · saved: " + numbers.per + " min (" + (f ? f.f1(numbers.rate * 100) : "") + "%)");
         lines.push("   Net saving: " + hm(numbers.netMonth) + " h a month · " + hm(numbers.year) + " h a year · year 1 " + hm(numbers.first) + " h");
@@ -182,11 +192,12 @@
       lines.push("   모든 파일은 이 브라우저 안에서 만들어졌고 어디로도 전송되지 않았습니다.");
       lines.push("");
       lines.push("2. 구성");
-      lines.push("   00-README.txt                    이 파일");
-      lines.push("   01-45도구-전체목록.csv           도구 45종 · 7열 · UTF-8 BOM (엑셀에서 바로 열림)");
-      lines.push("   02-보안심의-점검표-11열.csv      보안 점검표 · 11열 · UTF-8 BOM");
-      lines.push("   03-기관-도입-검토서.doc          도입 검토서 (WordprocessingML · A4 · UTF-8 BOM)");
-      lines.push("   04-도입-절감-시뮬레이션.doc      같은 입력값의 절감 시뮬레이션 (같은 형식)");
+      var NK = entryNames();
+      lines.push("   " + NK.readme + "                    이 파일");
+      lines.push("   " + NK.tools + "           도구 45종 · 7열 · UTF-8 BOM (엑셀에서 바로 열림)");
+      lines.push("   " + NK.sec + "      보안 점검표 · 11열 · UTF-8 BOM");
+      lines.push("   " + NK.review + "          도입 검토서 (WordprocessingML · A4 · UTF-8 BOM)");
+      lines.push("   " + NK.sim + "      같은 입력값의 절감 시뮬레이션 (같은 형식)");
       lines.push("");
       lines.push("3. 04번 문서에 쓰인 시뮬레이션 조건");
       if (numbers) {
@@ -217,13 +228,14 @@
     var stamp = window.KAM_TOOLS ? window.KAM_TOOLS.stamp() : { date: new Date().toISOString().slice(0, 10), time: "" };
     var numbers = window.KAM_SAVINGS && window.KAM_SAVINGS.numbers ? window.KAM_SAVINGS.numbers() : null;
     var out = [];
-    out.push({ name: "00-README.txt", data: withBom(readme(stamp, numbers)) });
-    out.push({ name: "01-45도구-전체목록.csv", data: withBom(toolListCsv()) });
-    out.push({ name: "02-보안심의-점검표-11열.csv", data: withBom(securityCsv()) });
+    var N = entryNames();
+    out.push({ name: N.readme, data: withBom(readme(stamp, numbers)) });
+    out.push({ name: N.tools, data: withBom(toolListCsv()) });
+    out.push({ name: N.sec, data: withBom(securityCsv()) });
     var review = window.KAM_REVIEW && window.KAM_REVIEW.build ? window.KAM_REVIEW.build() : null;
-    if (review) { out.push({ name: "03-기관-도입-검토서.doc", data: withBom(review) }); }
+    if (review) { out.push({ name: N.review, data: withBom(review) }); }
     var sim = window.KAM_SAVINGS && window.KAM_SAVINGS.build ? window.KAM_SAVINGS.build() : null;
-    if (sim) { out.push({ name: "04-도입-절감-시뮬레이션.doc", data: withBom(sim) }); }
+    if (sim) { out.push({ name: N.sim, data: withBom(sim) }); }
     return out;
   }
 

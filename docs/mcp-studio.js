@@ -817,9 +817,10 @@
           var ms = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0);
           var list = (second.data && second.data.result && second.data.result.tools) || [];
           var n = list.length;
-          setPill(id, "ok", "정상 · " + n + "종");
+          setPill(id, "ok", isEn() ? ("OK · " + n + " tools") : ("정상 · " + n + "종"));
           setMsg(id, "<b>initialize · tools/list 200 OK</b> · " + ms + "ms · protocol " + esc(init.protocolVersion || "-") +
-            " · 도구 <b>" + n + "종</b>" + (n === s.tools ? " ✓" : " (기대 " + s.tools + "종)"));
+            (isEn() ? (" · tools <b>" + n + "</b>") : (" · 도구 <b>" + n + "종</b>")) +
+            (n === s.tools ? " ✓" : (isEn() ? (" (expected " + s.tools + ")") : (" (기대 " + s.tools + "종)"))));
           var cnt = $("cnt-" + id);
           if (cnt) { cnt.textContent = n + "종"; }
         });
@@ -1034,7 +1035,7 @@
     }).join("");
     toolrows.innerHTML = html;
     shownTools = picked;
-    if (tresult) { tresult.textContent = shown + " / " + TOOLS.length + "종" + (q ? ' · "' + tstate.q.trim() + '"' : ""); }
+    if (tresult) { tresult.textContent = shown + " / " + TOOLS.length + (isEn() ? " tools" : "종") + (q ? ' · "' + tstate.q.trim() + '"' : ""); }
     if (tempty) { tempty.classList.toggle("show", shown === 0); }
     renderDist();
   }
@@ -1133,13 +1134,13 @@
       if (share >= 0.16) { inner += '<span class="seg-l">' + esc(x.label) + "</span>"; }
       if (share >= 0.06) { inner += "<b>" + x.n + "</b>"; }
       inner += '<span class="seg-p">' + ps[i] + "%</span>";
-      var title = x.label + " · " + x.n + "종 · " + ps[i] + "%";
+      var title = x.label + " · " + x.n + (isEn() ? " tools" : "종") + " · " + ps[i] + "%";
       var style = ' style="flex:' + x.n + ' 1 0;background:' + x.color + '"';
       if (kind === "ro" || flat) {
         return '<span class="' + cls + '"' + style + ' title="' + esc(title) + '">' + inner + "</span>";
       }
       return '<button type="button" class="' + cls + '" data-' + (kind === "srv" ? "dsrv" : "dgrp") + '="' + esc(x.key) +
-        '" aria-pressed="' + (x.on ? "true" : "false") + '"' + style + ' title="' + esc(title + " · 눌러서 이 조건만 보기") + '">' + inner + "</button>";
+        '" aria-pressed="' + (x.on ? "true" : "false") + '"' + style + ' title="' + esc(title + (isEn() ? " · press to keep only this" : " · 눌러서 이 조건만 보기")) + '">' + inner + "</button>";
     }).join("");
   }
   function legendHtml(items, kind) {
@@ -1150,7 +1151,7 @@
       if (kind === "ro") { return '<li><span class="leg-btn">' + body + "</span></li>"; }
       return '<li><button type="button" class="leg-btn' + (x.on ? " on" : "") + '" data-' +
         (kind === "srv" ? "dsrv" : "dgrp") + '="' + esc(x.key) + '" aria-pressed="' + (x.on ? "true" : "false") + '"' +
-        (x.n ? "" : " disabled") + ' title="' + esc((kind === "srv" ? "서버" : "기능군") + " " + x.label + " · " + x.n + "종 · " + ps[i] + "%") + '">' + body + "</button></li>";
+        (x.n ? "" : " disabled") + ' title="' + esc((kind === "srv" ? (isEn() ? "Server " : "서버 ") : (isEn() ? "Function group " : "기능군 ")) + x.label + " · " + x.n + (isEn() ? " tools" : "종") + " · " + ps[i] + "%") + '">' + body + "</button></li>";
     }).join("");
   }
   function renderDist() {
@@ -1166,11 +1167,11 @@
     var grpItems = GROUPS.map(function (g) {
       var n = 0;
       list.forEach(function (t) { if (metaOf(t).g === g.id) { n += 1; } });
-      return { key: g.id, label: g.label, color: g.color, n: n, on: tstate.g === g.id };
+      return { key: g.id, label: (isEn() ? (g.label_en || g.label) : g.label), color: g.color, n: n, on: tstate.g === g.id };
     });
     var roItems = [
-      { key: "ro", label: "읽기전용", color: "#1f7a45", n: total, on: false },
-      { key: "rw", label: "상태 변경", color: "#c9c3b6", n: 0, on: false }
+      { key: "ro", label: (isEn() ? "Read-only" : "읽기전용"), color: "#1f7a45", n: total, on: false },
+      { key: "rw", label: (isEn() ? "State change" : "상태 변경"), color: "#c9c3b6", n: 0, on: false }
     ];
     var dS = $("distServer"), dG = $("distGroup"), dR = $("distRO");
     if (dS) { dS.innerHTML = barHtml(srvItems, total, "srv"); }
@@ -1181,16 +1182,20 @@
     if (lG) { lG.innerHTML = legendHtml(grpItems, "grp"); }
     if (lR) { lR.innerHTML = legendHtml(roItems, "ro"); }
     var dt = $("distTotal");
-    if (dt) { dt.textContent = total + " / " + TOOLS.length + "종"; }
+    if (dt) { dt.textContent = total + " / " + TOOLS.length + (isEn() ? " tools" : "종"); }
     var cond = [];
     if (tstate.q.trim()) { cond.push("‘" + tstate.q.trim() + "’"); }
     if (tstate.s !== "all" && byId(tstate.s)) { cond.push(byId(tstate.s).name); }
     if (tstate.g !== "all") { cond.push(groupOf(tstate.g).label); }
     var info = $("distInfo");
     if (info) {
-      info.textContent = total + " / " + TOOLS.length + "종 표시 · " +
-        (cond.length ? "조건 " + cond.join(" · ") : "전체 보기") +
-        " · 읽기전용 " + total + "종(" + (total ? 100 : 0) + "%)";
+      info.textContent = isEn()
+        ? (total + " / " + TOOLS.length + " tools shown · " +
+           (cond.length ? "filter " + cond.join(" · ") : "all") +
+           " · read-only " + total + " (" + (total ? 100 : 0) + "%)")
+        : (total + " / " + TOOLS.length + "종 표시 · " +
+           (cond.length ? "조건 " + cond.join(" · ") : "전체 보기") +
+           " · 읽기전용 " + total + "종(" + (total ? 100 : 0) + "%)");
     }
     var clr = $("distClear");
     if (clr) { clr.hidden = !cond.length; }
@@ -1227,6 +1232,11 @@
     if (distMq.addEventListener) { distMq.addEventListener("change", onDistMq); }
     else if (distMq.addListener) { distMq.addListener(onDistMq); }
   }
+  /* 언어를 바꾸면 분포판을 그 언어로 다시 그린다 — 툴팁(서버·기능군·읽기전용)이 두 언어가 섞이지 않도록 */
+  document.addEventListener("kam:lang", function () { try { renderDist(); } catch (e) {} });
+  /* i18n.js는 이 파일 다음에 실행된다(defer 순서). 첫 화면이 영어면 load 뒤 한 번 더 그려 툴팁·범례를 영어로 맞춘다. */
+  window.addEventListener("load", function () { if (isEn()) { try { renderDist(); } catch (e) {} } });
+
   var distClear = $("distClear");
   if (distClear) {
     distClear.addEventListener("click", function () {

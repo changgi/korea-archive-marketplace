@@ -9,6 +9,12 @@
 
   function isEn() { return !!(window.KAM_I18N && window.KAM_I18N.isEn && window.KAM_I18N.isEn()); }
   function T(ko, en) { return isEn() ? en : ko; }
+  /* 문서 폰트 스택 — 영문 브리핑에 한국어 폰트명이 남지 않도록 생성 시점 언어를 따른다 */
+  function fontBody() {
+    return isEn()
+      ? "'Segoe UI','Calibri',Arial,sans-serif"
+      : '"맑은 고딕","Malgun Gothic","돋움",Dotum,"Apple SD Gothic Neo",sans-serif';
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -62,7 +68,7 @@
     "@page WordSection1{size:21.0cm 29.7cm;margin:11mm 13mm 9mm 13mm}" +
     "div.WordSection1{page:WordSection1}" +
     "html,body{margin:0;padding:0}" +
-    "body{font-family:\"맑은 고딕\",\"Malgun Gothic\",\"돋움\",Dotum,\"Apple SD Gothic Neo\",sans-serif;font-size:8.3pt;color:#15181c;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+    "body{font-family:__FFB__;font-size:8.3pt;color:#15181c;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
     ".docno{font-size:7.4pt;color:#555c66;text-align:right;margin:0 0 1mm}" +
     "h1{font-size:14.2pt;line-height:1.15;margin:0 0 .9mm;letter-spacing:-.4px}" +
     ".sub{font-size:8pt;color:#3f4650;margin:0 0 1.1mm;line-height:1.45}" +
@@ -105,7 +111,7 @@
       "<meta name=\"Generator\" content=\"Korea Archive Marketplace\">" +
       "<title>" + esc(title) + "</title>" +
       "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->" +
-      "<style>" + SS + "</style></head><body><div class=\"WordSection1\">" + bodyHtml + "</div></body></html>";
+      "<style>" + SS.replace("__FFB__", fontBody()) + "</style></head><body><div class=\"WordSection1\">" + bodyHtml + "</div></body></html>";
   }
 
   /* ── 한국어 브리핑 ── */

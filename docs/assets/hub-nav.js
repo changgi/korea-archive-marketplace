@@ -1,12 +1,17 @@
-/*! hub-nav.js v1.0 — 송창기 제품군 공통 내비게이션 (2026-12-08 · 배포판)
+/*! hub-nav.js v1.1 — 송창기 제품군 공통 내비게이션 (2026-12-12 · 상대 경로 정정)
  *
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 218점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 223점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
+ *
+ * v1.1 (2026-12-12)
+ *   상대 경로 항목(카드뉴스 표본 3장)이 **불러온 사이트의 주소**로 풀려 404가 났습니다
+ *   (예: /nara-ai-project/assets/img/samples/...). 이 파일이 실린 출처(script.src)를
+ *   기준 주소로 삼아 상대 경로를 절대 주소로 바꿔 답니다 — 허브·부속 사이트 모두 같은 링크.
  */
 (function () {
   'use strict';
@@ -55,12 +60,17 @@
       ['schedule-video-maker', 'https://schedule-video-maker.archives.ai.kr/', '일정→영상', 'schedule to video'],
       ['design-studio', 'https://design-studio.archives.ai.kr/', 'PDF→슬라이드', 'PDF to slides'],
       ['meeting-copilot', 'https://meeting-copilot.archives.ai.kr/', '회의 통번역', 'meeting copilot'],
-      ['council-hub', 'https://council-hub.archives.ai.kr/', '12 에이전트 회의', '12-agent council'],
+      ['council-hub', 'https://council-hub.archives.ai.kr/', '41 에이전트 회의', '41-agent council'],
       ['telegram-hwp-bot', 'https://telegram-hwp-bot.archives.ai.kr/', '대화→한글 문서', 'chat to HWPX'],
       ['whisper-subtitle-kit', 'https://whisper.archives.ai.kr/', '자막 4종 생성', 'four subtitle formats'],
       ['pptxformoroco', 'https://pptxformoroco.vercel.app/', '모로코 연수 패키지', 'Morocco training pack'],
       ['eduzoom', 'https://eduzoom.archives.ai.kr/', '강의 화면 확대', 'lecture zoom overlay'],
-      ['rundown', 'https://changgi.github.io/rundown/', '연수 시간 설계 8신호', 'training day, 8 signals']
+      ['rundown', 'https://changgi.github.io/rundown/', '연수 시간 설계 8신호', 'training day, 8 signals'],
+      ['ranking-cardnews', 'assets/img/samples/ranking-cardnews-sheet.webp', '랭킹 카드뉴스 스킬', 'ranking card news'],
+      ['product-guide-cardnews', 'assets/img/samples/product-guide-cardnews-sheet.webp', '가이드 카드뉴스 스킬', 'guide card news'],
+      ['brand-campaign-cardnews', 'assets/img/samples/brand-campaign-cardnews-sheet.webp', '캠페인 카드뉴스 스킬', 'campaign card news'],
+      ['parallax-25d-reel', 'https://changgi.archives.ai.kr/nature-archive.html#book', '2.5D 패럴랙스 릴스', '2.5D parallax reel'],
+      ['lecture-qna-kakao', 'https://qna.archives.ai.kr/', '강연 실시간 Q&A — 카톡 스킬·웹 보드', 'Live lecture Q&A — Kakao skill & web board']
     ] },
     { id: 'g4', ko: 'G4 · 개발·데이터 유틸', en: 'G4 · Developer & data utilities', items: [
       ['nextsast', 'https://nextsast.archives.ai.kr/', 'SAST 검사', 'source-code SAST'],
@@ -70,8 +80,8 @@
       ['seoul-subway-live', 'https://seoul-subway-live.archives.ai.kr/', '지하철 실시간', 'live subway map'],
       ['econ-math-atlas', 'https://changgi.github.io/econ-math-atlas/', '3D 경제·수학', '3D economics atlas'],
       ['regional-balance-finder', 'https://regional-balance-finder.archives.ai.kr/', '지역균형 사업검색', 'regional projects'],
-      ['powerlingo', 'https://powerlingo.vercel.app/', '업무 영어 단어장', 'work English deck'],
-      ['champion_green', 'https://champion-green-eight.vercel.app/policy-notice-finder.html', '정책 공지 찾기', 'policy notice finder'],
+      ['powerlingo', 'https://powerlingo.vercel.app/', '업무 영어 · 원서 서재', 'work English & classics'],
+      ['champion_green', 'https://champion-green-eight.vercel.app/', '정책 공지 찾기', 'policy notice finder'],
       ['unsold-housing-analyzer', 'https://changgi.github.io/unsold-housing-analyzer/', '미분양 분석 스튜디오', 'unsold-housing studio'],
       ['privacy-policy-redline', 'https://changgi.github.io/privacy-policy-redline/', '처리방침 신·구 대조', 'privacy-policy redline'],
       ['survey-metric-studio', 'https://changgi.github.io/survey-metric-studio/', '설문 다지표 분석', 'survey metric studio'],
@@ -256,6 +266,24 @@
   if (myGroup === 'hub') myGroup = 'g5';
   var fixedLang = (script && script.getAttribute('data-lang')) || '';
 
+  /* 기준 주소 — 상대 경로 항목을 "이 파일이 실린 사이트" 것이 아니라
+     "이 파일이 내려온 허브" 기준으로 풉니다. script.src 를 못 읽는 환경(엄격 CSP·인라인 주입)은
+     공식 허브 주소를 기본값으로 씁니다. */
+  var SELF_BASE = 'https://changgi.archives.ai.kr/';
+  try {
+    var srcUrl = (script && script.src) || '';
+    /* 상대 경로는 사이트 루트 기준입니다 — 스크립트가 /hub/ 아래 있어도 기준은 루트(origin)입니다.
+       (2026-12-12: 첫 수정은 스크립트 폴더(/hub/)를 기준으로 삼아 /hub/assets/… 로 풀렸고
+        그 경로는 404였습니다. 실제 이미지는 루트 /assets/img/samples/ 에 있습니다.) */
+    if (/^https?:\/\//.test(srcUrl)) SELF_BASE = new URL(srcUrl).origin + '/';
+  } catch (e) { /* 기본값 유지 */ }
+
+  function absUrl(u) {
+    if (!u) return u;
+    if (/^(https?:|mailto:|tel:|#)/.test(u)) return u;
+    return SELF_BASE + u.replace(/^\.?\/+/, '');
+  }
+
   function pickLang() {
     if (fixedLang === 'ko' || fixedLang === 'en') return fixedLang;
     var attrs = (document.documentElement.getAttribute('data-lang') || '').slice(0, 2);
@@ -350,8 +378,9 @@
         panel.appendChild(h);
         g.items.forEach(function (it) {
           var a = document.createElement('a');
-          a.href = it[1];
-          var target = it[1].replace(/^https?:\/\//, '');
+          var href = absUrl(it[1]);
+          a.href = href;
+          var target = href.replace(/^https?:\/\//, '');
           var cut = target.indexOf('?');
           if (cut >= 0) target = target.slice(0, cut);
           if (target === here || (target === location.hostname + '/' && here === location.hostname + '/')) {

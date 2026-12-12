@@ -425,7 +425,7 @@
         '<label for="pdowner"><span class="lb">담당자 <i>선택</i></span><input id="pdowner" type="text" maxlength="40" ' +
           'placeholder="예: 홍길동 주무관" value="' + esc(state.owner) + '"></label>' +
         '<button class="btn primary" type="button" id="pddl">도입 검토서(.doc) 내려받기</button>' +
-        '<button class="btn" type="button" id="pdzip" title="README·도구 45종 목록·보안 점검표 11열·검토서·절감 문서를 한 번에">도입 검토 패키지(.zip)</button>' +
+        '<button class="btn" type="button" id="pdzip" title="' + (isEn() ? 'README · all-tools list · 11-column security checklist · adoption review · savings document in one file' : 'README·도구 45종 목록·보안 점검표 11열·검토서·절감 문서를 한 번에') + '">' + (isEn() ? 'Adoption package (.zip)' : '도입 검토 패키지(.zip)') + '</button>' +
       '</div>' +
       '<p class="pdoc-note" id="pdstatus">두 칸을 채우면 문서 머리·결재란에 반영됩니다. 파일은 <b>이 브라우저 안에서만</b> 만들어지고 어디로도 전송되지 않습니다(외부 전송 0건) — UTF-8 BOM · WordprocessingML · A4.</p>';
   }

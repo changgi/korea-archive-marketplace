@@ -166,8 +166,9 @@
 
   function barsHtml(c) {
     var w2 = c.manualYear ? Math.max(4, Math.round(c.aiYear / c.manualYear * 100)) : 100;
-    return '<div class="sim-bars" role="img" aria-label="연간 업무시간 비교 — 수작업 ' + hm(c.manualYear) +
-      '시간, 도구 사용 후 ' + hm(c.aiYear) + '시간">' +
+    return '<div class="sim-bars" role="img" aria-label="' +
+      (isEn() ? ("Annual working hours compared — " + hm(c.manualYear) + " h manual, " + hm(c.aiYear) + " h with tools")
+              : ("연간 업무시간 비교 — 수작업 " + hm(c.manualYear) + "시간, 도구 사용 후 " + hm(c.aiYear) + "시간")) + '">' +
       '<div class="sim-bar"><span class="lab">수작업</span><span class="track"><span class="fill manual" style="width:100%"></span></span>' +
         "<b>" + hm(c.manualYear) + "시간</b></div>" +
       '<div class="sim-bar"><span class="lab">도구 사용 후</span><span class="track"><span class="fill ai" style="width:' + w2 + '%"></span></span>' +

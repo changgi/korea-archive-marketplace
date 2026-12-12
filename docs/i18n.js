@@ -48,7 +48,7 @@
     "korea-archive-mcp · 43채널 상태판": "korea-archive-mcp · 43-channel status board",
     "archive-bm-tools · 보존기간 판정": "archive-bm-tools · retention periods",
     "세 하네스 구조 도판": "Three-harness structure plate",
-    "포트폴리오 218점 전시장": "Portfolio exhibition, 218 works"
+    "포트폴리오 223점 전시장": "Portfolio exhibition, 223 works"
   };
   Object.keys(EXTRA).forEach(function (k) { EN[plain(k)] = plain(EXTRA[k]); });
 

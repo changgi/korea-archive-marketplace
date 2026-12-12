@@ -655,6 +655,8 @@ window.KAM_EN_FRAG = {
 "\"○○ 풀패키지로 만들어줘\"": "\"Make ○○ into a full package\"",
 "인스타그램 카드뉴스": "Instagram card news",
 "\"이 기록으로 카드뉴스 만들어줘\"": "\"Make card news from this record\"",
+"장진호 전투 기록 찾아줘": "Find the records of the Battle of Chosin Reservoir",
+"이 기록으로 카드뉴스 만들어줘": "Make card news from this record",
 "논문 인용 (한국사DB)": "Citations (Korean History Database)",
 "\"이 실록 기사 각주로 써줘\"": "\"Write this Veritable Records article as a footnote\"",
 "논문 인용 (국회도서관)": "Citations (National Assembly Library)",
@@ -694,6 +696,9 @@ window.KAM_EN_FRAG = {
 };
 window.KAM_EN_ATTR = {
 "주요 메뉴": "Main menu",
+"한국어로 보기": "View in Korean",
+"README·도구 45종 목록·보안 점검표 11열·검토서·절감 문서를 한 번에": "README · all-tools list · 11-column security checklist · adoption review · savings document in one file",
+"영어로 보기": "View in English",
 "고문서 · 보존기간 · 카드뉴스 검색": "Search old documents · retention periods · card news",
 "검색어 지우기": "Clear search",
 "카테고리 필터": "Category filter",
@@ -820,3 +825,12 @@ window.KAM_RULES = [
 
 /* 2026-12-08 — 푸터의 '최종 갱신' 표기. 자동 생성 사전에 없어 영문판에 한글로 남던 줄. */
 window.KAM_RULES.push([/^최종 갱신 (\d{4}-\d{2}-\d{2})$/u, "Last updated $1"]);
+/* 2026-12-12 — 실시간 점검 pill·기대값·검색 카운터가 영문 화면에 한글로 남던 줄 */
+window.KAM_RULES.push([/^정상 · (\d+)종$/u, "OK · $1 tools"]);
+window.KAM_RULES.push([/^확인 중$/u, "Checking"]);
+window.KAM_RULES.push([/^응답 없음$/u, "No response"]);
+window.KAM_RULES.push([/^확인 불가$/u, "Unreachable"]);
+window.KAM_RULES.push([/^CORS 제한$/u, "CORS restricted"]);
+window.KAM_RULES.push([/^\(기대 (\d+)종\)$/u, "(expected $1 tools)"]);
+window.KAM_RULES.push([/^(\d+) \/ (\d+)종 · "(.+)"$/u, '$1 / $2 tools · "$3"']);
+window.KAM_RULES.push([/^연간 업무시간 비교 — 수작업 ([\d,\.]+)시간, 도구 사용 후 ([\d,\.]+)시간$/u, "Annual working hours compared — $1 h manual, $2 h with tools"]);
