@@ -377,7 +377,7 @@ window.KAM_EN_FRAG = {
 "실시간 체험": "Live playground",
 "도입 효과": "Savings",
 "상태·설정": "Status",
-"기관별 워크플로": "Workflows by institution",
+"기관별 워크플로": "Workflows",
 "설치 3단계": "Install",
 "연동 가이드": "Guide",
 "플러그인 소개": "Plugin",
