@@ -199,6 +199,7 @@ window.KAM_EN = {
 "문의 — warpies@gmail.com": "Contact — warpies@gmail.com",
 "이용 — 플러그인 무료 · 코드 MIT · 문서 CC BY 4.0": "Licence — plugin free · code MIT · documentation CC BY 4.0",
 "v1.13.0최종 갱신 2026-12-06": "<b>v1.13.0</b><span>Last updated 2026-12-06</span>",
+"v1.17.0최종 갱신 2026-12-17": "<b>v1.17.0</b><span>Last updated 2026-12-17</span>",
 "설치 · 연동 가이드": "Installation &amp; integration guide",
 "플러그인 하나로 시작할 수도 있고, 원격 MCP 세 개를 함께 붙여 발굴 → 판독 → 처분 판단을 한 대화에서 이어 갈 수도 있습니다. 아래 명령은 모두 그대로 복사해 쓸 수 있습니다.": "You can start with the plugin alone, or attach three remote MCP servers and carry <b>discovery → reading → disposal decisions</b> through one conversation. Every command below can be copied as it stands.",
 "01가장 빠른 시작": "<span class=\"n\">01</span>Quickest start",
