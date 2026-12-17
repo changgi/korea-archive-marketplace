@@ -2114,14 +2114,63 @@ def _ua_refused_note(k, q=""):
             + (f" (검색어 '{q}')" if q else "") + f" · 자동 수집 허용 문의: {r['contact']}")
 
 
-def _http_text(url, timeout=15):
-    """v3.39 본문 전송 중 끊김(IncompleteRead·연결 리셋)은 비압축 요청으로 최대 3회 재시도(Node gtext 패리티). HTTP 오류는 즉시 전달."""
+
+# ─── SSRF 가드 (도구 인자로 받은 URL 을 서버가 대신 가져갈 때) ──────────────────
+# scrape_plan 처럼 사용자가 준 URL 을 서버가 fetch 하면, 요청자는 서버 권한으로 사내망·
+# 클라우드 메타데이터(169.254.169.254)·로컬 포트까지 찌를 수 있다(CWE-918 SSRF).
+# 그래서 도구 인자 URL 은 ① http/https 이고 ② 호스트가 공인 주소일 때만 가져간다.
+# 리다이렉트도 도착 주소(r.geturl())를 다시 검사한다. (DNS 재바인딩은 범위 밖 — 배포 시
+# egress 프록시로 한 번 더 막는 것을 권장.)
+_BLOCKED_HOSTNAMES = {"localhost", "metadata", "metadata.google.internal", "instance-data"}
+
+
+def _url_is_public(url):
+    import ipaddress, socket
+    try:
+        p = _up.urlparse(url)
+    except Exception:
+        return False, "URL 형식이 아님"
+    if p.scheme not in ("http", "https"):
+        return False, f"http/https 아님({p.scheme or '없음'})"
+    host = (p.hostname or "").strip().lower()
+    if not host:
+        return False, "호스트 없음"
+    if host in _BLOCKED_HOSTNAMES or host.endswith((".local", ".internal", ".localhost")):
+        return False, f"내부 호스트({host})"
+    try:
+        infos = socket.getaddrinfo(host, p.port or (443 if p.scheme == "https" else 80), proto=socket.IPPROTO_TCP)
+    except Exception as e:
+        return False, f"주소 확인 실패({type(e).__name__})"
+    for info in infos:
+        try:
+            ip = ipaddress.ip_address(str(info[4][0]).split("%")[0])
+        except ValueError:
+            return False, "주소 해석 실패"
+        if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast
+                or ip.is_reserved or ip.is_unspecified):
+            return False, f"내부 주소({ip})"
+    return True, "공인 주소"
+
+def _http_text(url, timeout=15, guard_ssrf=False):
+    """v3.39 본문 전송 중 끊김(IncompleteRead·연결 리셋)은 비압축 요청으로 최대 3회 재시도(Node gtext 패리티). HTTP 오류는 즉시 전달.
+
+    guard_ssrf=True — 도구 인자로 온 URL 일 때. 시작 주소와 리다이렉트 도착 주소가 모두
+    공인 주소일 때만 본문을 돌려준다(내부망으로 서버를 끌고 들어가는 SSRF 차단).
+    """
+    if guard_ssrf:
+        ok, why = _url_is_public(url)
+        if not ok:
+            raise ValueError(f"SSRF 차단: {why}")
     e0 = None
     for k in range(3):
         req = _ur.Request(url, headers={"User-Agent": _UA_KO, "Accept": "*/*", "X-Requested-With": "XMLHttpRequest",
                                         **({"Accept-Encoding": "identity"} if k else {})})
         try:
             with _ur.urlopen(req, timeout=timeout) as r:
+                if guard_ssrf:
+                    ok, why = _url_is_public(r.geturl())
+                    if not ok:
+                        raise ValueError(f"SSRF 차단(리다이렉트): {why}")
                 return r.read().decode("utf-8", "replace")
         except _ur.HTTPError:
             raise
@@ -6293,7 +6342,7 @@ def scrape_plan(url: str) -> str:
     path = p.path or "/"
     verdict = "robots 미확인"
     try:
-        rb = _http_text(root + "/robots.txt", 12)
+        rb = _http_text(root + "/robots.txt", 12, guard_ssrf=True)
         blocked, agent_all = False, False
         for line in rb.splitlines():
             s = line.strip().lower()
