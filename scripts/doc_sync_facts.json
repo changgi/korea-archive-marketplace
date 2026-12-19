@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-19).",
+  "scan": [
+    "README.md"
+  ],
+  "history_window_lines": 6,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b20\\d{2}\\.\\s?\\d{2}\\.\\s?\\d{2}\\b",
+    "\\b20\\d{2}년\\s?\\d{1,2}월",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {},
+  "history_files": {},
+  "facts": [
+    {
+      "id": "search-tools",
+      "project": "korea-archive-marketplace",
+      "label": "MCP 검색 도구 수 (plugins/korea-archive/servers/server.py @mcp.tool)",
+      "value": "20",
+      "as_of": "2026-12-19",
+      "source": "README 「검색 도구 20종」 ↔ plugins/korea-archive/servers/server.py 줄머리 @mcp.tool() 장식 = 20 (verify.yml 의 런타임 등록 검사도 20종 단언)",
+      "stale": [
+        "도구 19종",
+        "도구 18종",
+        "도구 21종"
+      ],
+      "severity": "fail",
+      "why": "도구를 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "regex_count",
+        "path": "plugins/korea-archive/servers/server.py",
+        "pattern": "(?m)^@mcp\\.tool\\(\\)$"
+      }
+    },
+    {
+      "id": "skills",
+      "project": "korea-archive-marketplace",
+      "label": "전문 스킬 수 (plugins/korea-archive/skills/*/SKILL.md)",
+      "value": "11",
+      "as_of": "2026-12-19",
+      "source": "README 「전문 스킬 11종」 ↔ plugins/korea-archive/skills/*/SKILL.md 파일 수 = 11",
+      "stale": [
+        "스킬 10종",
+        "스킬 12종",
+        "스킬 9종"
+      ],
+      "severity": "fail",
+      "why": "스킬을 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "file_count",
+        "path": "plugins/korea-archive/skills/*/SKILL.md"
+      }
+    },
+    {
+      "id": "cards",
+      "project": "korea-archive-marketplace",
+      "label": "소개 카드 수 (docs/cards/card_*.png)",
+      "value": "19",
+      "as_of": "2026-12-19",
+      "source": "README 「소개 카드 19장」 ↔ docs/cards/card_*.png 파일 수 = 19 (card_19.png = 함께 발굴 합시다)",
+      "stale": [
+        "소개 카드 18장",
+        "카드 18장"
+      ],
+      "severity": "fail",
+      "why": "카드를 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "file_count",
+        "path": "docs/cards/card_*.png"
+      }
+    }
+  ]
+}

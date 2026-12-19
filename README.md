@@ -205,7 +205,7 @@ Claude 데스크톱은 설정 파일(`claude_desktop_config.json`)에 넣습니�
 | ![서울을 찍은 필름 네 롤의 기록 목록](docs/carousel/showcase_04_stack.png) | ![유관순 인물 카드](docs/carousel/showcase_05_person.png) | ![관보 제1호 문서 판독](docs/carousel/showcase_06_document.png) |
 | **기록 목록** — 수장고의 서울 필름 네 롤 | **인물** — 유관순 | **문서 읽기** — 관보 제1호 |
 
-### 소개 카드 18장
+### 소개 카드 19장
 
 <details>
 <summary><b>펼쳐 보기</b></summary>
@@ -218,8 +218,9 @@ Claude 데스크톱은 설정 파일(`claude_desktop_config.json`)에 넣습니�
 | ![10](docs/cards/card_10.png) | ![11](docs/cards/card_11.png) | ![12](docs/cards/card_12.png) |
 | ![13](docs/cards/card_13.png) | ![14](docs/cards/card_14.png) | ![15](docs/cards/card_15.png) |
 | ![16](docs/cards/card_16.png) | ![17](docs/cards/card_17.png) | ![18](docs/cards/card_18.png) |
+| ![19](docs/cards/card_19.png) | | |
 
-01 표지 · 02 문제 · 03 능력 · 04 해외 문서고 · 05 국내 문서고 · 06 자동 조회 · 07~11 실전 사례 · 12 옛 표기 · 13 권리 판정 · 14 플러그인 설치 · 15 커넥터 연결 · 16 당신 차례 · 17 소개 · 18 GitHub
+01 표지 · 02 문제 · 03 능력 · 04 해외 문서고 · 05 국내 문서고 · 06 자동 조회 · 07~11 실전 사례 · 12 옛 표기 · 13 권리 판정 · 14 플러그인 설치 · 15 커넥터 연결 · 16 당신 차례 · 17 소개 · 18 GitHub · 19 함께 발굴
 </details>
 
 더 많은 실물 예시: [한강의 배 보고서](https://korea-archive-mcp.vercel.app/examples/hanriver.html) · [강연 자료 403장](https://korea-archive-mcp.vercel.app/examples/joseon-deck.html) · [기록잇다 — 브라우저 즉석 검색](https://korea-archive-mcp.vercel.app/ingitda.html)
@@ -257,6 +258,16 @@ Claude 데스크톱은 설정 파일(`claude_desktop_config.json`)에 넣습니�
 모두 없어도 대부분 작동합니다.
 `NARA_API_KEY`(미국 국립기록관리청) · `EUROPEANA_API_KEY` · `ARCHIVES_API_KEY`(국가기록원, data.go.kr 15000153) · `NLK_API_KEY`(국립중앙도서관)
 </details>
+
+## 🚦 게이트 (자기시험 · 문서 수치)
+
+```bash
+python3 scripts/gate_selftest.py            # 게이트 자기시험 — 결함을 넣어 실제로 멈추는지(4케이스)
+python3 scripts/verify_doc_sync.py --gate   # 문서–코드 수치 동기화 — 지난 값이 현재 주장으로 남으면 실패
+```
+
+`scripts/gate_selftest.json` 이 `tests/test_ssrf_guard.py`(도구 인자 URL SSRF 가드 회귀 4개 — 내부망·메타데이터 주소 차단)를 결함 주입 대상으로 삼는다(사설·루프백 주소 차단 해제 · http/https 외 스킴 허용 · `_http_text` 가드 해제).
+문서 수치는 `scripts/doc_sync_facts.json`(검색 도구 20종 · 전문 스킬 11종 · 소개 카드 19장)을 저장소 실물과 대조한다.
 
 ---
 

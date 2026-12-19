@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — korea-archive-marketplace. '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리). 게이트는 tests/test_ssrf_guard.py (도구 인자 URL SSRF 가드 회귀 — plugins·mcp 두 서버 사본을 함께 본다). 실측(2026-12-19): Ran 4 tests · OK.",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-ssrf-guard-tests",
+      "why": "망가뜨리지 않은 상태에서 SSRF 가드 회귀 시험 4개(사설·루프백 차단 · 공인 주소 통과 · _http_text 거부 · scrape_plan 차단 표시)가 초록인가",
+      "mutations": [],
+      "gate": "{py} tests/test_ssrf_guard.py",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "private-ip-check-removed",
+      "why": "_url_is_public 의 사설·루프백·링크로컬·멀티캐스트 주소 차단을 빼면(내부망·클라우드 메타데이터로 서버를 끌고 가는 SSRF 회귀 · CWE-918) 시험이 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "plugins/korea-archive/servers/server.py",
+          "find": "        if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast\n                or ip.is_reserved or ip.is_unspecified):\n            return False, f\"내부 주소({ip})\"",
+          "replace": "        if False:\n            return False, f\"내부 주소({ip})\""
+        }
+      ],
+      "gate": "{py} tests/test_ssrf_guard.py",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "scheme-allowlist-removed",
+      "why": "_url_is_public 의 http/https 스킴 제한을 빼면(ftp 등 다른 스킴으로 서버를 부르는 회귀 · CWE-918) 시험이 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "plugins/korea-archive/servers/server.py",
+          "find": "    if p.scheme not in (\"http\", \"https\"):",
+          "replace": "    if False:"
+        }
+      ],
+      "gate": "{py} tests/test_ssrf_guard.py",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "http-text-guard-removed",
+      "why": "_http_text 의 guard_ssrf 검사를 빼면(도구 인자 URL 을 검사 없이 가져가는 SSRF 회귀 · CWE-918) 시험이 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "plugins/korea-archive/servers/server.py",
+          "find": "    if guard_ssrf:\n        ok, why = _url_is_public(url)\n        if not ok:\n            raise ValueError(f\"SSRF 차단: {why}\")",
+          "replace": "    if False:\n        ok, why = _url_is_public(url)\n        if not ok:\n            raise ValueError(f\"SSRF 차단: {why}\")"
+        }
+      ],
+      "gate": "{py} tests/test_ssrf_guard.py",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
