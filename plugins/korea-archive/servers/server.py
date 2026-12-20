@@ -4663,7 +4663,9 @@ def _frus_parse(b, n=8):
         seg = b[m.start(): nx if nx > 0 else min(len(b), m.start() + 3000)]
         rd = re.search(r"<dt>\s*Recorded Date\s*</dt>\s*<dd>([\s\S]*?)</dd>", seg)
         when = re.search(r'<dt>\s*Encoded Date\s*</dt>[\s\S]*?when="([^"]+)"', seg)
-        date = _clean(rd.group(1))[:40] if rd else (when.group(1)[:10] if when else vol_year)
+        # 기관이 값 없는 항목을 '<dd>(None)</dd>'로 내는 경우가 있다(실측 2026-12-21 'Korea armistice' d508-a1) — 날짜 없음으로 보고 권 연도로 떨어진다.
+        rd_txt = _clean(rd.group(1)) if rd else ""
+        date = rd_txt[:40] if rd_txt and not re.match(r"^\(?(?:none|null)\)?$", rd_txt, re.I) else (when.group(1)[:10] if when else vol_year)
         out.append({"title": re.sub(r"^No\.\s*(\d+)", r"\1.", (pm.group(1) if pm else t) or t)[:160] + (" [권 목차]" if path.endswith("/toc") else ""),
                     "date": date, "id": path,
                     "series": "FRUS " + ((pm.group(2) if legacy and pm else vol_label(vol))[:90]), "url": "https://history.state.gov" + href,

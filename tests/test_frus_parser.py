@@ -66,6 +66,10 @@ class FrusParserTest(unittest.TestCase):
         zero = ('<p class="usa-prose hsg-results-summary">No results were found for keyword “zqxjvwkpqzzz” within documents.</p>'
                 '<ul class="usa-collection hsg-results"></ul>')
         nolabel = '<h3 class="usa-collection__heading"><a href="/historicaldocuments/frus1969-76v19p1/d74">74. Telegram</a></h3>'
+        none_date = ('<li class="usa-collection__item"><div class="usa-collection__body"><h3 class="usa-collection__heading">'
+                     '<a href="/historicaldocuments/frus1952-54v15p1/d508#d508-a1">Comments on Points Raised</a></h3>'
+                     '<dl class="hsg-result__meta"><dt>Recorded Date</dt><dd>(None)</dd>'
+                     '<dt>Recorded Location</dt><dd>(None)</dd></dl></div></li>')
         for mod in self.mods:
             self.assertEqual(mod._frus_parse(zero, 3), [])
             self.assertEqual(mod._zero_or([], zero, re.compile(r"No results were found"), "FRUS"), [])
@@ -75,6 +79,10 @@ class FrusParserTest(unittest.TestCase):
             self.assertEqual(len(one), 1)
             self.assertEqual(one[0]["series"], "FRUS 1969–1976, Vol. 19 Part 1")
             self.assertEqual(one[0]["date"], "1969~1976")
+            # 기관이 값 없는 항목을 '<dd>(None)</dd>'로 낸다(실측 2026-12-21 'Korea armistice' d508-a1) — 날짜로 쓰지 않고 권 연도로 떨어진다.
+            nd = mod._frus_parse(none_date, 2)
+            self.assertEqual(len(nd), 1)
+            self.assertEqual(nd[0]["date"], "1952~1954")
 
 
 if __name__ == "__main__":
