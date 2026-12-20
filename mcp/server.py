@@ -4643,22 +4643,47 @@ def _c_itkc(q, n):
     return out
 
 
+def _frus_parse(b, n=8):
+    """FRUS(history.state.gov) 검색 결과 HTML 판독 — lib/frus_parse.js 패리티(옛·새 머리글 모두 받음).
+    2026-12-21 개편: 결과 머리글이 hsg-search-result-heading → usa-collection__heading(li.usa-collection__item 안)으로 바뀌어
+    옛 정규식은 결과 0건으로 죽고 '결과 판독 불가'로 🔴이 됐다(이슈 #552).
+    새 결과에는 문서마다 dl.hsg-result__meta의 Recorded Date·Encoded Date가 붙고, 수록 권 제목은 Volumes 필터(label[for=volume-*])에 있다."""
+    b = str(b or "")
+    n = max(1, int(n or 8))
+    vol_title = {m.group(1): _clean(m.group(2)) for m in re.finditer(r'<label[^>]*for="volume-(frus[^"]+)"[^>]*\btitle="([^"]*)"', b)}
+    def vol_label(vol):
+        if vol in vol_title: return vol_title[vol]
+        vm = re.match(r"^frus(\d{4})(?:-(\d{2,4}))?v(\d+)(?:p(\d+))?", vol)
+        if not vm: return vol
+        end = (vm.group(1)[:2] + vm.group(2)) if vm.group(2) and len(vm.group(2)) == 2 else (vm.group(2) or "")
+        return f"{vm.group(1)}{'–' + end if end else ''}, Vol. {vm.group(3)}{' Part ' + vm.group(4) if vm.group(4) else ''}"
+    out = []
+    for m in re.finditer(r'<h3 class="(hsg-search-result-heading|usa-collection__heading)">\s*<a href="(/historicaldocuments/([^"]+))"[^>]*>([\s\S]*?)</a>', b):
+        if len(out) >= n: break
+        legacy = m.group(1) == "hsg-search-result-heading"
+        href, path = m.group(2), m.group(3)
+        t = _clean(m.group(4)); vol = path.split("/")[0]
+        pm = re.match(r"^(.*?)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$", t) if legacy else None
+        yr = re.match(r"^frus(\d{4})(?:-(\d{2,4}))?", vol)
+        y2 = (yr.group(2) if len(yr.group(2)) == 4 else yr.group(1)[:2] + yr.group(2)) if yr and yr.group(2) else ""
+        vol_year = (f"{yr.group(1)}~{y2}" if y2 else yr.group(1)) if yr else ""
+        nx = b.find('<li class="usa-collection__item"', m.end())
+        seg = b[m.start(): nx if nx > 0 else min(len(b), m.start() + 3000)]
+        rd = re.search(r"<dt>\s*Recorded Date\s*</dt>\s*<dd>([\s\S]*?)</dd>", seg)
+        when = re.search(r'<dt>\s*Encoded Date\s*</dt>[\s\S]*?when="([^"]+)"', seg)
+        date = _clean(rd.group(1))[:40] if rd else (when.group(1)[:10] if when else vol_year)
+        out.append({"title": re.sub(r"^No\.\s*(\d+)", r"\1.", (pm.group(1) if pm else t) or t)[:160] + (" [권 목차]" if path.endswith("/toc") else ""),
+                    "date": date, "id": path,
+                    "series": "FRUS " + ((pm.group(2) if legacy and pm else vol_label(vol))[:90]), "url": "https://history.state.gov" + href,
+                    "note": "날짜는 문서의 Recorded Date(원문 dateline으로 확인) · 미 정부 저작물(퍼블릭 도메인) · robots /search Disallow — 발굴 우선 원칙으로 질의당 1회"})
+    return out
+
+
 def _c_frus(q, n):
     """v4.1 미 국무부 역사실 FRUS — 한미 외교문서 원문(퍼블릭 도메인). 검색 페이지(무키 HTML). robots /search Disallow·Crawl-delay 20 — 발굴 우선, 질의당 1회·6시간 캐시. Node 패리티."""
     en = _ko_en(q) or q
     b = _cached_text("frus:" + en, 6 * 3600, lambda: _http_text("https://history.state.gov/search?within=documents&q=" + _up.quote(en), 25), "Results")
-    out = []
-    for m in re.finditer(r'<h3 class="hsg-search-result-heading">\s*<a href="(/historicaldocuments/([^"]+))"[^>]*>([\s\S]*?)</a>', b):
-        if len(out) >= n: break
-        t = _clean(m.group(3)); vol = m.group(2).split("/")[0]
-        pm = re.match(r"^(.*?)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$", t)
-        yr = re.match(r"^frus(\d{4})(?:-(\d{2,4}))?", vol)
-        y2 = (yr.group(2) if len(yr.group(2)) == 4 else yr.group(1)[:2] + yr.group(2)) if yr and yr.group(2) else ""
-        out.append({"title": re.sub(r"^No\.\s*(\d+)", r"\1.", (pm.group(1) if pm else t) or t)[:160] + (" [권 목차]" if m.group(2).endswith("/toc") else ""),
-                    "date": (f"{yr.group(1)}~{y2}" if y2 else yr.group(1)) if yr else "", "id": m.group(2),
-                    "series": "FRUS " + (pm.group(2) if pm else vol)[:90], "url": "https://history.state.gov" + m.group(1),
-                    "note": "날짜는 수록 권의 연도(문서 날짜는 원문 dateline) · 미 정부 저작물(퍼블릭 도메인) · robots /search Disallow — 발굴 우선 원칙으로 질의당 1회"})
-    return _zero_or(out, b, re.compile(r"No results were found"), "FRUS")
+    return _zero_or(_frus_parse(b, n), b, re.compile(r"No results were found"), "FRUS")
 
 
 def _c_wellcome(q, n):

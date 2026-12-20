@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.2 — FRUS 결과 머리글 개편 대응 (2026-12-21, korea-archive-mcp #552)
+
+- history.state.gov 검색 결과가 개편(`h3.hsg-search-result-heading` → `li.usa-collection__item` 안의 `h3.usa-collection__heading`)되어 frus 채널이 '결과 판독 불가(0건 표지 없음)'로 죽었다. `_frus_parse`가 옛·새 머리글을 모두 읽고, 새 결과의 `Recorded Date`를 날짜로, Volumes 필터(`label[for=volume-{권}]`)의 권 제목을 계열로 읽는다(없으면 `FRUS {연도}, Vol. {권}`). korea-archive-mcp `lib/frus_parse.js` 패리티 · `tests/test_frus_parser.py` 3항목 · 픽스처 `tests/fixtures/frus-search-2026-12-21.html`.
+
 ## v5.2 — foia 확정 0 표지 실측 · 기관 순간 오류를 파서 회귀와 분리 (2026-12-07, korea-archive-mcp #532)
 
 - **foia(서울정보소통광장) 확정 0 표지 실측**: 무의미 질의(zqxjvwkpq·qxzvbnmwpl) 응답의 결과 목록 자리에 `<div class="table-list-wrap"><ul><li>등록된 문서가 없습니다.</li></ul></div>`가 있고, 결과가 있는 질의(청계천)에는 그 문구가 없다(두 망에서 같은 응답). Route `zeroOr`·Python `_zero_or` 표지를 이 문구로 확정 — 표지가 사라지면 '판독 불가'로 실패한다(부재를 지어내지 않음). 연결 실패는 '서울정보소통광장 일시 조회 불가 — 외부 기관 점검·회선 … 0건 아님'으로 적는다. `ledger_merge.py` COVERAGE_STRICT에 foia 추가(별도 korea-archive-mcp 커밋). 골든 `foia-no-false-result`를 '채널별 [foia:0]'을 요구하는 error 케이스로 승격.
