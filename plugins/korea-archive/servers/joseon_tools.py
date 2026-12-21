@@ -33,9 +33,8 @@ from typing import Optional
 # 공통 HTTP
 # ─────────────────────────────────────────────────────────────
 
+# 신뢰 CA 번들(시스템 기본)로 서버 인증서·호스트명을 검증한다 — 검증을 끄는 설정을 넣지 말 것
 _CTX = ssl.create_default_context()
-_CTX.check_hostname = False
-_CTX.verify_mode = ssl.CERT_NONE
 
 _HDR = {
     "User-Agent": "KoreaArchiveMCP/2.36 (+https://github.com/changgi/korea-archive-mcp; archival discovery; non-commercial research)",  # v2.36 정직 UA(브라우저 위장 제거)

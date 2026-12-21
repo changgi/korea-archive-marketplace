@@ -33,9 +33,8 @@ import time
 import urllib.parse
 import urllib.request
 
+# 신뢰 CA 번들(시스템 기본)로 서버 인증서·호스트명을 검증한다 — 검증을 끄는 설정을 넣지 말 것
 CTX = ssl.create_default_context()
-CTX.check_hostname = False
-CTX.verify_mode = ssl.CERT_NONE
 
 # ★ 헤더가 부실하면 기관 서버가 503으로 튕긴다. 실측으로 확인했다 —
 #   Accept·Accept-Language 없이 요청하면 서울기록원·6·25아카이브가 503을 낸다.
