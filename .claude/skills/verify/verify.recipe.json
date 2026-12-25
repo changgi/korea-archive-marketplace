@@ -1,0 +1,94 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "korea-archive-marketplace",
+  "stack": "static",
+  "build": [
+    "python3 -m pip install -q 'mcp<2'",
+    "python3 -m py_compile plugins/korea-archive/servers/server.py mcp/server.py plugins/korea-archive/servers/kla/ledger.py collector/kla/ledger.py plugins/korea-archive/servers/harvester/tna.py"
+  ],
+  "launch": {
+    "command": "python3 -m http.server 8097 --bind 127.0.0.1 --directory docs",
+    "port": 8097,
+    "health_url": "http://127.0.0.1:8097/index.html",
+    "ready_timeout_s": 30
+  },
+  "checks": [
+    {
+      "name": "index-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8097/index.html",
+      "expect": {
+        "exit_code": 0,
+        "contains": "200"
+      }
+    },
+    {
+      "name": "catalog-title",
+      "command": "curl -s http://127.0.0.1:8097/index.html | grep -m1 -o \"<title>[^<]*</title>\"",
+      "expect": {
+        "exit_code": 0,
+        "contains": "기록관리 AI 마켓플레이스"
+      }
+    },
+    {
+      "name": "guide-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8097/guide.html",
+      "expect": {
+        "exit_code": 0,
+        "contains": "200"
+      }
+    },
+    {
+      "name": "plugin-guide-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8097/plugin-guide.html",
+      "expect": {
+        "exit_code": 0,
+        "contains": "200"
+      }
+    },
+    {
+      "name": "unit-7",
+      "command": "python3 -m unittest discover -s tests",
+      "expect": {
+        "exit_code": 0,
+        "contains": "Ran 7 tests"
+      }
+    },
+    {
+      "name": "gate-selftest-4",
+      "command": "python3 scripts/gate_selftest.py",
+      "expect": {
+        "exit_code": 0,
+        "contains": "통과 4 · 실패 0 · 건너뜀 0"
+      }
+    },
+    {
+      "name": "doc-sync-3",
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "expect": {
+        "exit_code": 0,
+        "contains": "판정: 통과"
+      }
+    },
+    {
+      "name": "honest-ua",
+      "command": "! git grep -qE \"Mozilla/5[.]0|Apple[W]ebKit/|Gecko/2[0]\" -- ':!*.md' ':!*.html'",
+      "expect": {
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "mcp-tools-20",
+      "command": "cd plugins/korea-archive/servers && python3 -c 'import importlib.util,asyncio; spec=importlib.util.spec_from_file_location(\"sut\",\"server.py\"); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); tools=asyncio.new_event_loop().run_until_complete(m.mcp.list_tools()); assert len(tools)==20, len(tools); assert hasattr(m.mcp._tool_manager._tools[\"judge_rights\"].fn,\"__wrapped__\"), \"24KB guard missing\"; print(\"OK: 20 tools, guard applied\")'",
+      "expect": {
+        "exit_code": 0,
+        "contains": "OK: 20 tools, guard applied"
+      }
+    }
+  ],
+  "budgets": {
+    "ready_ms": 3000,
+    "ci_p90_minutes": 3
+  },
+  "timeout_s": 900,
+  "skip_policy": "fail"
+}
