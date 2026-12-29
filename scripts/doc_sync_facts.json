@@ -33,7 +33,7 @@
       "probe": {
         "kind": "regex_count",
         "path": "plugins/korea-archive/servers/server.py",
-        "pattern": "(?m)^@mcp\\.tool\\(\\)$"
+        "pattern": "(?m)^@mcp\\.tool\\(\\)[ \\t]*(?:#[^\\n]*)?$"
       }
     },
     {
