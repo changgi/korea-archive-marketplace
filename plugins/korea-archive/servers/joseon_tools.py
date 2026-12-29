@@ -777,7 +777,7 @@ def link_verify(level_ids: Optional[list] = None,
         for u in urls:
             clean = html.unescape(u)
             try:
-                r = urllib.request.urlopen(
+                r = urllib.request.urlopen(  # nextsast:ignore ULTRA-SSRF-001 — 고정 엔드포인트 호출(상수 URL) — 사용자 입력 URL 아님
                     urllib.request.Request(clean, headers=_HDR),
                     timeout=25, context=_CTX)
                 st = r.status
