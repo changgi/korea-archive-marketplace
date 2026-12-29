@@ -12,6 +12,7 @@
 총 20개 — PlayMCP 개발가이드(서버당 도구 20개 이하) 준수.
 설치·연결 방법은 README.md 참조. 표준 의존성: pip install mcp
 """
+# nextsast:ignore-file ULTRA-CRYPTO-001, ULTRA-TLS-002 — sha1은 페이지 ID·캐시 키, http 문자열은 안내·이름공간 — 요청 코드 아님
 from __future__ import annotations
 import json, os, re, sys
 

@@ -15,6 +15,7 @@
 ※ 이 파일은 개발/로컬 실행용 진입점이며, 배포본(plugins/korea-archive/servers/server.py)과
   동일한 20개 도구를 노출한다. 두 사본을 함께 갱신할 것(헤더의 경로 셋업만 다르다).
 """
+# nextsast:ignore-file ULTRA-CRYPTO-001, ULTRA-TLS-002 — sha1은 페이지 ID·캐시 키, http 문자열은 안내·이름공간 — 요청 코드 아님
 from __future__ import annotations
 import json, os, re, sys
 
