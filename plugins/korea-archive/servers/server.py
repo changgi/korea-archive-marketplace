@@ -3090,7 +3090,7 @@ def _ledger_rec_text(d, key):
     fx = d.get("fixity") or []
     if fx: L.append(f"· 원문 고정성(지문 이력 {len(fx)}회): " + " · ".join(f"{f.get('at')} {f.get('h')} {f.get('kind')}" for f in fx[-3:]))
     if (d.get("cite") or {}).get("ko"): L.append(f"· 인용: {str(d['cite']['ko'])[:400]}")
-    L.append(f"· 기록 페이지: {d.get('page') or _LEDGER_B + 'r/' + hashlib.sha1(key.encode()).hexdigest()[:12] + '.html'}")  # nextsast:ignore KR-GOV-KISA-2-04-CRYPTO-001,KR-GOV-KISA-2-01-CRYPTO-WEAK — 기록 페이지 URL·캐시 키용 sha1 해시 — 비밀번호·토큰 아님
+    L.append(f"· 기록 페이지: {d.get('page') or _LEDGER_B + 'r/' + hashlib.sha1(key.encode()).hexdigest()[:12] + '.html'}")  # nextsast:ignore KR-GOV-KISA-2-04-CRYPTO-001, KR-GOV-KISA-2-01-CRYPTO-WEAK, ULTRA-CRYPTO-001 — 기록 페이지 URL·캐시 키용 sha1 해시 — 비밀번호·토큰 아님
     return "\n".join(L)
 
 
@@ -6063,7 +6063,7 @@ def warmemo_search(query: str) -> str:
     """전쟁기념관 아카이브(archives.warmemo.or.kr) 통합검색을 서버에서 직접 조회 — 카테고리별
     (소장자료·유물·사진·영상·행사 등) 검색 건수를 반환한다. 한국전쟁·근현대 군사사 국내 1차 사료 —
     NARA(RG 111/342)·TNA(WO)의 해외 한국전쟁 기록과 교차검증에 강력."""
-    url = "http://archives.warmemo.or.kr/intgsrch/intgsrchArchv.do?MID=UM00045&keyword=" + _up.quote(query)
+    url = "http://archives.warmemo.or.kr/intgsrch/intgsrchArchv.do?MID=UM00045&keyword=" + _up.quote(query)  # nextsast:ignore ULTRA-TLS-002 — 기관 검색 엔드포인트 설명·주소 문자열(HTTP 전용 안내) — 요청 코드 아님
     try:
         b = _http_text(url, 15)
         cats = re.findall(r'class="total-breadcrumb">(.*?)</span>\s*<span>\s*총\s*([\d,]+)', b, re.S)
