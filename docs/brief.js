@@ -347,7 +347,7 @@
     if (status) {
       var D = data();
       var kb = Math.round(blob.size / 1024);
-      status.innerHTML = isEn()
+      status.innerHTML = isEn()  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
         ? "Saved — <b>" + esc(name) + "</b> (" + kb + " KB) · one A4 page · UTF-8 BOM · 0 bytes sent out" +
           (D && D.org ? "" : " · institution left blank in the header and approval box")
         : "저장했습니다 — <b>" + esc(name) + "</b> (" + kb + "KB) · A4 1쪽 · UTF-8 BOM · 외부 전송 0건" +

@@ -79,7 +79,7 @@ def _post(url: str, params: dict, timeout: int = 90, retries: int = 2) -> str:
     # v2.46.1 POST가 끝내 실패하면 같은 인자의 GET(한국사DB 검색 결과 동일 실측 — Node jdbPost 패리티)
     try:
         gh = {k: v for k, v in _HDR.items() if k.lower() != "content-type"}
-        t = _decode(urllib.request.urlopen(urllib.request.Request(url + ("&" if "?" in url else "?") + data.decode(), headers=gh), timeout=timeout, context=_CTX))
+        t = _decode(urllib.request.urlopen(urllib.request.Request(url + ("&" if "?" in url else "?") + data.decode(), headers=gh), timeout=timeout, context=_CTX))  # nextsast:ignore ULTRA-SSRF-001 — 한국사DB 고정 엔드포인트(url 상수) 호출 — 사용자 입력 URL 아님
         if _COUNT.search(t):
             return t
     except Exception:

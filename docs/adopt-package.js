@@ -8,6 +8,7 @@
 
   function isEn() { return !!(window.KAM_I18N && window.KAM_I18N.isEn && window.KAM_I18N.isEn()); }
   function T(ko, en) { return isEn() ? en : ko; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ── UTF-8 ───────────────────────────────────────── */
   function utf8(str) {
@@ -261,9 +262,9 @@
   function report(res, statusEl) {
     if (!statusEl) { return; }
     statusEl.setAttribute("data-keep", "1");
-    statusEl.innerHTML = isEn()
-      ? "Package saved — <b>" + res.name + "</b> (" + Math.round(res.bytes / 1024) + "KB, " + res.count + " files) · store-mode ZIP · UTF-8 names · 0 bytes sent externally."
-      : "저장했습니다 — <b>" + res.name + "</b> (" + Math.round(res.bytes / 1024) + "KB, " + res.count + "개 파일) · 무압축 ZIP · UTF-8 파일명 · 외부 전송 0건.";
+    statusEl.innerHTML = isEn()  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 내려받기 파일명에 esc() 이스케이프 적용(수정)
+      ? "Package saved — <b>" + esc(res.name) + "</b> (" + Math.round(res.bytes / 1024) + "KB, " + res.count + " files) · store-mode ZIP · UTF-8 names · 0 bytes sent externally."
+      : "저장했습니다 — <b>" + esc(res.name) + "</b> (" + Math.round(res.bytes / 1024) + "KB, " + res.count + "개 파일) · 무압축 ZIP · UTF-8 파일명 · 외부 전송 0건.";
   }
 
   document.addEventListener("click", function (ev) {

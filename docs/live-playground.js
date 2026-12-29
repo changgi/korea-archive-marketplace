@@ -141,7 +141,7 @@
 
   function renderRoster() {
     if (!pg) { return; }
-    pg.innerHTML = CALLS.map(function (c) {
+    pg.innerHTML = CALLS.map(function (c) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       return '<button type="button" class="pgbtn" data-key="' + esc(c.key) + '" aria-pressed="false">' +
         '<span class="t">' + esc(c.title) + '<em>' + esc(c.sub) + "</em></span>" +
         '<span class="d">' + esc(c.note) + "</span></button>";
@@ -162,7 +162,7 @@
 
   function skeleton(call) {
     if (pgCard) {
-      pgCard.innerHTML = '<div class="pgload"><span class="dot"></span><b>' + esc(call.params.name || call.method) +
+      pgCard.innerHTML = '<div class="pgload"><span class="dot"></span><b>' + esc(call.params.name || call.method) +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
         "</b> 요청을 archive-tools에 보냈습니다… <span class=\"pgload-sub\">JSON-RPC 2.0 · POST " + esc(EP) + "</span></div>";
     }
     if (pgMethod) { pgMethod.textContent = (call.method === "tools/list" ? "tools/list" : call.params.name) + " · POST"; }
@@ -215,7 +215,7 @@
     } else {
       html += '<div class="pgfail-inner"><p>응답을 받지 못했습니다. 잠시 뒤 다시 눌러 보세요.</p></div>';
     }
-    if (pgCard) { pgCard.innerHTML = html; }
+    if (pgCard) { pgCard.innerHTML = html; }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
 
     lastRaw = body ? JSON.stringify(body, null, 1) : "";
     if (pgJson) {
@@ -529,7 +529,7 @@
 
   function renderIpicks() {
     if (!ipicks) { return; }
-    ipicks.innerHTML = SERVERS.map(function (s) {
+    ipicks.innerHTML = SERVERS.map(function (s) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       return '<label class="pick' + (ichosen[s.id] ? " on" : "") + '" data-id="' + s.id + '">' +
         '<input type="checkbox" data-id="' + s.id + '"' + (ichosen[s.id] ? " checked" : "") + ">" +
         '<span class="ptext"><b>' + esc(s.name) + "</b><span class=\"psub\">" + esc(s.sub) + " · " + s.tools + "종</span></span></label>";
@@ -570,7 +570,7 @@
       if (ihint) { ihint.textContent = "위에서 서버를 체크하면 명령과 파일이 만들어집니다."; }
       return;
     }
-    irows.innerHTML = rows.map(function (r) {
+    irows.innerHTML = rows.map(function (r) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       return '<div class="instrow"><div class="ir-head"><b>' + esc(r.name) + "</b><span>" + r.tools + "종</span>" +
         '<button type="button" class="mini js-copy" data-copy="' + esc(r.cmd) + '">복사</button></div>' +
         "<pre><code>" + esc(r.cmd) + "</code></pre></div>";

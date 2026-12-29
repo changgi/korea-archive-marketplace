@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from .util import UA, SearchLog, Dedup, jsonl_writer, emit, DATA
 
 SRU = "https://gallica.bnf.fr/SRU"
-NS = {"srw": "http://www.loc.gov/zing/srw/", "dc": "http://purl.org/dc/elements/1.1/"}
+NS = {"srw": "http://www.loc.gov/zing/srw/", "dc": "http://purl.org/dc/elements/1.1/"}  # nextsast:ignore ULTRA-TLS-002 — SRU·DC XML 이름공간 URL — 요청 아님
 
 # 확장층: 프랑스어 쿼리 세트 (F-01 직접 / F-02 사건 / F-03 인물·기관 / F-04 시각자료)
 FRENCH_QUERIES = [

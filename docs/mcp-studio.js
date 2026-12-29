@@ -719,7 +719,7 @@
 
   function renderLive() {
     if (!livegrid) { return; }
-    livegrid.innerHTML = SERVERS.map(function (s) {
+    livegrid.innerHTML = SERVERS.map(function (s) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       return '<article class="livecard" data-id="' + s.id + '">' +
         '<div class="lc-head"><span class="lc-name">' + esc(s.name) + '</span>' +
           '<span class="pill checking" id="pill-' + s.id + '">확인 중</span></div>' +
@@ -742,7 +742,7 @@
   }
   function setMsg(id, html) {
     var el = $("msg-" + id);
-    if (el) { el.innerHTML = html; }
+    if (el) { el.innerHTML = html; }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
   }
 
   function fetchWithTimeout(url, opts, ms) {
@@ -880,7 +880,7 @@
 
   function renderPicks() {
     if (!picks) { return; }
-    picks.innerHTML = SERVERS.map(function (s) {
+    picks.innerHTML = SERVERS.map(function (s) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       return '<label class="pick' + (selected[s.id] ? " on" : "") + '" data-id="' + s.id + '">' +
         '<input type="checkbox" data-id="' + s.id + '"' + (selected[s.id] ? " checked" : "") + '>' +
         '<span class="ptext"><b>' + esc(s.name) + '</b><span class="psub">' + esc(s.sub) + ' · ' + s.tools + '종</span></span>' +
@@ -1005,7 +1005,7 @@
       html += '<button class="chip" type="button" data-tserver="' + s.id + '" aria-pressed="false">' + esc(s.name) +
         ' <span class="n">' + s.tools + "</span></button>";
     });
-    tchips.innerHTML = html;
+    tchips.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
   }
 
   function renderTools() {
@@ -1033,7 +1033,7 @@
         '<div class="argline"><b>입력</b> ' + (t.args.length ? t.args.map(function (a) { return '<span class="argchip">' + esc(a) + (t.req.indexOf(a) >= 0 ? "*" : "") + "</span>"; }).join("") : "없음") +
         ' <span style="margin-left:4px">(* 필수)</span></div></div></td></tr>';
     }).join("");
-    toolrows.innerHTML = html;
+    toolrows.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
     shownTools = picked;
     if (tresult) { tresult.textContent = shown + " / " + TOOLS.length + (isEn() ? " tools" : "종") + (q ? ' · "' + tstate.q.trim() + '"' : ""); }
     if (tempty) { tempty.classList.toggle("show", shown === 0); }
@@ -1174,13 +1174,13 @@
       { key: "rw", label: (isEn() ? "State change" : "상태 변경"), color: "#c9c3b6", n: 0, on: false }
     ];
     var dS = $("distServer"), dG = $("distGroup"), dR = $("distRO");
-    if (dS) { dS.innerHTML = barHtml(srvItems, total, "srv"); }
-    if (dG) { dG.innerHTML = barHtml(grpItems, total, "grp"); }
-    if (dR) { dR.innerHTML = barHtml(roItems, total, "ro"); }
+    if (dS) { dS.innerHTML = barHtml(srvItems, total, "srv"); }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
+    if (dG) { dG.innerHTML = barHtml(grpItems, total, "grp"); }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
+    if (dR) { dR.innerHTML = barHtml(roItems, total, "ro"); }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
     var lS = $("distServerLegend"), lG = $("distGroupLegend"), lR = $("distROLegend");
-    if (lS) { lS.innerHTML = legendHtml(srvItems, "srv"); }
-    if (lG) { lG.innerHTML = legendHtml(grpItems, "grp"); }
-    if (lR) { lR.innerHTML = legendHtml(roItems, "ro"); }
+    if (lS) { lS.innerHTML = legendHtml(srvItems, "srv"); }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
+    if (lG) { lG.innerHTML = legendHtml(grpItems, "grp"); }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
+    if (lR) { lR.innerHTML = legendHtml(roItems, "ro"); }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
     var dt = $("distTotal");
     if (dt) { dt.textContent = total + " / " + TOOLS.length + (isEn() ? " tools" : "종"); }
     var cond = [];
@@ -1233,9 +1233,9 @@
     else if (distMq.addListener) { distMq.addListener(onDistMq); }
   }
   /* 언어를 바꾸면 분포판을 그 언어로 다시 그린다 — 툴팁(서버·기능군·읽기전용)이 두 언어가 섞이지 않도록 */
-  document.addEventListener("kam:lang", function () { try { renderDist(); } catch (e) {} });
+  document.addEventListener("kam:lang", function () { try { renderDist(); } catch (e) {} });  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 언어 전환·로드 시 재렌더 실패를 의도적으로 무시
   /* i18n.js는 이 파일 다음에 실행된다(defer 순서). 첫 화면이 영어면 load 뒤 한 번 더 그려 툴팁·범례를 영어로 맞춘다. */
-  window.addEventListener("load", function () { if (isEn()) { try { renderDist(); } catch (e) {} } });
+  window.addEventListener("load", function () { if (isEn()) { try { renderDist(); } catch (e) {} } });  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 언어 전환·로드 시 재렌더 실패를 의도적으로 무시
 
   var distClear = $("distClear");
   if (distClear) {

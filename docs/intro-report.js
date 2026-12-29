@@ -452,7 +452,7 @@
       document.body.removeChild(a);
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       var kb = Math.round(blob.size / 1024);
-      status.innerHTML = "저장했습니다 · <b>" + esc(name) + "</b> (" + kb + "KB) · 외부 전송 0건. " +
+      status.innerHTML = "저장했습니다 · <b>" + esc(name) + "</b> (" + kb + "KB) · 외부 전송 0건. " +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
         (state.org.trim() ? "" : "기관명을 비워 두어 머리와 결재란에 빈칸으로 들어갔습니다. ") +
         "MS Word에서 열어 기관 내규·결재란을 채우세요.";
     });
@@ -468,7 +468,7 @@
     box = document.createElement("section");
     box.className = "pdoc";
     box.setAttribute("aria-labelledby", "pdoc-h");
-    box.innerHTML = boxHtml(p);
+    box.innerHTML = boxHtml(p);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — boxHtml()이 정적 CSS·이스케이프 값으로 만든 보고서 HTML
     anchor.insertAdjacentElement("afterend", box);
     wire(p);
   }

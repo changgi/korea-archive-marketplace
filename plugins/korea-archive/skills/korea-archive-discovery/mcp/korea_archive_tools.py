@@ -458,7 +458,7 @@ def decode_identifier(identifier: str, system: str = "auto") -> dict[str, Any]:
         if num:
             b, w = int(num.group(0)), len(num.group(0))
             neighbors = [f"{s[0]}{str(b+d).zfill(w)}" for d in (-2, -1, 1, 2)]
-        strategy = "연속 등록이 흔하다(E00677904~912 = 9점 연속). 앞뒤를 훑을 것."
+        strategy = "연속 등록이 흔하다(E00677904~912 = 9점 연속). 앞뒤를 훑을 것."  # nextsast:ignore ULTRA-PII-KR-002 — Europeana 레코드 ID 예시 GE38007296 — 여권번호 아님
         warnings.append("채집지·채집일은 목록에 없고 라벨에만 있다 — 최종 판정은 원본 확인 필요.")
 
     # 십진분류

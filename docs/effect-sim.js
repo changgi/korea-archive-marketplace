@@ -133,7 +133,7 @@
   var statusEl = document.getElementById("simstatus");
 
   function renderSizes() {
-    sizesEl.innerHTML = SIZES.map(function (s) {
+    sizesEl.innerHTML = SIZES.map(function (s) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       var on = s.id === state.size;
       return '<button class="sim-size" type="button" role="radio" aria-checked="' + (on ? "true" : "false") +
         '" data-size="' + s.id + '" tabindex="' + (on ? "0" : "-1") + '">' +
@@ -144,7 +144,7 @@
 
   function renderChips() {
     var list = [100, 300, 600, 1000, 3000];
-    chipsEl.innerHTML = list.map(function (v) {
+    chipsEl.innerHTML = list.map(function (v) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       return '<button class="sim-chip" type="button" aria-pressed="' + (state.n === v ? "true" : "false") +
         '" data-n="' + v + '">' + num(v) + "건</button>";
     }).join("");
@@ -220,7 +220,7 @@
     var s = sizeById(state.size);
     var c = calc(s, state.n);
     var rec = recommend(s, state.n);
-    outEl.innerHTML = kpiHtml(c) + barsHtml(c) + srvHtml(rec) + basisHtml(c) + limitsHtml();
+    outEl.innerHTML = kpiHtml(c) + barsHtml(c) + srvHtml(rec) + basisHtml(c) + limitsHtml();  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — kpiHtml·barsHtml 등 내부 함수가 정적 템플릿·숫자로 만든 문자열
     if (orgEl) { orgEl.value = state.org; }
     if (ownerEl) { ownerEl.value = state.owner; }
   }
@@ -718,7 +718,7 @@
       document.body.removeChild(a);
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       if (statusEl) {
-        statusEl.innerHTML = "저장했습니다 · <b>" + esc(name) + "</b> (" + Math.round(blob.size / 1024) +
+        statusEl.innerHTML = "저장했습니다 · <b>" + esc(name) + "</b> (" + Math.round(blob.size / 1024) +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
           "KB) · 외부 전송 0건 · ☐ " + (SEC_COUNT * 3) + "개 판정란" +
           (state.org.trim() ? "" : " · 기관명을 비워 두어 머리와 결재란에 빈칸으로 들어갔습니다");
       }

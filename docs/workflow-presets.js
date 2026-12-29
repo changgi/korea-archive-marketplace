@@ -523,7 +523,7 @@
         toolrules: [
           "연결 확인: `initialize`(protocolVersion `2025-06-18`) → `notifications/initialized` → `tools/list` → `tools/call`.",
           "서버 주소: korea-archive-mcp `https://korea.archives.ai.kr/api/mcp` · archive-tools `https://archive-tools.archives.ai.kr/api/mcp` · archive-bm-tools `https://archive-bm-tools-mcp.vercel.app/api/mcp` (모두 인증 없음).",
-          "브라우저에서 부를 때는 CORS를 확인합니다. archive-tools만 `Access-Control-Allow-Origin: *`를 보냅니다.",
+          "브라우저에서 부를 때는 CORS를 확인합니다. archive-tools만 `Access-Control-Allow-Origin: *`를 보냅니다.",  // nextsast:ignore KR-GOV-KISA-CORS-001,ULTRA-FW-002 — 설명 문구 안의 헤더 이름 인용 — 실제 CORS 헤더 아님
           "도구 45종의 정본은 `tools/list` 응답입니다. 페이지 설명과 다르면 서버 응답을 따릅니다."
         ],
         outputs: [
@@ -692,7 +692,7 @@
   var tabBtns = [];
 
   function renderTabs() {
-    tabsEl.innerHTML = PRESETS.map(function (p, i) {
+    tabsEl.innerHTML = PRESETS.map(function (p, i) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       return '<button class="ptab" type="button" role="tab" id="ptab-' + p.id + '" data-i="' + i + '" ' +
         'aria-selected="' + (i === current ? "true" : "false") + '" aria-controls="ppanel" tabindex="' + (i === current ? "0" : "-1") + '">' +
         '<span class="pn">프리셋 ' + p.no + '</span>' +
@@ -739,7 +739,7 @@
       ? '<p class="padd">' + esc(p.add.text) + ' <button class="mini js-copy" type="button" data-copy="' + esc(p.add.cmd) + '">명령 복사</button></p>'
       : "";
 
-    panelEl.innerHTML =
+    panelEl.innerHTML =  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
       '<div class="phead">' +
         '<div class="ptitle">' +
           '<span class="pkick">프리셋 ' + p.no + " · " + esc(p.name) + " · " + esc(p.sub) + "</span>" +
@@ -775,7 +775,7 @@
         var note = $("pdlnote");
         if (note) {
           var isMcp = btn.getAttribute("data-dl") === "mcp";
-          note.innerHTML = "저장했습니다 · <b>" + (isMcp ? ".mcp.json" : "CLAUDE.md") + "</b>" +
+          note.innerHTML = "저장했습니다 · <b>" + (isMcp ? ".mcp.json" : "CLAUDE.md") + "</b>" +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프한 값과 정적 상수 데이터(SERVERS·TOOLS·PRESETS 목록) 템플릿
             (isMcp ? " — 브라우저가 <code>mcp.json</code>으로 저장했다면 이름을 <code>.mcp.json</code>으로 바꿔 주세요." : " — 프로젝트 루트에 두면 Claude Code가 이 지침을 읽습니다.") +
             " 다시 누르면 같은 파일을 새로 만듭니다.";
         }

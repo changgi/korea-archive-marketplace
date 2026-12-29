@@ -15,7 +15,7 @@
   function autoLang() {
     try {
       var tz = "";
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — Intl 미지원 환경 타임존 조회 실패 무시 — 언어 판정 기본값 사용
       var nl = String(navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase();
       return (tz === "Asia/Seoul" || nl.indexOf("ko") === 0) ? "ko" : "en";
     } catch (e) { return "ko"; }
@@ -125,7 +125,7 @@
       var out = EN.hasOwnProperty(key) ? EN[key] : findRule(key);
       if (out != null) {
         recHTML.push({ el: el, html: el.innerHTML });
-        el.innerHTML = out;
+        el.innerHTML = out;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 번역 사전(정적 상수)의 값만 대입 — korea-archive-mcp public/i18n.js와 같은 패턴
         return;
       }
     }
@@ -185,7 +185,7 @@
 
   function restoreAll() {
     for (var i = recHTML.length - 1; i >= 0; i -= 1) {
-      if (recHTML[i].el.isConnected) { recHTML[i].el.innerHTML = recHTML[i].html; }
+      if (recHTML[i].el.isConnected) { recHTML[i].el.innerHTML = recHTML[i].html; }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 인터페이스 언어 전환 전 원래 DOM 조각을 되돌리는 내부 저장값(i18n 원복) — 외부 입력 아님
     }
     recHTML = [];
     for (var j = 0; j < recText.length; j += 1) {
@@ -212,7 +212,7 @@
       restoreAll();
       lang = "ko"; window.KAM_I18N.lang = "ko";
     }
-    try { localStorage.setItem(LS, lang); } catch (e) {}
+    try { localStorage.setItem(LS, lang); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — localStorage 사용 불가(사생활 모드 등) 시 조용히 건너뛰는 의도적 가드
     if (opts.url !== false) { syncQuery(); }
     paintSwitch();
     document.dispatchEvent(new CustomEvent("kam:lang", { detail: { lang: lang } }));
@@ -223,7 +223,7 @@
       var u = new URL(location.href);
       u.searchParams.set("lang", lang);
       history.replaceState(null, "", u.pathname + "?" + u.searchParams.toString() + u.hash);
-    } catch (e) {}
+    } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 의도적으로 무시하는 정적 catch
   }
 
   /* ── 토글 ───────────────────────────────────────────── */
@@ -242,7 +242,7 @@
     swEl = document.createElement("div");
     swEl.className = "lang-sw";
     swEl.setAttribute("role", "group");
-    swEl.innerHTML = '<button type="button" data-lang="ko" aria-pressed="' + (lang === "ko") + '"' +
+    swEl.innerHTML = '<button type="button" data-lang="ko" aria-pressed="' + (lang === "ko") + '"' +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 버튼 태그와 lang 불리언만 조합 — 보간 없음
       ' aria-label="한국어로 보기">KO</button><span aria-hidden="true">/</span>' +
       '<button type="button" data-lang="en" aria-pressed="' + (lang === "en") + '"' +
       ' aria-label="View in English">EN</button>';
